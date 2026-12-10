@@ -1,0 +1,341 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مستودع أسلحة عبودين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an ordnance register. A header with the kit's count, a filter rail, a grid of
+   weapon tags (icon + permanent code), and a record sheet that opens over it. */
+:root {
+  --bg: #eef0f3;
+  --panel: #ffffff;
+  --sunk: #e3e7ed;
+  --line: #d3d9e2;
+  --fg: #151a23;
+  --mute: #5a6475;
+  --playful: #b8541b;
+  --military: #8a6714;
+  --planned: #5f6b80;
+  --nuke: #c23a24;
+  --focus: #2f6fd6;
+  --veil: rgba(18, 22, 30, .55);
+  --display: "Reem Kufi", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141c; --panel: #171c27; --sunk: #1d2330; --line: #2a3242; --fg: #e8ecf2; --mute: #98a2b5;
+    --playful: #ff9e5c; --military: #e2b65c; --planned: #8f9bb0; --nuke: #ef6a52; --focus: #7aa7ff;
+    --veil: rgba(4, 6, 10, .7); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141c; --panel: #171c27; --sunk: #1d2330; --line: #2a3242; --fg: #e8ecf2; --mute: #98a2b5;
+  --playful: #ff9e5c; --military: #e2b65c; --planned: #8f9bb0; --nuke: #ef6a52; --focus: #7aa7ff;
+  --veil: rgba(4, 6, 10, .7); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+header { display: grid; gap: 14px; }
+.list { display: grid; gap: 30px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--mute); direction: ltr; text-align: right; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--mute); max-width: 62ch; }
+.ledger { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; }
+.ledger b { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; font-size: 18px; margin-inline-end: 6px; }
+.ledger .playful b { color: var(--playful); }
+.ledger .military b { color: var(--military); }
+.ledger .planned b { color: var(--planned); }
+
+.rail { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  border-block: 1px solid var(--line); padding-block: 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 500 14px var(--body); color: var(--fg); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.seg button .n { font-family: var(--mono); font-size: 12px; opacity: .7; margin-inline-start: 6px; }
+.search { position: relative; flex: 1 1 220px; max-width: 320px; }
+.search input { width: 100%; font: 400 14px var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; }
+.search input::placeholder { color: var(--mute); }
+
+.group { display: grid; gap: 12px; }
+.group h2 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.group h2 small { font: 400 13px var(--mono); color: var(--mute); direction: ltr; }
+.group p.note { margin: 0; color: var(--mute); font-size: 14px; max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.tag { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: right;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer;
+  color: inherit; font: inherit; min-width: 0; transition: transform .12s ease, border-color .12s ease; }
+.tag:hover { transform: translateY(-2px); border-color: var(--accent); }
+.tag img, .tag .blank { width: 56px; height: 56px; border-radius: 10px; display: block; }
+.tag .blank { background: var(--sunk); border: 1px dashed var(--line); display: grid; place-items: center; font: 500 11px var(--mono); color: var(--mute); }
+.tag .t { min-width: 0; display: grid; gap: 1px; }
+.tag .code { font: 500 11.5px var(--mono); color: var(--accent); direction: ltr; text-align: right; letter-spacing: .02em; }
+.tag .ar { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.tag .en { font-size: 12.5px; color: var(--mute); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playful { --accent: var(--playful); }
+.military { --accent: var(--military); }
+.planned { --accent: var(--planned); }
+.tag.planned { background: transparent; }
+.empty { color: var(--mute); padding: 24px 0; }
+
+/* the record sheet */
+.veil[hidden] { display: none; }
+.veil { position: fixed; inset: 0; background: var(--veil); display: grid; place-items: center; z-index: 20;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; width: min(780px, 100%);
+  max-height: 100%; overflow: auto; display: grid; }
+.shot { width: 100%; height: auto; max-height: 42vh; aspect-ratio: 16 / 9; max-width: 100%; object-fit: cover; display: block; border-radius: 13px 13px 0 0; background: var(--sunk); }
+.sheet .body { padding: 20px 22px 24px; display: grid; gap: 16px; }
+.head { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; }
+.head img, .head .blank { width: 76px; height: 76px; border-radius: 12px; }
+.head .blank { background: var(--sunk); border: 1px dashed var(--line); }
+.head h3 { font-family: var(--display); font-weight: 700; font-size: 26px; margin: 0; line-height: 1.2; }
+.head .en { color: var(--mute); direction: ltr; text-align: right; }
+.close { font: 500 14px var(--body); background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; align-self: start; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; color: var(--mute); }
+.chip.code { font-family: var(--mono); color: var(--accent); border-color: var(--accent); direction: ltr; }
+.chip.pack { color: var(--accent); }
+.desc { margin: 0; font-size: 16px; }
+.desc-en { margin: 0; color: var(--mute); direction: ltr; text-align: right; font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { padding: 10px 12px; border-bottom: 1px solid var(--line); border-inline-start: 1px solid var(--line); margin-inline-start: -1px; margin-bottom: -1px; min-width: 0; }
+.stat dt { font-size: 12px; color: var(--mute); }
+.stat dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 15px; direction: ltr; text-align: right; }
+.stat dd.txt { font-family: var(--body); direction: rtl; }
+.use { display: grid; gap: 6px; }
+.use .lbl { font-size: 12px; color: var(--mute); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.use pre { margin: 0; background: var(--sunk); border-radius: 8px; padding: 10px 12px; overflow-x: auto; direction: ltr; text-align: left; font: 13px/1.55 var(--mono); }
+.copy { font: 500 12px var(--body); background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+.nav { display: flex; justify-content: space-between; gap: 8px; }
+.nav button { font: 500 13px var(--body); background: transparent; color: var(--mute); border: 0; cursor: pointer; padding: 4px 0; }
+.nav button:hover { color: var(--fg); }
+.try { display: block; text-align: center; font: 600 16px var(--body); background: var(--accent); color: #fff; border-radius: 10px; padding: 12px; text-decoration: none; }
+.try:hover { filter: brightness(1.08); }
+.trylab { display: inline-block; font: 600 15px var(--body); background: var(--fg); color: var(--bg); border-radius: 999px; padding: 8px 18px; text-decoration: none; justify-self: start; }
+footer { color: var(--mute); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .tag { grid-template-columns: 1fr; justify-items: start; }
+  .head { grid-template-columns: 60px 1fr; }
+  .head img, .head .blank { width: 60px; height: 60px; }
+  .close { grid-column: 1 / -1; justify-self: start; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } .tag:hover { transform: none; } }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <div class="eyebrow">ABODEN BLASTER KIT · v1.2 · AB-W-001 → AB-W-040</div>
+    <h1>مستودع أسلحة عبودين</h1>
+    <p class="lede">كل أسلحة الحزمة في مكان واحد: المرحة من لعبة دحروج والعشرة الجديدة، والعسكرية من بارجة «حرب البارجة». لكل سلاح رمز دائم لا يتغير. اختر سلاحًا لترى بطاقته وأرقامه، واضغط «جرّب» لتطلقه بنفسك في مختبر الأسلحة.</p>
+    <div class="ledger" id="ledger"></div>
+    <a class="trylab" href="https://3wasfnjd.github.io/AR-Aboden/blaster-lab/" target="_blank" rel="noopener">افتح مختبر الأسلحة ▶</a>
+  </header>
+
+  <div class="rail">
+    <div class="seg" role="group" aria-label="الحزمة" id="seg"></div>
+    <label class="search"><span hidden>بحث</span><input id="q" type="search" placeholder="ابحث بالاسم أو الرمز أو المعرّف" autocomplete="off"></label>
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <footer>Aboden Games · abodengames.com · الأرقام من كتالوج الحزمة (shot_catalog.gd و military_catalog.gd). الصور لقطات من مشهد العرض في Godot. المختبر نسخة ويب من الحزمة نفسها، تشتغل على الجوال.</footer>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="s-name" id="sheet" dir="rtl" lang="ar"></div>
+</div>
+
+<script>
+const DATA = [{"code":"AB-W-001","id":"bolt","pack":"playful","ar":"برق","en":"Bolt","ar_desc":"طلقة سريعة مضيئة بذيل ووميض","en_desc":"A fast glowing bolt with a trail and a flash","delivery":"projectile","trajectory":"straight","hit":"single","role":"attack","tier":0,"tags":["direct"],"icon":"icons/bolt.png","stats":{"speed":45.0,"cool":0.12,"r":0.02,"life":1.2},"shot":"shots/AB-W-001.jpg"},{"code":"AB-W-002","id":"mini","pack":"playful","ar":"كرات صغيرة","en":"Mini Ball","ar_desc":"كرات صغيرة ملوّنة تتشقلب وترتد","en_desc":"Little tumbling balls that bounce on","delivery":"projectile","trajectory":"ballistic","hit":"bounce","role":"attack","tier":0,"tags":["ballistic","bouncing"],"icon":"icons/mini.png","stats":{"speed":11.0,"cool":0.12,"r":0.022,"life":3.2},"shot":"shots/AB-W-002.jpg"},{"code":"AB-W-003","id":"bubble","pack":"playful","ar":"فقاعة","en":"Bubble","ar_desc":"فقاعات صابون ملونة تتمايل ببطء","en_desc":"Slow, wobbling rainbow soap bubbles","delivery":"projectile","trajectory":"floating","hit":"single","role":"attack","tier":0,"tags":["direct"],"icon":"icons/bubble.png","stats":{"speed":4.2,"cool":0.16,"r":0.06,"life":3.6},"shot":"shots/AB-W-003.jpg"},{"code":"AB-W-004","id":"firework","pack":"playful","ar":"ألعاب نارية","en":"Firework","ar_desc":"صاروخ ناري يتفتح ويفرقع ما حوله","en_desc":"A rocket that blooms and pops all around it","delivery":"projectile","trajectory":"ballistic","hit":"splash","role":"attack","tier":0,"tags":["ballistic","area"],"icon":"icons/firework.png","stats":{"speed":20.0,"cool":0.2,"r":0.025,"life":0.85},"shot":"shots/AB-W-004.jpg"},{"code":"AB-W-005","id":"confetti","pack":"playful","ar":"قصاصات","en":"Confetti","ar_desc":"مدفع قصاصات: خمس كرات في مخروط","en_desc":"Confetti cannon: five pellets in a cone","delivery":"projectile","trajectory":"ballistic","hit":"single","role":"attack","tier":1,"tags":["spray","ballistic"],"icon":"icons/confetti.png","stats":{"speed":24.0,"cool":0.3,"r":0.018,"life":0.9},"shot":"shots/AB-W-005.jpg"},{"code":"AB-W-006","id":"bouncy","pack":"playful","ar":"نطّاطة","en":"Bouncy","ar_desc":"كرة مطاطية تنطّ بالمكان عشر ثوانٍ","en_desc":"A rubber ball that bounces about for ten seconds","delivery":"projectile","trajectory":"ballistic","hit":"bounce","role":"attack","tier":1,"tags":["bouncing","ballistic"],"icon":"icons/bouncy.png","stats":{"speed":15.0,"cool":0.22,"r":0.03,"life":10.0},"shot":"shots/AB-W-006.jpg"},{"code":"AB-W-007","id":"laser","pack":"playful","ar":"ليزر","en":"Laser","ar_desc":"شعاع فوري يخترق حتى ٣ أهداف","en_desc":"An instant beam through up to 3 targets","delivery":"hitscan","trajectory":"straight","hit":"pierce","role":"attack","tier":2,"tags":["instant"],"icon":"icons/laser.png","stats":{"speed":0.0,"cool":0.32,"r":0.015,"life":0.25},"shot":"shots/AB-W-007.jpg"},{"code":"AB-W-008","id":"boomerang","pack":"playful","ar":"بوميرانغ","en":"Boomerang","ar_desc":"ينطلق ويلتف ويعود إلى يدك","en_desc":"Curves out and comes back to your hand","delivery":"projectile","trajectory":"returning","hit":"pierce","role":"attack","tier":2,"tags":["returning"],"icon":"icons/boomerang.png","stats":{"speed":10.0,"cool":0.55,"r":0.06,"life":1.5},"shot":"shots/AB-W-008.jpg"},{"code":"AB-W-009","id":"glob","pack":"playful","ar":"ماء","en":"Water","ar_desc":"كرة ماء تنفجر برذاذ يفرقع ما حولها","en_desc":"A water ball that bursts in a popping splash","delivery":"projectile","trajectory":"ballistic","hit":"splash","role":"attack","tier":3,"tags":["ballistic","area"],"icon":"icons/glob.png","stats":{"speed":12.0,"cool":0.35,"r":0.045,"life":2.5},"shot":"shots/AB-W-009.jpg"},{"code":"AB-W-010","id":"rocket","pack":"playful","ar":"صاروخ","en":"Rocket","ar_desc":"صاروخ موجّه، كل صاروخ يلاحق هدفه","en_desc":"Homing rockets, each after its own target","delivery":"projectile","trajectory":"homing","hit":"splash","role":"attack","tier":3,"tags":["homing","area"],"icon":"icons/rocket.png","stats":{"speed":20.0,"cool":0.6,"r":0.03,"life":2.6},"shot":"shots/AB-W-010.jpg"},{"code":"AB-W-011","id":"lightning","pack":"playful","ar":"صاعقة","en":"Lightning","ar_desc":"صاعقة تقفز بين ٤ أهداف","en_desc":"Lightning that chains through 4 targets","delivery":"hitscan","trajectory":"homing","hit":"chain","role":"attack","tier":4,"tags":["instant"],"icon":"icons/lightning.png","stats":{"speed":0.0,"cool":0.45,"r":0.02,"life":0.32},"shot":"shots/AB-W-011.jpg"},{"code":"AB-W-012","id":"dallah","pack":"playful","ar":"دلّة","en":"Dallah","ar_desc":"دلّة قهوة دوّارة ترش حبات البن","en_desc":"A spinning coffee pot spraying coffee beans","delivery":"projectile","trajectory":"ballistic","hit":"pierce","role":"attack","tier":4,"tags":["ballistic","spray"],"icon":"icons/dallah.png","stats":{"speed":13.0,"cool":0.5,"r":0.05,"life":1.1},"shot":"shots/AB-W-012.jpg"},{"code":"AB-W-013","id":"falcon","pack":"playful","ar":"الصقر","en":"Falcon","ar_desc":"صقر ينقضّ على هدف لا يلاحقه غيره ثم يعود إلى يدك","en_desc":"A falcon that stoops on a target no other falcon has, then comes back to your hand","delivery":"projectile","trajectory":"homing","hit":"single","role":"attack","tier":3,"tags":["homing","returning"],"icon":"icons/falcon.png","stats":{"speed":9.0,"cool":1.2,"r":0.05,"life":4.0},"shot":"shots/AB-W-013.jpg"},{"code":"AB-W-014","id":"freeze","pack":"playful","ar":"الثلج","en":"Freeze Ray","ar_desc":"شعاع جليدي فوري يجمّد الهدف ثلاث ثوانٍ","en_desc":"An instant icy beam that freezes a target for three seconds","delivery":"hitscan","trajectory":"straight","hit":"single","role":"support","tier":2,"tags":["instant"],"icon":"icons/freeze.png","stats":{"speed":0.0,"cool":0.5,"r":0.02,"life":0.3},"shot":"shots/AB-W-014.jpg"},{"code":"AB-W-015","id":"blackhole","pack":"playful","ar":"الثقب الأسود","en":"Black Hole","ar_desc":"دوامة تتوقف وتجذب ما حولها ثم تنفجر للداخل","en_desc":"A vortex that stops, pulls in what is near, then implodes","delivery":"projectile","trajectory":"straight","hit":"splash","role":"attack","tier":4,"tags":["area"],"icon":"icons/blackhole.png","stats":{"speed":6.0,"cool":1.5,"r":0.06,"life":0.8},"shot":"shots/AB-W-015.jpg"},{"code":"AB-W-016","id":"dates","pack":"playful","ar":"رشاش التمر","en":"Date Blaster","ar_desc":"أسرع سلاح: حبات تمر لامعة تتفتت عند الإصابة","en_desc":"The fastest weapon: glossy dates that crumble on a hit","delivery":"projectile","trajectory":"ballistic","hit":"single","role":"attack","tier":1,"tags":["direct","spray"],"icon":"icons/dates.png","stats":{"speed":16.0,"cool":0.1,"r":0.016,"life":1.2},"shot":"shots/AB-W-016.jpg"},{"code":"AB-W-017","id":"bakhoor","pack":"playful","ar":"المبخرة","en":"Bakhoor","ar_desc":"مبخرة تُقذف فتترك سحابة بخور تُبطئ ما فيها","en_desc":"A lobbed incense burner that leaves a slowing cloud of bakhoor smoke","delivery":"projectile","trajectory":"ballistic","hit":"lingering","role":"support","tier":2,"tags":["area","ballistic"],"icon":"icons/bakhoor.png","stats":{"speed":7.0,"cool":0.9,"r":0.04,"life":2.5},"shot":"shots/AB-W-017.jpg"},{"code":"AB-W-018","id":"lasso","pack":"playful","ar":"حبل الشماغ","en":"Shemagh Lasso","ar_desc":"حبل بنقشة الشماغ يلتقط الهدف ويسحبه نحوك","en_desc":"A shemagh-patterned rope that catches a target and pulls it to you","delivery":"projectile","trajectory":"ballistic","hit":"single","role":"support","tier":2,"tags":["ballistic","returning"],"icon":"icons/lasso.png","stats":{"speed":11.0,"cool":1.0,"r":0.07,"life":0.9},"shot":"shots/AB-W-018.jpg"},{"code":"AB-W-019","id":"hose","pack":"playful","ar":"خرطوم الماء","en":"Water Hose","ar_desc":"تيار ماء متصل يدفع الأهداف بعيدًا","en_desc":"A steady stream of water that pushes targets away","delivery":"projectile","trajectory":"ballistic","hit":"single","role":"support","tier":1,"tags":["spray","ballistic"],"icon":"icons/hose.png","stats":{"speed":12.0,"cool":0.12,"r":0.02,"life":0.6},"shot":"shots/AB-W-019.jpg"},{"code":"AB-W-020","id":"cluster","pack":"playful","ar":"القنبلة العنقودية","en":"Cluster Bomb","ar_desc":"قنبلة مرحة تتفرق إلى ست قنابل صغيرة ملوّنة","en_desc":"A playful bomb that scatters into six little colourful bombs","delivery":"projectile","trajectory":"ballistic","hit":"splash","role":"attack","tier":3,"tags":["area","spray"],"icon":"icons/cluster.png","stats":{"speed":10.0,"cool":1.0,"r":0.04,"life":0.7},"shot":"shots/AB-W-020.jpg"},{"code":"AB-W-021","id":"magnet","pack":"playful","ar":"المغناطيس","en":"Magnet","ar_desc":"مغناطيس يعلق في الهواء ويجذب المعدن والقذائف","en_desc":"A magnet that hangs in the air and pulls in metal and projectiles","delivery":"projectile","trajectory":"straight","hit":"lingering","role":"support","tier":3,"tags":["area"],"icon":"icons/magnet.png","stats":{"speed":9.0,"cool":1.2,"r":0.04,"life":0.7},"shot":"shots/AB-W-021.jpg"},{"code":"AB-W-022","id":"shield","pack":"playful","ar":"الدرع","en":"Shield Bubble","ar_desc":"فقاعة درع أمام يدك تصد القذائف ثلاث ثوانٍ","en_desc":"A shield bubble at your hand that stops projectiles for three seconds","delivery":"area","trajectory":"held","hit":"lingering","role":"defence","tier":2,"tags":["defence"],"icon":"icons/shield.png","stats":{"speed":0.0,"cool":4.0,"r":0.45,"life":3.0},"shot":"shots/AB-W-022.jpg"},{"code":"AB-W-023","id":"ballistic","pack":"military","ar":"صاروخ باليستي","en":"Ballistic missile","example":"Iskander","ar_desc":"قوس عالٍ وسقوط حاد بتوهج إعادة الدخول · انفجار قوي","en_desc":"High arc and a steep, glowing re-entry; a heavy blast","delivery":"projectile","trajectory":"lofted","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_ballistic.png","stats":{"blast":1.45,"ammo":6,"cooldown":4.0,"reload":8.0,"arc":"lofted","launcher":"vls","flight":[2.6,3.0]},"shot":"shots/AB-W-023.jpg"},{"code":"AB-W-024","id":"cruise","pack":"military","ar":"صاروخ كروز","en":"Cruise missile","example":"Tomahawk","ar_desc":"يطير منخفضًا ويتبع التضاريس ويصعد قبل التلال · دقيق","en_desc":"Flies low and follows the terrain, climbing before hills; precise","delivery":"projectile","trajectory":"waypoints","hit":"splash","role":"attack","tier":1,"icon":"icons/mil_cruise.png","stats":{"blast":1.0,"ammo":8,"cooldown":3.0,"reload":6.0,"arc":"cruise","launcher":"box","flight":[1.5,3.0],"speed":0.42},"shot":"shots/AB-W-024.jpg"},{"code":"AB-W-025","id":"artillery","pack":"military","ar":"قذيفة مدفعية","en":"Artillery shell","example":"M777","ar_desc":"قذائف سريعة كثيرة بقوس منخفض · انفجار صغير","en_desc":"Fast, plentiful shells on a low arc; a small blast","delivery":"projectile","trajectory":"ballistic","hit":"splash","role":"attack","tier":0,"icon":"icons/mil_artillery.png","stats":{"blast":0.6,"ammo":30,"cooldown":0.8,"reload":2.0,"arc":"low","launcher":"gun","flight":[1.5,1.8]},"shot":"shots/AB-W-025.jpg"},{"code":"AB-W-026","id":"mlrs","pack":"military","ar":"راجمة صواريخ","en":"MLRS rocket salvo","example":"HIMARS","ar_desc":"8 صواريخ متتالية كل 90 م.ث تتوزع حول الهدف","en_desc":"8 rockets, one every 90 ms, scattered round the target","delivery":"projectile","trajectory":"ballistic","hit":"splash","role":"attack","tier":1,"icon":"icons/mil_mlrs.png","stats":{"blast":0.5,"ammo":4,"cooldown":6.0,"reload":9.0,"arc":"low","launcher":"pod","flight":[1.4,1.7],"salvo":8},"shot":"shots/AB-W-026.jpg"},{"code":"AB-W-027","id":"cluster","pack":"military","ar":"صاروخ عنقودي","en":"Cluster missile","example":"ATACMS","ar_desc":"ينفتح في الجو ويطلق 10 قنيبلات تغطي منطقة الهدف","en_desc":"Opens in the air and releases 10 bomblets over the target area","delivery":"projectile","trajectory":"lofted","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_cluster.png","stats":{"blast":0.45,"ammo":3,"cooldown":7.0,"reload":12.0,"arc":"lofted","launcher":"vls","flight":[2.6,3.0],"split":10},"shot":"shots/AB-W-027.jpg"},{"code":"AB-W-028","id":"hypersonic","pack":"military","ar":"صاروخ فرط صوتي","en":"Hypersonic glide missile","example":"Kinzhal","ar_desc":"يندفع إلى الأعلى ثم ينزلق منخفضًا متمايلًا يمينًا ويسارًا وينقضّ بتوهج · انفجار كبير","en_desc":"Boosts up, then a low glide weaving side to side and a glowing terminal dive; a big blast","delivery":"projectile","trajectory":"lofted","hit":"splash","role":"attack","tier":3,"icon":"icons/mil_hypersonic.png","stats":{"blast":1.75,"ammo":3,"cooldown":8.0,"reload":14.0,"arc":"glide","launcher":"vls","flight":[1.1,2.2],"speed":1.1},"shot":"shots/AB-W-028.jpg"},{"code":"AB-W-029","id":"bunker","pack":"military","ar":"خارق التحصينات","en":"Bunker buster","example":"GBU-57","ar_desc":"قنبلة ثقيلة تحملها طائرة هجومية وتلقيها فوق الهدف · حفرة عميقة للمخابئ","en_desc":"A heavy bomb a strike jet carries and drops over the target; a deep crater for bunkers","delivery":"called","trajectory":"vertical","hit":"splash","role":"attack","tier":3,"icon":"icons/mil_bunker.png","stats":{"blast":1.15,"ammo":2,"cooldown":2.0,"reload":0.0,"arc":"sortie","launcher":"deck","speed":0.14,"bombs":1,"bomb":"bunkerbomb","crater_k":2.2},"shot":"shots/AB-W-029.jpg"},{"code":"AB-W-030","id":"drone","pack":"military","ar":"مسيّرة انتحارية","en":"Kamikaze drone","example":"Shahed-136","ar_desc":"بطيئة على ارتفاع فوق التضاريس · دقيقة · انفجار صغير","en_desc":"Slow, high over the terrain; precise, a small blast","delivery":"projectile","trajectory":"waypoints","hit":"splash","role":"attack","tier":1,"icon":"icons/mil_drone.png","stats":{"blast":0.7,"ammo":10,"cooldown":2.5,"reload":5.0,"arc":"cruise","launcher":"ramp","flight":[2.5,8.0],"speed":0.22},"shot":"shots/AB-W-030.jpg"},{"code":"AB-W-031","id":"antiship","pack":"military","ar":"صاروخ مضاد للسفن","en":"Anti-ship missile","example":"Harpoon","ar_desc":"يطير ملاصقًا لسطح البحر · قوي على السفن","en_desc":"Skims the sea; strong against ships","delivery":"projectile","trajectory":"waypoints","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_antiship.png","stats":{"blast":1.3,"ammo":4,"cooldown":5.0,"reload":10.0,"arc":"cruise","launcher":"box","flight":[1.2,3.0],"speed":0.5},"shot":"shots/AB-W-031.jpg"},{"code":"AB-W-032","id":"jet","pack":"military","ar":"طائرة هجومية","en":"Strike jet","example":"F-15E","ar_desc":"تقلع من المنصة وتضرب الهدف بأربع قنابل ثم تعود وتهبط (الرحلة تطول)","en_desc":"Takes off, drops 4 bombs on the target, flies home and lands (a long trip)","delivery":"called","trajectory":"waypoints","hit":"splash","role":"attack","tier":3,"icon":"icons/mil_jet.png","stats":{"blast":0.8,"ammo":2,"cooldown":2.0,"reload":0.0,"arc":"sortie","launcher":"deck","speed":0.14,"bombs":4,"bomb":"jetbomb"},"shot":"shots/AB-W-032.jpg"},{"code":"AB-W-033","id":"nuke","pack":"military","ar":"قنبلة نووية","en":"Nuclear test","example":"B61","ar_desc":"تجربة نووية: وميض وكرة نار تصعد وفطر دخان وموجة صدمة تمتد بعيدًا · يدمر كل شيء في دائرة واسعة","en_desc":"Nuclear test: flash, a rising fireball, a mushroom cloud and a shock wave running far out; destroys everything in a wide radius","delivery":"projectile","trajectory":"lofted","hit":"falloff","role":"attack","tier":4,"icon":"icons/mil_nuke.png","stats":{"blast":1.0,"ammo":1,"cooldown":30.0,"reload":90.0,"arc":"lofted","launcher":"silo","flight":[3.4,3.8],"nuke_r":0.16,"wave_k":2.6},"shot":"shots/AB-W-033.jpg"},{"code":"AB-W-034","id":"swarm","pack":"military","ar":"سرب مسيّرات","en":"Drone swarm","example":"Lancet","ar_desc":"6 مسيّرات صغيرة متتالية تتوزع على الهدف · دقيقة · انفجارات صغيرة","en_desc":"6 small drones one after another, spread over the target; precise, small blasts","delivery":"projectile","trajectory":"waypoints","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_swarm.png","stats":{"blast":0.35,"ammo":3,"cooldown":6.0,"reload":12.0,"arc":"cruise","launcher":"ramp","flight":[2.0,9.0],"speed":0.26,"salvo":6},"shot":"shots/AB-W-034.jpg"},{"code":"AB-W-035","id":"aa","pack":"military","ar":"صاروخ دفاع جوي","en":"Anti-air missile","example":"Patriot","ar_desc":"يلاحق هدفًا جويًا ويسقطه بانفجار في الجو · بلا هدف يطير إلى النقطة وينفجر هناك","en_desc":"Homes on an air target and bursts on it; with none it flies to the point and bursts there","delivery":"projectile","trajectory":"intercept","hit":"single","role":"defence","tier":2,"icon":"icons/mil_aa.png","stats":{"blast":0.4,"ammo":6,"cooldown":2.0,"reload":10.0,"arc":"intercept","launcher":"vls","flight":[1.0,1.4],"speed":0.55},"shot":"shots/AB-W-035.jpg"},{"code":"AB-W-036","id":"recon","pack":"military","ar":"طائرة استطلاع مسيّرة","en":"Reconnaissance drone","example":"ScanEagle","ar_desc":"تقلع وتدور فوق المنطقة دورتين وتكشف ما تحتها ثم تعود وتهبط · لا تنفجر","en_desc":"Takes off, circles the area twice reporting what it sees below, flies home and lands; no blast","delivery":"called","trajectory":"waypoints","hit":"scan","role":"support","tier":1,"icon":"icons/mil_recon.png","stats":{"blast":0.0,"ammo":1,"cooldown":2.0,"reload":0.0,"arc":"sortie","launcher":"deck","speed":0.1,"bombs":0,"orbit":0.07,"scan_r":0.075},"shot":"shots/AB-W-036.jpg"},{"code":"AB-W-037","id":"atgm","pack":"military","ar":"صاروخ مضاد للدروع","en":"Anti-tank missile","example":"Javelin","ar_desc":"يعلو ثم ينقضّ على الدبابة من فوق · انفجار صغير قاتل للمدرعات","en_desc":"Climbs and dives onto the tank from above; a small blast, deadly to armour","delivery":"projectile","trajectory":"vertical","hit":"single","role":"attack","tier":1,"icon":"icons/mil_atgm.png","stats":{"blast":0.32,"ammo":6,"cooldown":1.5,"reload":6.0,"arc":"lofted","launcher":"box","flight":[1.3,1.6],"armor_k":2.6},"shot":"shots/AB-W-037.jpg"},{"code":"AB-W-038","id":"glide","pack":"military","ar":"قنابل انزلاقية","en":"Glide bombs","example":"GBU-39","ar_desc":"تطلقها طائرة من بعيد فتنزلق بأجنحتها إلى الهدف · 4 قنابل ثم تعود الطائرة","en_desc":"A jet releases 4 of them far out and they glide in on their wings; the jet flies home","delivery":"called","trajectory":"waypoints","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_glide.png","stats":{"blast":0.7,"ammo":2,"cooldown":2.0,"reload":0.0,"arc":"sortie","launcher":"deck","speed":0.15,"bombs":4,"bomb":"gbomb"},"shot":"shots/AB-W-038.jpg"},{"code":"AB-W-039","id":"torpedo","pack":"military","ar":"طوربيد","en":"Torpedo","example":"Mk 48","ar_desc":"يُلقى من جانب السفينة ويجري تحت سطح الماء إلى الهدف · يتوقف وينفجر عند الشاطئ","en_desc":"Dropped over the side, it runs under the surface to the target; stops and goes off at the shore","delivery":"projectile","trajectory":"straight","hit":"splash","role":"attack","tier":2,"icon":"icons/mil_torpedo.png","stats":{"blast":1.35,"ammo":4,"cooldown":4.0,"reload":10.0,"arc":"torpedo","launcher":"tube","flight":[0.8,9.0],"speed":0.16},"shot":"shots/AB-W-039.jpg"},{"code":"AB-W-040","id":"heli","pack":"military","ar":"مروحية هجومية","en":"Attack helicopter","example":"AH-64 Apache","ar_desc":"منخفضة وبطيئة · رشقة 6 صواريخ من مسافة ثم تعود وتهبط","en_desc":"Low and slow; a volley of 6 rockets from stand-off range, then home to land","delivery":"called","trajectory":"waypoints","hit":"splash","role":"attack","tier":3,"icon":"icons/mil_heli.png","stats":{"blast":0.45,"ammo":2,"cooldown":2.0,"reload":0.0,"arc":"sortie","launcher":"deck","speed":0.09,"bombs":6,"bomb":"hrocket"},"shot":"shots/AB-W-040.jpg"}];
+const PACKS = {
+  playful: { ar: "مرحة", en: "Playful", note: "اثنان وعشرون سلاحًا: الاثنا عشر الأولى من دحروج، والعشرة الجديدة في v1.2 (الصقر، المبخرة، رشاش التمر، حبل الشماغ وغيرها). ملوّنة وخفيفة، تطلق من اليد. العقدة AbodenBlaster، والأطوال بالمتر قبل الضرب في blaster_scale()." },
+  military: { ar: "عسكرية", en: "Military", note: "ثمانية عشر سلاحًا من بارجة «حرب البارجة»، لكل واحد مثال حقيقي: مسارات محسوبة إلى نقطة، ذخيرة وتبريد، سفينة إطلاق. العقدة AbodenMilitaryLauncher، والوحدات «وحدة طاولة» (النموذج نحو وحدة واحدة) بجاذبية مصغّرة 0.5." },
+  planned: { ar: "مخططة", en: "Planned", note: "أفكار لها رموز محجوزة في AbodenShotCatalog.RESERVED، لم تُبرمج بعد." },
+};
+const AX = {
+  projectile: "قذيفة", hitscan: "شعاع فوري", area: "منطقة", called: "ضربة مُستدعاة",
+  intercept: "اعتراض", scan: "استطلاع", held: "أمام اليد", lingering: "منطقة باقية", defence: "دفاع", support: "إسناد",
+  straight: "مستقيم", ballistic: "قوسي", homing: "موجّه", returning: "عائد", floating: "طافٍ", lofted: "قوس عالٍ", waypoints: "يتبع التضاريس", vertical: "من الأعلى",
+  single: "هدف واحد", pierce: "اختراق", chain: "تسلسل", splash: "انفجار", bounce: "ارتداد", falloff: "انفجار بتناقص الضرر",
+  attack: "هجوم",
+};
+const LAB = "https://3wasfnjd.github.io/AR-Aboden/blaster-lab/";
+const TIERS = ["أساسي", "سهل", "متوسط", "متقدم", "نخبة"];
+const ARC = { lofted: "قوس عالٍ", low: "قوس منخفض سريع", cruise: "يتبع التضاريس", sortie: "طلعة ذهاب وعودة", glide: "اندفاع ثم انزلاق منخفض", torpedo: "تحت سطح الماء", intercept: "يلاحق هدفًا جويًا", orbit: "يدور فوق الهدف" };
+const LAUNCHER = { vls: "خلايا الإطلاق العمودي", box: "قواذف الصناديق", gun: "مدفع المقدمة", pod: "حاضنة الراجمة", ramp: "منحدر المسيّرات", silo: "الصومعة النووية", deck: "سطح الطيران", tube: "أنبوب الطوربيد", heli: "مهبط المروحية" };
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+};
+const num = x => (Math.round(x * 10000) / 10000).toString();
+let pack = "all";
+try { pack = localStorage.getItem("armory.pack") || "all"; } catch (e) {}
+if (!["all", "playful", "military"].includes(pack)) pack = "all";
+
+function counts() {
+  const c = { all: DATA.length, playful: 0, military: 0, planned: 0 };
+  for (const w of DATA) c[w.pack]++;
+  return c;
+}
+
+function header() {
+  const c = counts();
+  const ledger = $("#ledger");
+  ledger.replaceChildren(
+    el("span", { class: "playful" }, el("b", { text: c.playful }), "مرحة"),
+    el("span", { class: "military" }, el("b", { text: c.military }), "عسكرية"),
+    el("span", {}, "الرمز التالي ", el("b", { text: "AB-W-041", style: "font-size:14px" })),
+  );
+  const seg = $("#seg");
+  seg.replaceChildren(...[["all", "الكل"], ["playful", "مرحة"], ["military", "عسكرية"]].map(([k, label]) => {
+    const b = el("button", { type: "button", "aria-pressed": String(pack === k) }, label, el("span", { class: "n", text: c[k] }));
+    b.addEventListener("click", () => { pack = k; try { localStorage.setItem("armory.pack", k); } catch (e) {} header(); render(); });
+    return b;
+  }));
+}
+
+function matches(w, q) {
+  if (!q) return true;
+  q = q.trim().toLowerCase();
+  return [w.code, w.id, w.ar, w.en, w.ar_desc, w.en_desc].some(s => (s || "").toLowerCase().includes(q));
+}
+
+function tag(w) {
+  const b = el("button", { type: "button", class: "tag " + w.pack, "aria-label": `${w.ar} ${w.code}` },
+    w.icon ? el("img", { src: w.icon, alt: "", width: "56", height: "56", loading: "lazy" }) : el("span", { class: "blank", text: "؟" }),
+    el("span", { class: "t" }, el("span", { class: "code", text: w.code }), el("span", { class: "ar", text: w.ar }), el("span", { class: "en", text: w.en })));
+  b.addEventListener("click", () => open(w.code));
+  return b;
+}
+
+function render() {
+  const q = $("#q").value;
+  const list = $("#list");
+  list.replaceChildren();
+  let shown = 0;
+  for (const p of ["playful", "military", "planned"]) {
+    if (pack !== "all" && pack !== p) continue;
+    const ws = DATA.filter(w => w.pack === p && matches(w, q));
+    if (!ws.length) continue;
+    shown += ws.length;
+    const first = ws[0].code, last = ws[ws.length - 1].code;
+    list.append(el("section", { class: "group " + p },
+      el("h2", {}, `${PACKS[p].ar}`, el("small", { text: `${PACKS[p].en} · ${first}${ws.length > 1 ? " → " + last : ""}` })),
+      el("p", { class: "note", text: PACKS[p].note }),
+      el("div", { class: "grid" }, ...ws.map(tag))));
+  }
+  if (!shown) list.append(el("p", { class: "empty", text: "لا يوجد سلاح بهذا الاسم. جرّب اسمًا آخر أو رمزًا مثل AB-W-026." }));
+}
+
+function stats(w) {
+  const s = w.stats || {};
+  const rows = [];
+  const add = (k, v, txt) => rows.push(el("div", { class: "stat" }, el("dt", { text: k }), el("dd", { class: txt ? "txt" : "", text: v })));
+  if (w.pack === "playful") {
+    if (s.speed) add("السرعة", num(s.speed) + " m/s");
+    add("التبريد", num(s.cool) + " s");
+    add("نصف قطر الإصابة", num(s.r) + " m");
+    add("العمر", num(s.life) + " s");
+    const EXTRA = { dive: ["مسافة الانقضاض", "m"], frost: ["مدة التجميد", "s"], linger: ["البقاء", "s"], field: ["مجال الجذب", "m"], tug: ["قوة السحب", "m/s"], cloud: ["نصف قطر الدخان", "m"], slow: ["الإبطاء", "×"], drag: ["مدة السحب", "s"], push: ["قوة الدفع", "m/s"], ahead: ["البعد أمام اليد", "m"], pellets: ["الكرات", ""] };
+    for (const [k, [lbl, u]] of Object.entries(EXTRA)) if (s[k] != null) add(lbl, num(s[k]) + (u ? " " + u : ""));
+  } else if (w.pack === "military") {
+    add("المسار", ARC[s.arc] || s.arc, true);
+    if (s.arc === "sortie" || s.arc === "cruise") add("السرعة", num(s.speed) + " u/s");
+    if (s.flight && s.arc !== "sortie") add("زمن الرحلة", `${num(s.flight[0])}–${num(s.flight[1])} s`);
+    add("الانفجار", "× " + num(s.blast) + `  (${num(0.022 * s.blast)} u)`);
+    add("الذخيرة", String(s.ammo));
+    add("التبريد", num(s.cooldown) + " s");
+    add("إعادة التعبئة", s.reload > 0 ? num(s.reload) + " s" : "عند الهبوط", !(s.reload > 0));
+    add("المطلق", LAUNCHER[s.launcher] || s.launcher, true);
+    if (s.salvo) add("الدفعة", s.salvo + " صواريخ", true);
+    if (s.split) add("القنيبلات", s.split + " عند 62٪", true);
+    if (s.bombs) add("القنابل", String(s.bombs));
+    if (s.crater_k) add("عمق الحفرة", "× " + num(s.crater_k));
+    if (s.nuke_r) add("نصف قطر التدمير", num(s.nuke_r) + " u");
+  }
+  return rows.length ? el("dl", { class: "stats", style: "margin:0" }, ...rows) : null;
+}
+
+function snippet(w) {
+  if (w.pack === "playful") return `var blaster := AbodenBlaster.new()\nworld.add_child(blaster)\nblaster.setup(self)\nblaster.style = "${w.id}"   # ${w.code}\nblaster.fire("right", origin, dir)`;
+  if (w.pack === "military") return `var ml := AbodenMilitaryLauncher.new()\nworld.add_child(ml)\nml.setup(self)\nml.fire(target, "${w.id}")   # ${w.code}`;
+  return `# ${w.code} محجوز: AbodenShotCatalog.RESERVED["${w.code}"]`;
+}
+
+function open(code) {
+  const i = DATA.findIndex(w => w.code === code);
+  if (i < 0) return;
+  const w = DATA[i];
+  const sheet = $("#sheet");
+  sheet.className = "sheet " + w.pack;
+  const tier = Number.isInteger(w.tier) ? `${w.tier} ${TIERS[w.tier]}` : null;
+  const chips = el("div", { class: "chips" },
+    el("span", { class: "chip code", text: w.code }),
+    el("span", { class: "chip pack", text: PACKS[w.pack].ar }),
+    w.id ? el("span", { class: "chip", style: "direction:ltr;font-family:var(--mono)", text: w.id }) : null,
+    ...["delivery", "trajectory", "hit", "role"].filter(k => w[k]).map(k => el("span", { class: "chip", text: AX[w[k]] || w[k] })),
+    tier ? el("span", { class: "chip", text: "الفئة " + tier }) : null);
+  const snip = snippet(w);
+  const copyBtn = el("button", { type: "button", class: "copy", text: "نسخ" });
+  const pre = el("pre", {}, el("code", { text: snip }));
+  copyBtn.addEventListener("click", () => {
+    const done = () => { copyBtn.textContent = "نُسخ"; setTimeout(() => copyBtn.textContent = "نسخ", 1400); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copyBtn.textContent = "حدّد ثم انسخ"; };
+    try { navigator.clipboard.writeText(snip).then(done, fallback); } catch (e) { fallback(); }
+  });
+  const prev = DATA[(i - 1 + DATA.length) % DATA.length], next = DATA[(i + 1) % DATA.length];
+  const nb = (w2, label) => { const b = el("button", { type: "button", text: `${label} ${w2.code} ${w2.ar}` }); b.addEventListener("click", () => open(w2.code)); return b; };
+  const closeBtn = el("button", { type: "button", class: "close", text: "إغلاق" });
+  closeBtn.addEventListener("click", close);
+  sheet.replaceChildren(...[
+    w.shot ? el("img", { class: "shot", src: w.shot, alt: `${w.ar} في مشهد العرض`, width: "960", height: "540" }) : null,
+    el("div", { class: "body" },
+      el("div", { class: "head" },
+        w.icon ? el("img", { src: w.icon, alt: "", width: "76", height: "76" }) : el("span", { class: "blank" }),
+        el("div", {}, el("h3", { id: "s-name", text: w.ar }), el("div", { class: "en", text: w.en })),
+        closeBtn),
+      chips,
+      w.ar_desc ? el("p", { class: "desc", text: w.ar_desc }) : null,
+      w.en_desc ? el("p", { class: "desc-en", text: w.en_desc }) : null,
+      w.example ? el("p", { class: "desc", style: "font-size:14px;color:var(--mute)" }, "مثال حقيقي: ", el("b", { style: "color:var(--fg);direction:ltr;unicode-bidi:isolate", text: w.example })) : null,
+      el("a", { class: "try", href: LAB + "?w=" + w.code, target: "_blank", rel: "noopener" }, "جرّب السلاح ▶"),
+      stats(w),
+      el("div", { class: "use" }, el("div", { class: "lbl" }, el("span", { text: w.pack === "planned" ? "الرمز المحجوز" : "الاستدعاء في Godot" }), copyBtn), pre),
+      el("div", { class: "nav" }, nb(prev, "→"), nb(next, "←")))].filter(Boolean));
+  $("#veil").hidden = false;
+  sheet.scrollTop = 0;
+  closeBtn.focus();
+}
+
+function close() { $("#veil").hidden = true; }
+
+$("#veil").addEventListener("click", e => { if (e.target.id === "veil") close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#veil").hidden) close(); });
+$("#q").addEventListener("input", render);
+header();
+render();
+const h = (location.hash || "").slice(1);
+if (/^AB-W-\d{3}$/.test(h)) open(h);
+</script>
+
+
+</body></html>

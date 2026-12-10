@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فهرس أصول عبودين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* فهرس كل الأصول: بحث وتصفية، بطاقات بصور مصغرة تُرسم في المتصفح، ولوحة عرض ثلاثي الأبعاد للأصل المختار */
+:root{
+  --bg:#e9ece2; --surface:#f8f9f4; --line:#d3d8c6; --ink:#1d2216; --muted:#5b6450;
+  --accent:#b0621a; --leaf:#4c6a2c; --chip:#eef1e6; --thumb:#dfe6d6;
+  --display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12150e; --surface:#1b1f15; --line:#2e3524; --ink:#e8ecdc; --muted:#9ca48d;
+  --accent:#e39a4c; --leaf:#93b263; --chip:#22271a; --thumb:#252b1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12150e; --surface:#1b1f15; --line:#2e3524; --ink:#e8ecdc; --muted:#9ca48d;
+  --accent:#e39a4c; --leaf:#93b263; --chip:#22271a; --thumb:#252b1d; color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-direction:column;gap:2px}
+.brand{font-family:var(--display);font-weight:600;font-size:13px;color:var(--muted);text-decoration:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;color:var(--leaf)}
+header p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 220px;min-width:0;font:500 15px var(--body);padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.packs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.packs::-webkit-scrollbar{display:none}
+.packs button,.toggle{flex:0 0 auto;white-space:nowrap;font:600 14px var(--display);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:5px 13px;cursor:pointer}
+.packs button small{font:500 11px var(--body);opacity:.75;margin-inline-start:4px}
+.packs button[aria-pressed=true],.toggle[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h2{font-family:var(--display);font-size:20px;margin:10px 0 0;display:flex;gap:8px;align-items:baseline}
+.group h2 small{font:500 12px var(--body);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);border-radius:12px;overflow:hidden;cursor:pointer;text-align:start;padding:0;color:inherit;font:inherit}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
+.card .img{aspect-ratio:1;background:var(--thumb);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .meta{padding:7px 9px;display:flex;flex-direction:column;gap:0;min-width:0}
+.card b{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card small{color:var(--muted);font-size:11px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+/* لوحة العرض */
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(10,12,8,.55)}
+.sheet[open]{display:flex;justify-content:center;align-items:flex-end}
+.box{background:var(--surface);width:min(980px,100%);max-height:94vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:760px){.sheet[open]{align-items:center}.box{border-radius:16px;flex-direction:row;height:min(640px,90vh)}}
+.stage{position:relative;flex:1 1 auto;min-height:300px;background:#cfe0ea;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.side{flex:0 0 320px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:44vh}
+@media (min-width:760px){.side{max-height:none}}
+.side h3{font-family:var(--display);font-size:24px;margin:0;line-height:1.15}
+.side .en{color:var(--muted);font-size:13px;direction:ltr;text-align:right}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:0}
+.facts dt{color:var(--muted)}.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:500 13px var(--body);border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chips button[aria-pressed=true]{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font:600 13px var(--body);color:var(--leaf);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:5px 10px}
+.close{position:absolute;top:10px;left:10px;font:600 14px var(--body);background:rgba(20,24,14,.62);color:#f1f3e8;border:0;border-radius:8px;padding:5px 12px;cursor:pointer}
+.lbl{font-size:12px;color:var(--muted);margin:2px 0 -4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">عبودين قيمز · مستودع الأصول</span>
+    <h1>فهرس الأصول</h1>
+    <p>كل أصول المستودع في صفحة واحدة، من كل الحزم، ومعها الشخصيات ثنائية الأبعاد (ستيك مان وشخبطات عبودين) بحركاتها. ابحث بالاسم، صفِّ حسب الحزمة، وكل نوع داخل الأصل (مثل السخان وعداد الماء داخل أدوات السباكة) له بطاقته. اضغط أي بطاقة لتشوفها ثلاثية الأبعاد وتجرب قوالبها. الصور المصغرة تُرسم في متصفحك من الكود نفسه.</p>
+  </header>
+  <div class="bar">
+    <div class="row"><input type="search" id="q" placeholder="ابحث: دلة، خيمة، tank…" aria-label="بحث"><button class="toggle" id="mirrors" type="button" aria-pressed="false">نسخ لو-بولي وروبلكس</button><span class="count" id="count"></span></div>
+    <div class="packs" id="packs" role="group" aria-label="الحزم"></div>
+  </div>
+  <main id="list"></main>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
+  <div class="box">
+    <div class="stage" id="stage"><button class="close" id="close" type="button">إغلاق</button></div>
+    <div class="side">
+      <div><h3 id="dName"></h3><div class="en" id="dEn"></div></div>
+      <dl class="facts" id="dFacts"></dl>
+      <div class="lbl">القوالب</div><div class="chips" id="dPresets"></div>
+      <div class="lbl">الجودة</div><div class="chips" id="dQ"></div>
+      <div class="links" id="dLinks"></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="core/math.js"></script>
+<script src="core/builder.js"></script>
+<script src="core/tree.js"></script>
+<script src="core/texture.js"></script>
+<script src="core/mud.js"></script>
+<script src="core/skeleton.js"></script>
+<script src="plants/palm.js"></script>
+<script src="plants/trees.js"></script>
+<script src="plants/shrubs.js"></script>
+<script src="architecture/najdi.js"></script>
+<script src="architecture/house.js"></script>
+<script src="architecture/water.js"></script>
+<script src="architecture/fort.js"></script>
+<script src="animals/camel.js"></script>
+<script src="animals/sheep.js"></script>
+<script src="animals/equine.js"></script>
+<script src="characters/shaib.js"></script>
+<script src="characters/people.js"></script>
+<script src="souq/souq.js"></script>
+<script src="majlis/majlis.js"></script>
+<script src="terrain/rocks.js"></script>
+<script src="terrain/dunes.js"></script>
+<script src="vehicles/vehicles.js"></script>
+<script src="badia/badia.js"></script>
+<script src="lowpoly/lp-schemas.js"></script>
+<script src="lowpoly/lp-core.js"></script>
+<script src="lowpoly/lp-animals.js"></script>
+<script src="lowpoly/lp-architecture.js"></script>
+<script src="lowpoly/lp-badia.js"></script>
+<script src="lowpoly/lp-characters.js"></script>
+<script src="lowpoly/lp-majlis.js"></script>
+<script src="lowpoly/lp-plants.js"></script>
+<script src="lowpoly/lp-souq.js"></script>
+<script src="lowpoly/lp-terrain.js"></script>
+<script src="lowpoly/lp-vehicles.js"></script>
+<script src="kit/kit-core.js"></script>
+<script src="kit/kit-build.js"></script>
+<script src="kit/kit-buildings.js"></script>
+<script src="kit/kit-fantasy.js"></script>
+<script src="kit/kit-food.js"></script>
+<script src="kit/kit-fun.js"></script>
+<script src="kit/kit-home.js"></script>
+<script src="kit/kit-home2.js"></script>
+<script src="kit/kit-mall.js"></script>
+<script src="kit/kit-nature.js"></script>
+<script src="kit/kit-park.js"></script>
+<script src="kit/kit-people.js"></script>
+<script src="kit/kit-props.js"></script>
+<script src="kit/kit-street.js"></script>
+<script src="kit/kit-tools.js"></script>
+<script src="kit/kit-vehicles.js"></script>
+<script src="military/mil-core.js"></script>
+<script src="military/mil-buildings.js"></script>
+<script src="military/mil-camp.js"></script>
+<script src="military/mil-gear.js"></script>
+<script src="military/mil-people.js"></script>
+<script src="military/mil-rooms.js"></script>
+<script src="military/mil-vehicles.js"></script>
+<script src="theeban/tb-core.js"></script>
+<script src="theeban/tb-corridor.js"></script>
+<script src="theeban/tb-facility.js"></script>
+<script src="theeban/tb-items.js"></script>
+<script src="theeban/tb-land.js"></script>
+<script src="theeban/tb-props.js"></script>
+<script src="theeban/tb-rooms.js"></script>
+<script src="theeban/tb-security.js"></script>
+<script src="theeban/tb-tunnel.js"></script>
+<script src="heritage/hr-core.js"></script>
+<script src="heritage/hr-badia.js"></script>
+<script src="heritage/hr-coffee.js"></script>
+<script src="heritage/hr-kitchen.js"></script>
+<script src="heritage/hr-leather.js"></script>
+<script src="heritage/hr-light.js"></script>
+<script src="heritage/hr-personal.js"></script>
+<script src="heritage/hr-storage.js"></script>
+<script src="roblox/rbx-core.js"></script>
+<script src="roblox/rbx-export.js"></script>
+<script src="roblox/rbx-people.js"></script>
+<script src="ramla/rm-core.js"></script>
+<script src="ramla/rm-arabia-animals.js"></script>
+<script src="ramla/rm-arabia-land.js"></script>
+<script src="ramla/rm-desert-animals.js"></script>
+<script src="ramla/rm-jungle-animals.js"></script>
+<script src="ramla/rm-jungle-animals2.js"></script>
+<script src="ramla/rm-jungle-plants.js"></script>
+<script src="ramla/rm-land.js"></script>
+<script src="core/viewer-three.js"></script>
+<script src="stickman/stickman.js"></script>
+<script src="sketch/sketch.js"></script>
+<script>
+(function(){
+'use strict';
+const T = THREE, A = AA.assets, X = AA.three, $ = id => document.getElementById(id);
+// ---------- الحزم ----------
+const REAL = { plants: 'نباتات', architecture: 'عمارة', animals: 'حيوانات', characters: 'شخصيات', souq: 'السوق', majlis: 'المجلس', terrain: 'البيئة', vehicles: 'مركبات', badia: 'البادية' };
+const PACKS = [
+  { key: 'real', name: 'الواقعية', test: (id, a) => REAL[a.category] && !/^(lp|kit|rbx|mil|tb|hr|rm)_/.test(id), group: a => REAL[a.category], gallery: 'index.html', file: id => 'export/realistic/' + id + '.glb' },
+  { key: 'hr', name: 'المقتنيات التراثية', test: id => id.startsWith('hr_'), group: a => (AA.hr && AA.hr.GROUPS[a.group]) || a.group, gallery: 'heritage/index.html', file: id => 'heritage/export/' + id + '.glb' },
+  { key: 'kit', name: 'الأساسيات', test: id => id.startsWith('kit_'), group: a => (AA.kit && AA.kit.GROUPS[a.group]) || a.group, gallery: 'kit/index.html' },
+  { key: 'mil', name: 'المعسكرات', test: id => id.startsWith('mil_'), group: a => (AA.kit && AA.kit.GROUPS[a.group]) || a.group, gallery: 'military/index.html' },
+  { key: 'tb', name: 'ذيبان', test: id => id.startsWith('tb_'), group: a => (AA.tb && AA.tb.GROUPS && AA.tb.GROUPS[a.group]) || a.group, gallery: 'theeban/index.html', file: id => 'theeban/export/models/' + id + '.glb' },
+  { key: 'rm', name: 'رملة ومرج', test: id => id.startsWith('rm_'), group: a => (AA.ramla && AA.ramla.GROUPS && AA.ramla.GROUPS[a.group]) || a.group, gallery: 'ramla/index.html', file: id => 'ramla/export/' + id + '.glb' },
+  { key: 'sm', name: 'ستيك مان', d2: true, test: () => false, gallery: 'stickman/index.html' },
+  { key: 'sk', name: 'شخبطات عبودين', d2: true, test: () => false, gallery: 'sketch/index.html' },
+  { key: 'lp', name: 'لو-بولي', mirror: true, test: id => id.startsWith('lp_'), group: a => REAL[(A[a.id.slice(3)] || {}).category] || a.category, gallery: 'lowpoly/index.html' },
+  { key: 'rbx', name: 'روبلكس', mirror: true, test: id => id.startsWith('rbx_'), group: a => (AA.kit && AA.kit.GROUPS[a.group]) || a.group, gallery: 'roblox/index.html', file: id => 'roblox/export/models/' + id + '.rbxmx', fileLabel: 'ملف Studio' }
+];
+// كل نوع داخل الأصل (مثل: سخان، عداد ماء، شفاط داخل «أدوات سباكة») بطاقة مستقلة، من أول قائمة أنواع في معاملاته
+const VAR_KEYS = ['kind', 'type', 'item', 'items', 'piece', 'style', 'body', 'shape', 'layout', 'goods', 'load', 'biome'];
+const items = [];
+for (const [id, a] of Object.entries(A)) {
+  const pk = PACKS.find(p => p.test(id, a)); if (!pk || typeof a.generate !== 'function') continue;
+  const base = { a, pk, group: pk.group(a) || 'أخرى' }, en = (a.nameEn || '') + ' ' + id;
+  const vs = (a.schema || []).find(s => s.type === 'enum' && VAR_KEYS.includes(s.key) && s.options && s.options.length > 1);
+  if (!vs) { items.push(Object.assign({ id, key: id, label: a.name, sub: id, over: {}, text: (a.name + ' ' + en).toLowerCase() }, base)); continue; }
+  for (const [v, lab] of vs.options) items.push(Object.assign({ id, key: id + ':' + v, label: lab, sub: a.name, over: { [vs.key]: v }, text: (lab + ' ' + a.name + ' ' + en + ' ' + v).toLowerCase() }, base));
+}
+// شخصيات ثنائية الأبعاد (Canvas): ستيك مان وشخبطات عبودين — بطاقة لكل شخصية، وتعرض حركاتها في لوحة العرض
+const PK2 = k => PACKS.find(p => p.key === k);
+if (window.StickMan) for (const [pid, pr] of Object.entries(StickMan.PRESETS)) items.push({ id: 'stick_' + pid, key: 'stick_' + pid, label: pr.name, sub: 'stickman · ' + pid, over: {}, d2: 'sm', ref: pid, pk: PK2('sm'), group: 'شخصيات عصوية', text: (pr.name + ' ستيك مان stickman ' + pid).toLowerCase() });
+if (window.AASketch) AASketch.CH.forEach((c, i) => items.push({ id: 'sketch_' + (i + 1), key: 'sketch_' + (i + 1), label: c.name, sub: 'sketch · ' + (i + 1), over: {}, d2: 'sk', ref: i, pk: PK2('sk'), group: 'المجموعة ' + (Math.floor(i / 9) + 1).toLocaleString('ar-SA'), text: (c.name + ' شخبطات sketch').toLowerCase() }));
+const SM_THUMB = { classic: 'idle', ninja: 'kick', samurai: 'slash', hero: 'cheer', king: 'wave', saudi: 'wave', boxer: 'punch', player: 'run', robot: 'dance' };
+function draw2(ctx, it, w, h, t, state) {
+  ctx.fillStyle = '#fbf9f4'; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(80,120,190,0.12)'; ctx.lineWidth = 1; for (let y = 24; y < h; y += 22) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  if (it.d2 === 'sm') { const s = state.sm, sc = w <= 300 ? Math.min(w / 120, h / 150) * 0.95 : Math.min(w / 190, h / 200); s.opt.scale = sc; ctx.strokeStyle = 'rgba(27,26,28,.45)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(w * 0.15, h * 0.86); ctx.lineTo(w * 0.85, h * 0.86); ctx.stroke(); s.draw(ctx, w / 2 - (s.pose.x || 0) * sc * 0.5, h * 0.86); }
+  else { const sc = Math.min(w / 230, h / 320); AASketch.render(ctx, it.ref, AASketch.pose(state.a, t), w / 2 + 0, h * 0.88, sc, t); }
+}
+function state2(it) {
+  if (it.d2 === 'sm') { const s = new StickMan({ preset: it.ref, trail: true }); return { sm: s }; }
+  return { a: AASketch.actor(it.ref) };
+}
+let pack = 'all', showMirrors = false, query = '';
+try { const s = JSON.parse(localStorage.getItem('aa-catalog') || '{}'); pack = s.pack || pack; showMirrors = !!s.mirrors; } catch (e) {}
+const save = () => { try { localStorage.setItem('aa-catalog', JSON.stringify({ pack, mirrors: showMirrors })); } catch (e) {} };
+
+// ---------- صور مصغرة: رسّام واحد مخفي، طابور حسب الظهور على الشاشة ----------
+let thumbR = null; const thumbScene = new T.Scene();
+thumbScene.add(new T.HemisphereLight(0xeef3ff, 0x8a7458, 1.15)); const sun = new T.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 6); thumbScene.add(sun);
+const thumbCam = new T.PerspectiveCamera(30, 1, 0.01, 2000);
+function initThumb() { if (thumbR) return thumbR; try { thumbR = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); } catch (e) { thumbR = false; return false; } thumbR.setSize(240, 240); thumbR.setPixelRatio(1); thumbR.outputEncoding = T.sRGBEncoding; thumbR.toneMapping = T.ACESFilmicToneMapping; thumbR.toneMappingExposure = 1.05; return thumbR; }
+function frame(cam, obj, dir) {
+  const box = new T.Box3().setFromObject(obj), c = box.getCenter(new T.Vector3()), s = box.getSize(new T.Vector3()), r = Math.max(0.05, s.length() / 2);
+  const d = r / Math.sin(T.MathUtils.degToRad(cam.fov / 2)) * 0.95; cam.position.copy(c).addScaledVector((dir || new T.Vector3(1, 0.65, 1.35)).normalize(), d); cam.near = d / 100; cam.far = d * 10; cam.updateProjectionMatrix(); cam.lookAt(c); return c;
+}
+const cache = {};
+function thumb(it) {
+  if (cache[it.key]) return cache[it.key];
+  if (it.d2) { let url = null; try { const c = document.createElement('canvas'); c.width = c.height = 240; const ctx = c.getContext('2d'), st = state2(it);
+    if (st.sm) { st.sm.opt.trail = false; st.sm.play(SM_THUMB[it.ref] || 'idle'); for (let k = 0; k < 40; k++) st.sm.update(st.sm.anim.dur ? st.sm.anim.dur * 0.38 / 40 : 0.02); st.sm.fx = []; }
+    draw2(ctx, it, 240, 240, 2, st); url = c.toDataURL('image/png'); } catch (e) { console.warn(it.id, e); } return (cache[it.key] = url || 'x'); }
+  const R = initThumb(); if (!R) return null;
+  let url = null;
+  try { const out = it.a.generate(AA.params(it.a, Object.assign({ seed: 1 }, it.over)), 'low'), b = X.build(out, 'low'), g = X.instance(b); thumbScene.add(g); frame(thumbCam, g); R.render(thumbScene, thumbCam); url = R.domElement.toDataURL('image/png'); thumbScene.remove(g); X.release(g); X.dispose(b); } catch (e) { console.warn(it.id, e); }
+  return (cache[it.key] = url || 'x');
+}
+const queue = []; let busy = false;
+function pump() { if (busy) return; busy = true; const step = () => { const el = queue.shift(); if (!el) { busy = false; return; } if (el.isConnected && !el.dataset.done) { const url = thumb(el._it); el.dataset.done = 1; const box = el.querySelector('.img'); box.textContent = ''; if (url && url !== 'x') { const im = new Image(); im.alt = ''; im.src = url; box.appendChild(im); } else box.textContent = 'بدون صورة'; } setTimeout(step, 0); }; step(); }
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); } pump(); }, { rootMargin: '300px' }) : null;
+
+// ---------- القائمة ----------
+function renderPacks() {
+  const visible = PACKS.filter(p => !p.mirror || showMirrors), c = k => items.filter(i => (k === 'all' ? (!i.pk.mirror || showMirrors) : i.pk.key === k)).length;
+  if (pack !== 'all' && !visible.some(p => p.key === pack)) pack = 'all';
+  $('packs').innerHTML = '';
+  for (const [k, n] of [['all', 'الكل']].concat(visible.map(p => [p.key, p.name]))) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(pack === k)); b.innerHTML = `${n}<small>${c(k).toLocaleString('ar-SA')}</small>`; b.onclick = () => { pack = k; save(); renderPacks(); renderList(); }; $('packs').appendChild(b); }
+}
+function renderList() {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = items.filter(i => (pack === 'all' ? (!i.pk.mirror || showMirrors) : i.pk.key === pack) && words.every(w => i.text.includes(w)));
+  $('count').textContent = list.length.toLocaleString('ar-SA') + ' عنصر من ' + new Set(list.map(i => i.id)).size.toLocaleString('ar-SA') + ' أصل';
+  const main = $('list'); main.innerHTML = '';
+  if (!list.length) { main.innerHTML = '<p class="empty">ما فيه أصل بهذا الاسم.</p>'; return; }
+  const groups = new Map(); for (const i of list) { const k = i.pk.name + ' · ' + i.group; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
+  for (const [k, arr] of groups) {
+    const sec = document.createElement('section'); sec.className = 'group';
+    const [pn, gn] = k.split(' · '); sec.innerHTML = `<h2>${gn}<small>${pn} — ${arr.length.toLocaleString('ar-SA')}</small></h2>`;
+    const cards = document.createElement('div'); cards.className = 'cards';
+    for (const it of arr) { const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b._it = it; const url = cache[it.key];
+      b.innerHTML = `<div class="img">${url && url !== 'x' ? `<img alt="" src="${url}">` : '…'}</div><div class="meta"><b></b><small></small></div>`; b.querySelector('b').textContent = it.label; b.querySelector('small').textContent = it.sub; b.title = it.id;
+      if (url) b.dataset.done = 1; else if (io) io.observe(b); else queue.push(b);
+      b.onclick = () => open(it); cards.appendChild(b); }
+    sec.appendChild(cards); main.appendChild(sec);
+  }
+  if (!io) pump();
+}
+$('q').addEventListener('input', e => { query = e.target.value; renderList(); });
+$('mirrors').setAttribute('aria-pressed', String(showMirrors));
+$('mirrors').onclick = () => { showMirrors = !showMirrors; $('mirrors').setAttribute('aria-pressed', String(showMirrors)); save(); renderPacks(); renderList(); };
+
+// ---------- العرض ثلاثي الأبعاد ----------
+let R2 = null, scene2, cam2, ctl, cur = null, built = null, grp = null, q2 = 'med', over = {}, raf = 0;
+function init2() {
+  if (R2) return true;
+  try { R2 = new T.WebGLRenderer({ antialias: true }); } catch (e) { $('stage').insertAdjacentHTML('beforeend', '<p style="padding:20px">جهازك لا يدعم WebGL.</p>'); return false; }
+  R2.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R2.outputEncoding = T.sRGBEncoding; R2.toneMapping = T.ACESFilmicToneMapping; R2.toneMappingExposure = 1.05; R2.shadowMap.enabled = true;
+  X.anisotropy = Math.min(8, R2.capabilities.getMaxAnisotropy());
+  $('stage').prepend(R2.domElement);
+  scene2 = new T.Scene(); scene2.background = new T.Color('#cfe0ea');
+  scene2.add(new T.HemisphereLight(0xeef3ff, 0x8a7458, 1.1)); const s = new T.DirectionalLight(0xffffff, 1.7); s.position.set(5, 9, 6); s.castShadow = true; s.shadow.mapSize.set(1024, 1024); scene2.add(s); scene2.userData.sun = s;
+  const ground = new T.Mesh(new T.CircleGeometry(1, 48), new T.MeshStandardMaterial({ color: 0xd9c9a8, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene2.add(ground); scene2.userData.ground = ground;
+  cam2 = new T.PerspectiveCamera(35, 1, 0.01, 3000); ctl = new T.OrbitControls(cam2, R2.domElement); ctl.enableDamping = true;
+  return true;
+}
+function resize2() { const el = $('stage'), w = el.clientWidth, h = el.clientHeight; R2.setSize(w, h, false); cam2.aspect = w / Math.max(1, h); cam2.updateProjectionMatrix(); }
+function show() {
+  if (grp) { scene2.remove(grp); X.release(grp); X.dispose(built); grp = null; }
+  const it = cur, out = it.a.generate(AA.params(it.a, Object.assign({ seed: 1 }, over)), q2);
+  built = X.build(out, q2); grp = X.instance(built); grp.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene2.add(grp);
+  if (built.clips && Object.keys(built.clips).length && X.play) { const first = Object.keys(built.clips).find(k => /idle|walk|وقوف/.test(k)) || Object.keys(built.clips)[0]; try { X.play(grp, first); } catch (e) {} }
+  const box = new T.Box3().setFromObject(grp), s = box.getSize(new T.Vector3()), rad = Math.max(0.3, Math.hypot(s.x, s.z));
+  scene2.userData.ground.scale.setScalar(rad * 1.6); const sun = scene2.userData.sun; sun.shadow.camera.left = sun.shadow.camera.bottom = -rad; sun.shadow.camera.right = sun.shadow.camera.top = rad; sun.shadow.camera.updateProjectionMatrix();
+  const c = frame(cam2, grp); ctl.target.copy(c); ctl.update();
+  const m = out.meta || {};
+  $('dFacts').innerHTML = '';
+  const fact = (k, v) => { if (v == null || v === '') return; $('dFacts').insertAdjacentHTML('beforeend', `<dt>${k}</dt><dd></dd>`); $('dFacts').lastElementChild.textContent = v; };
+  fact('المعرّف', it.id); fact('الحزمة', it.pk.name + ' — ' + it.group); fact('المثلثات', out.triangles.toLocaleString('ar-SA')); fact('الأجزاء', Object.keys(out.parts).length.toLocaleString('ar-SA'));
+  fact('المقاس', `${s.x.toFixed(2)} × ${s.y.toFixed(2)} × ${s.z.toFixed(2)} م`); fact('المعاملات', (it.a.schema || []).length.toLocaleString('ar-SA')); if (built.clips) fact('الحركات', Object.keys(built.clips).join('، '));
+}
+// لوحة عرض الشخصيات ثنائية الأبعاد
+let c2 = null;
+function open2(it) {
+  cur = it; if (R2) R2.domElement.style.display = 'none';
+  if (!c2) { c2 = document.createElement('canvas'); c2.style.cssText = 'display:block;width:100%;height:100%'; $('stage').prepend(c2); }
+  c2.style.display = 'block';
+  const st = state2(it), moves = it.d2 === 'sm' ? Object.entries(StickMan.ANIMS).map(([k, a]) => [k, a.label]) : Object.keys(AASketch.ACTS).map(k => [k, k]);
+  $('dName').textContent = it.label; $('dEn').textContent = it.d2 === 'sm' ? 'Stickman · ' + it.ref : 'Sketch character #' + (it.ref + 1);
+  $('dFacts').innerHTML = '';
+  const fact = (k, v) => { $('dFacts').insertAdjacentHTML('beforeend', `<dt>${k}</dt><dd></dd>`); $('dFacts').lastElementChild.textContent = v; };
+  fact('المعرّف', it.id); fact('الحزمة', it.pk.name + ' — ' + it.group); fact('النوع', 'ثنائي الأبعاد، يُرسم بالكود على Canvas'); fact('الحركات', moves.length.toLocaleString('ar-SA'));
+  if (it.d2 === 'sm') { const o = StickMan.PRESETS[it.ref], acc = [o.hat && ({ headband: 'عصابة', mask: 'قناع', crown: 'تاج', cap: 'كاب', topknot: 'كعكة شعر', shmagh: 'شماغ وعقال' })[o.hat], o.cape && 'عباءة', o.scarf && 'وشاح', o.gloves && 'قفازات', o.weapon && ({ sword: 'سيف', bat: 'مضرب', staff: 'عصا' })[o.weapon], o.head === 'square' && 'رأس مربع'].filter(Boolean); if (acc.length) fact('الإكسسوارات', acc.join('، ')); }
+  $('dPresets').previousElementSibling.textContent = 'الحركات';
+  const pr = $('dPresets'); pr.innerHTML = '';
+  let T2 = 0; const play = k => { if (st.sm) st.sm.play(k); else { st.a.act = k; st.a.t0 = T2; } pr.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === k))); };
+  for (const [k, n] of moves) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.dataset.k = k; b.onclick = () => play(k); pr.appendChild(b); }
+  $('dQ').previousElementSibling.hidden = true; $('dQ').hidden = true;
+  const ln = $('dLinks'); ln.innerHTML = ''; 
+  $('sheet').setAttribute('open', ''); document.body.style.overflow = 'hidden';
+  play(it.d2 === 'sm' ? (SM_THUMB[it.ref] === 'idle' ? 'dance' : SM_THUMB[it.ref]) : 'يرقص');
+  cancelAnimationFrame(raf); let last = performance.now();
+  const loop = t => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000); last = t; T2 += dt;
+    const el = $('stage'), dpr = Math.min(devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight; if (c2.width !== Math.round(w * dpr) || c2.height !== Math.round(h * dpr)) { c2.width = Math.round(w * dpr); c2.height = Math.round(h * dpr); }
+    const ctx = c2.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (st.sm) { st.sm.update(dt); if (st.sm.moved) st.sm.moved = 0; if (st.sm.state === 'idle' && !st.sm.anim.loop) {} }
+    else if (st.a.act && T2 - st.a.t0 > AASketch.ACTS[st.a.act]) st.a.t0 = T2; // تكرار الحركة المختارة
+    draw2(ctx, it, w, h, T2, st); };
+  raf = requestAnimationFrame(loop);
+  $('close').focus();
+}
+function open(it) {
+  if (it.d2) return open2(it);
+  if (c2) c2.style.display = 'none'; $('dPresets').previousElementSibling.textContent = 'القوالب'; $('dQ').previousElementSibling.hidden = false; $('dQ').hidden = false;
+  if (!init2()) return;
+  R2.domElement.style.display = 'block';
+  cur = it; over = Object.assign({}, it.over); q2 = 'med';
+  $('dName').textContent = it.label === it.a.name ? it.a.name : it.a.name + ': ' + it.label; $('dEn').textContent = it.a.nameEn || '';
+  const pr = $('dPresets'); pr.innerHTML = '';
+  for (const [n, o] of [['الافتراضي', {}]].concat(Object.entries(it.a.presets || {}))) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(!Object.keys(o).length)); b.onclick = () => { over = Object.assign({}, it.over, o); pr.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }; pr.appendChild(b); }
+  const qq = $('dQ'); qq.innerHTML = '';
+  for (const [k, n] of [['high', 'عالية'], ['med', 'متوسطة'], ['low', 'خفيفة']]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(k === q2)); b.onclick = () => { q2 = k; qq.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }; qq.appendChild(b); }
+  const ln = $('dLinks'); ln.innerHTML = '';
+  const link = (href, txt, dl) => { const a = document.createElement('a'); a.href = href; a.textContent = txt; if (dl) a.setAttribute('download', ''); ln.appendChild(a); };
+  
+  if (false) link(it.pk.file(it.id), 'تحميل ' + (it.pk.fileLabel || 'GLB'), true);
+  $('sheet').setAttribute('open', ''); document.body.style.overflow = 'hidden';
+  resize2(); show(); cancelAnimationFrame(raf); let last = performance.now();
+  const loop = t => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (t - last) / 1000); last = t; if (X.tick) X.tick(t / 1000, dt); ctl.update(); R2.render(scene2, cam2); }; raf = requestAnimationFrame(loop);
+  $('close').focus();
+}
+function close() { $('sheet').removeAttribute('open'); document.body.style.overflow = ''; cancelAnimationFrame(raf); if (cur && cur.d2) { cur = null; return; } if (grp) { scene2.remove(grp); X.release(grp); X.dispose(built); grp = null; } }
+$('close').onclick = close; $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').hasAttribute('open')) close(); });
+addEventListener('resize', () => { if (R2 && $('sheet').hasAttribute('open') && !(cur && cur.d2)) resize2(); });
+const hash = decodeURIComponent((location.hash || '').slice(1));
+renderPacks(); renderList();
+if (hash) { const it = items.find(i => i.key === hash || i.id === hash); if (it) open(it); }
+window.__catalog = { items, thumb, open };
+})();
+</script>
+</body>
+</html>

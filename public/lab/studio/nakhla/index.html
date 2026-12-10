@@ -1,0 +1,480 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>نخلة عبودين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column — 3D viewer on top, compact parameter grid below, dev log at the end */
+:root{
+  --bg:#e9ece2; --surface:#f8f9f4; --line:#d3d8c6; --ink:#1d2216; --muted:#5b6450;
+  --accent:#b0621a; --leaf:#4c6a2c;
+  --display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12150e; --surface:#1b1f15; --line:#2e3524; --ink:#e8ecdc; --muted:#9ca48d;
+  --accent:#e39a4c; --leaf:#93b263; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12150e; --surface:#1b1f15; --line:#2e3524; --ink:#e8ecdc; --muted:#9ca48d;
+  --accent:#e39a4c; --leaf:#93b263; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;direction:rtl}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-direction:column;gap:2px}
+.brand{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.titleRow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0;color:var(--leaf);text-wrap:balance}
+.ver{font-family:var(--body);font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
+header p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.viewer{position:relative;height:clamp(340px,62vh,640px);border-radius:14px;overflow:hidden;background:#cfe0ea;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;inset:auto 10px 10px 10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud span{background:rgba(20,24,14,.62);color:#f1f3e8;font-size:12px;padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums;backdrop-filter:blur(4px)}
+.hint{position:absolute;top:10px;right:10px;background:rgba(20,24,14,.55);color:#f1f3e8;font-size:12px;padding:3px 9px;border-radius:7px;pointer-events:none;transition:opacity .6s}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:500;font-size:14px}
+.ctl output{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:500 14px var(--body);padding:7px 4px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--leaf);color:var(--surface)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--body);border-radius:9px;padding:9px 16px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toast{color:var(--muted);font-size:13px;align-self:center}
+.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.log h2{font-family:var(--display);font-size:20px;margin:0 0 4px;color:var(--ink)}
+.log ul{margin:0;padding-inline-start:18px;color:var(--muted)}
+.log li{margin:2px 0}
+.status{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.status span{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--muted)}
+.status span.ok{border-color:var(--leaf);color:var(--leaf)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">عبودين قيمز · مستودع الأصول</div>
+    <div class="titleRow"><h1>النخلة</h1><span class="ver">v0.1</span></div>
+    <p>نخلة مبنية بالكود بالكامل، بدون أي ملف موديل. غيّر القيم وشاهد عدد المثلثات وأوامر الرسم، فهي اللي تحدد الحمل على كرت الشاشة.</p>
+  </header>
+
+  <div class="viewer" id="viewer">
+    <div class="hint" id="hint">اسحب للتدوير · قرّب بإصبعين</div>
+    <div class="hud"><span id="sTris">—</span><span id="sCalls">—</span><span id="sFps">—</span></div>
+  </div>
+
+  <section class="panel" aria-label="إعدادات النخلة">
+    <div class="grid">
+      <div class="ctl"><label for="height">طول الجذع <output id="o-height"></output></label><input type="range" id="height" min="2" max="14" step="0.5" value="8"></div>
+      <div class="ctl"><label for="fronds">عدد السعف الأخضر <output id="o-fronds"></output></label><input type="range" id="fronds" min="10" max="44" step="1" value="28"></div>
+      <div class="ctl"><label for="dry">السعف اليابس <output id="o-dry"></output></label><input type="range" id="dry" min="0" max="16" step="1" value="7"></div>
+      <div class="ctl"><label for="frondLen">طول السعفة <output id="o-frondLen"></output></label><input type="range" id="frondLen" min="2" max="5" step="0.1" value="3.6"></div>
+      <div class="ctl"><label for="lean">ميلان الجذع <output id="o-lean"></output></label><input type="range" id="lean" min="0" max="1" step="0.05" value="0.35"></div>
+      <div class="ctl"><label for="bunches">العذوق <output id="o-bunches"></output></label><input type="range" id="bunches" min="0" max="7" step="1" value="4"></div>
+      <div class="ctl"><label for="wind">قوة الرياح <output id="o-wind"></output></label><input type="range" id="wind" min="0" max="1.5" step="0.05" value="0.55"></div>
+      <div class="ctl"><label>مرحلة التمر</label>
+        <div class="seg" id="stage"><button type="button" data-v="khalal">خلال</button><button type="button" data-v="rutab" aria-pressed="true">رطب</button><button type="button" data-v="tamr">تمر</button></div></div>
+      <div class="ctl"><label>الجودة</label>
+        <div class="seg" id="quality"><button type="button" data-v="high">عالية</button><button type="button" data-v="med" aria-pressed="true">متوسطة</button><button type="button" data-v="low">خفيفة</button></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="newSeed" type="button">نخلة جديدة</button>
+      <button class="btn ghost" id="copy" type="button">نسخ إعدادات هذه النخلة</button>
+      <span class="toast" id="toast" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel log">
+    <div>
+      <h2>الموجود في هذا الإصدار</h2>
+      <ul>
+        <li>جذع منحني بالكرب المتراكب، أنعم قرب الأرض</li>
+        <li>سعف أخضر بالخوص على شكل V والشوك عند قاعدته</li>
+        <li>سعف يابس متدلٍّ تحت التاج</li>
+        <li>عذوق بعراجين وشماريخ، وثلاث مراحل للتمر</li>
+        <li>حركة الرياح تُحسب داخل كرت الشاشة، والنخلة كاملة في 3 أوامر رسم فقط</li>
+      </ul>
+    </div>
+    <div>
+      <h2>الحالة</h2>
+      <div class="status"><span class="ok">يعمل في المتصفح</span><span>لم يُنقل لمحرك بعد</span><span>لم تختبره على جهازك</span></div>
+      <ul style="margin-top:10px">
+        <li>القادم: تحسين الخوص والليف، فسيلة صغيرة، ونقل الكود للمحرك اللي تختاره</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+const V3 = THREE.Vector3, UP = new V3(0,1,0), DOWN = new V3(0,-1,0);
+
+// ---------- params ----------
+const P = {seed: 20261023, height:8, fronds:28, dry:7, frondLen:3.6, lean:0.35, bunches:4, wind:0.55, stage:'rutab', quality:'med'};
+const Q = {
+  high:{radial:14, ringsPerM:16, rachisSegs:12, leaflets:46, leafSegs:3, strands:20, perStrand:9},
+  med: {radial:10, ringsPerM:12, rachisSegs:9,  leaflets:32, leafSegs:2, strands:14, perStrand:8},
+  low: {radial:7,  ringsPerM:8,  rachisSegs:6,  leaflets:18, leafSegs:1, strands:8,  perStrand:6}
+};
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const frac=x=>x-Math.floor(x);
+function col(hex){return new THREE.Color(hex).convertSRGBToLinear();}
+function mix(c1,c2,t){return c1.clone().lerp(c2,clamp(t,0,1));}
+function vary(c,rng,amt){const k=1+(rng()-.5)*amt;return new THREE.Color(c.r*k,c.g*k,c.b*k);}
+
+// ---------- geometry builder ----------
+class Builder{
+  constructor(){this.p=[];this.c=[];this.s=[];this.ph=[];this.f=[];this.i=[];}
+  v(p,c,sway,phase,flut){this.p.push(p.x,p.y,p.z);this.c.push(c.r,c.g,c.b);this.s.push(sway);this.ph.push(phase);this.f.push(flut);return this.p.length/3-1;}
+  t(a,b,c){this.i.push(a,b,c);}
+  build(){
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));
+    g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));
+    g.setAttribute('aSway',new THREE.Float32BufferAttribute(this.s,1));
+    g.setAttribute('aPhase',new THREE.Float32BufferAttribute(this.ph,1));
+    g.setAttribute('aFlutter',new THREE.Float32BufferAttribute(this.f,1));
+    g.setIndex(this.i); g.computeVertexNormals(); return g;
+  }
+}
+// tube along points with per-ring radius, n sides
+function tube(B,pts,radii,n,colorFn,swayFn,phase,flutFn){
+  const rings=[];
+  for(let i=0;i<pts.length;i++){
+    const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+    const tan=b.clone().sub(a).normalize();
+    let side=new V3().crossVectors(tan,UP); if(side.lengthSq()<1e-6) side.set(1,0,0); side.normalize();
+    const up=new V3().crossVectors(side,tan).normalize();
+    const ring=[];
+    for(let k=0;k<n;k++){
+      const ang=k/n*Math.PI*2;
+      const p=pts[i].clone().addScaledVector(side,Math.cos(ang)*radii[i]).addScaledVector(up,Math.sin(ang)*radii[i]);
+      ring.push(B.v(p,colorFn(i,k),swayFn(i),phase,flutFn?flutFn(i):0));
+    }
+    rings.push(ring);
+  }
+  for(let i=0;i<rings.length-1;i++)for(let k=0;k<n;k++){
+    const a=rings[i][k],b=rings[i][(k+1)%n],c=rings[i+1][(k+1)%n],d=rings[i+1][k];
+    B.t(a,b,c);B.t(a,c,d);
+  }
+}
+
+// ---------- trunk ----------
+function buildTrunk(B,rng,q){
+  const H=P.height, leanAng=rng()*Math.PI*2, ld=new V3(Math.cos(leanAng),0,Math.sin(leanAng));
+  const off=t=>P.lean*H*0.16*t*t;
+  const pt=t=>new V3(ld.x*off(t),H*t,ld.z*off(t));
+  const rows=Math.max(8,Math.round(H*q.ringsPerM)), n=q.radial;
+  const cDark=col('#4a3a2a'), cMid=col('#7a6249'), cLight=col('#a58a68'), cTop=col('#8a6c45');
+  const rings=[];
+  for(let j=0;j<=rows;j++){
+    const t=j/rows, y=t*H, c=pt(t);
+    const tan=pt(Math.min(1,t+0.01)).sub(pt(Math.max(0,t-0.01))).normalize();
+    let s1=new V3(1,0,0).addScaledVector(tan,-tan.x).normalize(); const s2=new V3().crossVectors(tan,s1).normalize();
+    const r=0.19+0.14*Math.exp(-y/0.35)-0.025*t;
+    const fade=smooth(0.5,2.2,y);
+    const ring=[];
+    for(let k=0;k<n;k++){
+      const a=k/n*Math.PI*2, stag=(k%2)*0.5;
+      const saw=frac(y*3.1+stag), bump=Math.pow(1-saw,1.6)*fade;
+      const rr=r*(1+0.17*bump+(rng()-.5)*0.03);
+      const p=c.clone().addScaledVector(s1,Math.cos(a)*rr).addScaledVector(s2,Math.sin(a)*rr);
+      let cc=mix(cDark,cLight,0.25+bump*0.75); cc=mix(cc,cMid,1-fade); if(t>0.94) cc=mix(cc,cTop,(t-0.94)/0.06);
+      ring.push(B.v(p,vary(cc,rng,0.18),0,0,0));
+    }
+    rings.push(ring);
+  }
+  for(let j=0;j<rows;j++)for(let k=0;k<n;k++){
+    const a=rings[j][k],b=rings[j][(k+1)%n],c=rings[j+1][(k+1)%n],d=rings[j+1][k];
+    B.t(a,c,b);B.t(a,d,c);
+  }
+  const top=pt(1), cap=B.v(top.clone().add(new V3(0,0.25,0)),cTop,0.05,0,0);
+  for(let k=0;k<n;k++)B.t(rings[rows][k],cap,rings[rows][(k+1)%n]);
+  return top.add(new V3(0,0.12,0));
+}
+
+// ---------- frond ----------
+function buildFrond(B,rng,q,base,theta,phi,L,droop,o){
+  const dirH=new V3(Math.cos(theta),0,Math.sin(theta)), cp=Math.cos(phi), sp=Math.sin(phi);
+  const at=d=>new V3(base.x+dirH.x*d*cp, base.y+d*sp-droop*d*d, base.z+dirH.z*d*cp);
+  const tanAt=d=>new V3(dirH.x*cp, sp-2*droop*d, dirH.z*cp).normalize();
+  const phase=rng()*6.28, flex=o.flex;
+  const swayAt=s=>flex*Math.pow(s,1.6);
+  // rachis
+  const pts=[],radii=[];
+  for(let i=0;i<=q.rachisSegs;i++){const s=i/q.rachisSegs;pts.push(at(s*L));radii.push(0.012+0.075*Math.exp(-s*11));}
+  const rc=o.dry?col('#9a7a4c'):col('#8f9a55');
+  tube(B,pts,radii,4,()=>vary(rc,rng,0.12),i=>swayAt(i/q.rachisSegs),phase,null);
+  // leaflets
+  const n=q.leaflets, segs=q.leafSegs, Lmax=0.17*L, gGrav=o.dry?0.4:0.14;
+  const wBase=0.026*(L/3.5);
+  for(const sgn of [-1,1]){
+    for(let k=0;k<n;k++){
+      const s=0.06+0.94*clamp((k+rng()*0.7)/n,0,1);
+      const d=s*L, ap=at(d), tan=tanAt(d);
+      const side=new V3().crossVectors(tan,UP).normalize(), upL=new V3().crossVectors(side,tan).normalize();
+      const spine=s<0.2;
+      let len,w,cc;
+      if(spine){len=0.13+rng()*0.1; w=0.006; cc=o.dry?col('#7d6038'):col('#a39a5a');}
+      else{
+        len=Lmax*(0.35+0.65*Math.sin(Math.PI*clamp((s-0.2)/0.8,0,1)))*(0.88+rng()*0.24);
+        w=wBase*(0.85+rng()*0.3); cc=vary(o.color,rng,0.22);
+      }
+      const upAmt=o.dry?-0.5:(spine?0.9:0.5+rng()*0.25);
+      const dir=side.clone().multiplyScalar(sgn).addScaledVector(tan,o.dry?1.1:0.6).addScaledVector(upL,upAmt).normalize();
+      const wv=new V3().crossVectors(dir,upL).normalize(), nrm=new V3().crossVectors(wv,dir).normalize();
+      const tip=o.dry?o.color:mix(cc,o.tipColor,0.5);
+      const rows=[];
+      for(let m=0;m<=segs;m++){
+        const u=m/segs;
+        const p=ap.clone().addScaledVector(dir,len*u).addScaledVector(DOWN,len*gGrav*u*u);
+        const hw=w*Math.min(1,u*4+0.35)*(1-u*0.88);
+        const sw=swayAt(s), fl=spine?0:u*(o.dry?0.3:1);
+        const c=mix(cc,tip,u*0.6);
+        rows.push([
+          B.v(p.clone().addScaledVector(wv,hw),c,sw,phase+k*0.3,fl),
+          B.v(p.clone().addScaledVector(nrm,-hw*0.45),mix(c,col('#2a3a18'),0.15),sw,phase+k*0.3,fl),
+          B.v(p.clone().addScaledVector(wv,-hw),c,sw,phase+k*0.3,fl)
+        ]);
+      }
+      for(let m=0;m<segs;m++){
+        const [L0,C0,R0]=rows[m],[L1,C1,R1]=rows[m+1];
+        B.t(L0,C0,C1);B.t(L0,C1,L1);B.t(C0,R0,R1);B.t(C0,R1,C1);
+      }
+    }
+  }
+}
+
+// ---------- dates ----------
+const ICO=(()=>{const t=(1+Math.sqrt(5))/2;
+  const v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(a=>new V3(...a).normalize());
+  const f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+  return {v,f};})();
+const STAGE={
+  khalal:{a:'#e7b52c',b:'#d9962a',rough:0.42},
+  rutab:{a:'#e0a93a',b:'#6b3a17',rough:0.32},
+  tamr:{a:'#4a2814',b:'#3a1e0f',rough:0.62}
+};
+function buildBunch(B,DB,rng,q,top,theta){
+  const dirH=new V3(Math.cos(theta),0,Math.sin(theta)), phase=rng()*6.28;
+  const start=top.clone().addScaledVector(dirH,0.18).addScaledVector(DOWN,0.4);
+  const reach=0.8+rng()*0.4, drop=0.9+rng()*0.4;
+  const pts=[],radii=[];
+  for(let i=0;i<=8;i++){const u=i/8;pts.push(start.clone().addScaledVector(dirH,reach*Math.sin(u*1.25)).addScaledVector(UP,0.3*u-drop*u*u));radii.push(0.032-0.01*u);}
+  const stalkC=col('#c8923a');
+  tube(B,pts,radii,4,()=>vary(stalkC,rng,0.12),i=>0.12+0.35*i/8,phase,null);
+  const E=pts[pts.length-1], axis=dirH.clone().multiplyScalar(0.25).add(DOWN).normalize();
+  const perp1=new V3().crossVectors(axis,UP).normalize(), perp2=new V3().crossVectors(axis,perp1).normalize();
+  const st=STAGE[P.stage], cA=col(st.a), cB=col(st.b), strandC=col('#d9a648');
+  for(let sIdx=0;sIdx<q.strands;sIdx++){
+    const a=rng()*Math.PI*2, spread=0.15+rng()*0.35;
+    const dS=axis.clone().addScaledVector(perp1,Math.cos(a)*spread).addScaledVector(perp2,Math.sin(a)*spread).normalize();
+    const len=0.45+rng()*0.3;
+    const sp=[E.clone(),E.clone().addScaledVector(dS,len*0.5),E.clone().addScaledVector(dS,len)];
+    tube(B,sp,[0.007,0.005,0.003],3,()=>strandC,i=>0.5+0.15*i,phase,null);
+    for(let d=0;d<q.perStrand;d++){
+      const tt=0.22+0.78*(d+rng()*0.5)/q.perStrand;
+      const ang=rng()*Math.PI*2;
+      const ax=dS.clone().addScaledVector(perp1,(rng()-.5)*0.5).addScaledVector(perp2,(rng()-.5)*0.5).normalize();
+      const b1=new V3().crossVectors(ax,UP).normalize(), b2=new V3().crossVectors(ax,b1).normalize();
+      const center=E.clone().addScaledVector(dS,len*tt).addScaledVector(b1,Math.cos(ang)*0.026).addScaledVector(b2,Math.sin(ang)*0.026);
+      const rx=0.019+rng()*0.004, ry=0.03+rng()*0.007;
+      const thr=P.stage==='rutab'?(rng()*1.6-0.7):0, base=[];
+      const wr=P.stage==='tamr'?0.18:0.03;
+      const dc=vary(cA,rng,0.18), dc2=vary(cB,rng,0.18);
+      for(const v of ICO.v){
+        const k=1+(rng()-.5)*wr;
+        const p=center.clone().addScaledVector(b1,v.x*rx*k).addScaledVector(ax,v.y*ry*k).addScaledVector(b2,v.z*rx*k);
+        let c;
+        if(P.stage==='rutab') c=(v.y>thr)?dc2:dc;
+        else c=mix(dc,dc2,(v.y+1)/2*0.6);
+        base.push(DB.v(p,c,0.55+0.25*tt,phase,0.12));
+      }
+      for(const f of ICO.f) DB.t(base[f[0]],base[f[1]],base[f[2]]);
+    }
+  }
+}
+
+// ---------- palm assembly ----------
+function buildPalm(){
+  const rng=mulberry32(P.seed), q=Q[P.quality];
+  const TB=new Builder(), FB=new Builder(), DB=new Builder();
+  const top=buildTrunk(TB,rng,q);
+  const young=col('#97a64e'), mature=col('#4d6a2c'), old=col('#6c7547'), tipC=col('#b9b46a');
+  const N=P.fronds;
+  for(let i=0;i<N;i++){
+    const f=N>1?i/(N-1):0;
+    const theta=i*2.39996+rng()*0.25, phi=lerp(1.25,-0.18,Math.pow(f,0.9))+(rng()-.5)*0.12;
+    const L=P.frondLen*(0.72+0.28*Math.min(1,f*3))*(0.9+rng()*0.2);
+    const droop=lerp(0.015,0.11,f)*(3.6/P.frondLen);
+    const base=top.clone().addScaledVector(new V3(Math.cos(theta),0,Math.sin(theta)),0.1).addScaledVector(DOWN,0.05+0.25*f);
+    const c=f<0.25?mix(young,mature,f/0.25):mix(mature,old,(f-0.25)/0.75);
+    buildFrond(FB,rng,q,base,theta,phi,L,droop,{color:c,tipColor:tipC,flex:lerp(0.7,1.05,f),dry:false});
+  }
+  const dryA=col('#b8945e'), dryB=col('#8b6a40');
+  for(let i=0;i<P.dry;i++){
+    const f=P.dry>1?i/(P.dry-1):0;
+    const theta=i*2.39996+1.1+rng()*0.4, phi=lerp(-0.55,-1.3,f)+(rng()-.5)*0.15;
+    const base=top.clone().addScaledVector(new V3(Math.cos(theta),0,Math.sin(theta)),0.14).addScaledVector(DOWN,0.35+0.45*f);
+    buildFrond(FB,rng,q,base,theta,phi,P.frondLen*0.9,0.02,{color:mix(dryA,dryB,rng()),tipColor:dryB,flex:0.25,dry:true});
+  }
+  for(let b=0;b<P.bunches;b++) buildBunch(FB,DB,rng,q,top,b/Math.max(1,P.bunches)*Math.PI*2+rng()*0.6);
+  return {trunk:TB.build(), fronds:FB.build(), dates:DB.p.length?DB.build():null, top};
+}
+
+// ---------- three setup ----------
+const host=document.getElementById('viewer');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){host.insertAdjacentHTML('beforeend','<p style="padding:20px">جهازك لا يدعم WebGL في هذا العرض.</p>');return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.prepend(renderer.domElement);
+
+const scene=new THREE.Scene();
+(function sky(){const c=document.createElement('canvas');c.width=2;c.height=256;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#6fa3cf');gr.addColorStop(0.55,'#b9d3e2');gr.addColorStop(1,'#efdcbc');
+  g.fillStyle=gr;g.fillRect(0,0,2,256);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;scene.background=tx;})();
+scene.fog=new THREE.Fog(new THREE.Color('#e6d6bb'),30,90);
+
+const camera=new THREE.PerspectiveCamera(42,1,0.1,300);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.autoRotate=true; controls.autoRotateSpeed=0.55;
+controls.maxPolarAngle=Math.PI*0.52; controls.minDistance=2; controls.maxDistance=60;
+controls.addEventListener('start',()=>{controls.autoRotate=false;document.getElementById('hint').style.opacity=0;});
+
+scene.add(new THREE.HemisphereLight(0xd6e6f2,0xc9a77a,0.7));
+const sun=new THREE.DirectionalLight(0xfff0d4,1.35);
+sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.02;
+scene.add(sun,sun.target);
+
+// sand
+(function ground(){
+  const g=new THREE.PlaneGeometry(120,120,90,90); g.rotateX(-Math.PI/2);
+  const pos=g.attributes.position, cols=[], a=col('#dcbc8c'), b=col('#c9a36e');
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i), z=pos.getZ(i), r=Math.hypot(x,z);
+    const h=(Math.sin(x*0.13)+Math.sin(z*0.11+1.3))*0.25*smooth(6,25,r)+Math.sin(x*0.05+z*0.04)*1.4*smooth(20,55,r);
+    pos.setY(i,h);
+    const c=mix(a,b,0.5+0.5*Math.sin(x*1.7+z*2.3)*Math.sin(x*0.6-z*0.9));cols.push(c.r,c.g,c.b);
+  }
+  g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3)); g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));
+  m.receiveShadow=true; scene.add(m);
+})();
+
+// wind shader (shared uniforms) — all motion runs on the GPU
+const U={uTime:{value:0},uWind:{value:P.wind},uHeight:{value:P.height},uDir:{value:new THREE.Vector2(0.95,0.31).normalize()}};
+function addWind(mat){
+  mat.onBeforeCompile=sh=>{
+    Object.assign(sh.uniforms,U);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+attribute float aSway; attribute float aPhase; attribute float aFlutter;
+uniform float uTime; uniform float uWind; uniform float uHeight; uniform vec2 uDir;`)
+    .replace('#include <begin_vertex>',`vec3 transformed = vec3(position);
+float hN = clamp(position.y / uHeight, 0.0, 1.3);
+float gust = 0.65 + 0.35*sin(uTime*0.41)*sin(uTime*0.17+1.3);
+float w = uWind*gust;
+float bend = w*0.03*uHeight*hN*hN*(0.55+0.45*sin(uTime*0.8));
+transformed.xz += uDir*bend;
+float sw = aSway*w;
+transformed.xz += uDir*sw*(0.45+0.35*sin(uTime*1.6+aPhase));
+transformed.y += sw*0.18*sin(uTime*2.1+aPhase*1.7);
+transformed.y += aFlutter*w*0.035*sin(uTime*9.0+aPhase*5.0+position.x*4.0+position.z*3.0);`);
+  };
+  return mat;
+}
+const mats={
+  trunk:addWind(new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95})),
+  fronds:addWind(new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.72,side:THREE.DoubleSide})),
+  dates:addWind(new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.35}))
+};
+const depth=()=>addWind(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide}));
+
+const meshes={};
+for(const k of ['trunk','fronds','dates']){
+  const m=new THREE.Mesh(new THREE.BufferGeometry(),mats[k]);
+  m.customDepthMaterial=depth(); m.castShadow=true; m.receiveShadow=k!=='dates'; m.frustumCulled=false;
+  meshes[k]=m; scene.add(m);
+}
+
+let firstBuild=true;
+function rebuild(){
+  const r=buildPalm();
+  for(const k of ['trunk','fronds','dates']){
+    meshes[k].geometry.dispose();
+    if(r[k]){meshes[k].geometry=r[k];meshes[k].visible=true;}else{meshes[k].geometry=new THREE.BufferGeometry();meshes[k].visible=false;}
+  }
+  mats.dates.roughness=STAGE[P.stage].rough;
+  U.uHeight.value=P.height;
+  const H=P.height, ext=P.frondLen+2;
+  sun.position.set(H*0.7+6,H+10,H*0.5+5); sun.target.position.set(0,H*0.4,0);
+  const sc=sun.shadow.camera; sc.left=-ext-2; sc.right=ext+2; sc.top=H+ext; sc.bottom=-3; sc.near=1; sc.far=H*3+40; sc.updateProjectionMatrix();
+  if(firstBuild){camera.position.set(H*0.9+5,H*0.55+1.5,H*0.9+5);firstBuild=false;}
+  controls.target.set(0,H*0.62,0);
+  let tris=0, calls=0;
+  for(const k in meshes) if(meshes[k].visible){tris+=meshes[k].geometry.index.count/3;calls++;}
+  document.getElementById('sTris').textContent=tris.toLocaleString('ar-SA')+' مثلث';
+  document.getElementById('sCalls').textContent=calls.toLocaleString('ar-SA')+' أوامر رسم';
+}
+
+// resize
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(host); resize();
+
+// loop
+const clock=new THREE.Clock(); let fpsAcc=0,fpsN=0,fpsT=0;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce) controls.autoRotate=false;
+function loop(){
+  const dt=clock.getDelta(); U.uTime.value+=reduce?dt*0.3:dt;
+  controls.update(); renderer.render(scene,camera);
+  fpsAcc+=dt;fpsN++;fpsT+=dt;
+  if(fpsT>0.5){document.getElementById('sFps').textContent=Math.round(fpsN/fpsAcc).toLocaleString('ar-SA')+' إطار/ث';fpsAcc=0;fpsN=0;fpsT=0;}
+  requestAnimationFrame(loop);
+}
+
+// ---------- UI ----------
+const fmt={height:v=>v+' م',fronds:v=>v,dry:v=>v,frondLen:v=>v+' م',lean:v=>Math.round(v*100)+'%',bunches:v=>v,wind:v=>Math.round(v*100)+'%'};
+let pending=false;
+function schedule(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;rebuild();});}
+for(const id of Object.keys(fmt)){
+  const el=document.getElementById(id), out=document.getElementById('o-'+id);
+  const set=()=>{P[id]=parseFloat(el.value);out.textContent=fmt[id](P[id]);};
+  set();
+  el.addEventListener('input',()=>{set(); if(id==='wind') U.uWind.value=P.wind; else schedule();});
+}
+function seg(id,key){
+  const box=document.getElementById(id);
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    P[key]=b.dataset.v; schedule();});
+  box.querySelectorAll('button').forEach(x=>{if(!x.hasAttribute('aria-pressed'))x.setAttribute('aria-pressed','false');});
+}
+seg('stage','stage'); seg('quality','quality');
+document.getElementById('newSeed').addEventListener('click',()=>{P.seed=(Math.random()*1e9)|0;schedule();});
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',()=>{
+  const txt=JSON.stringify(P);
+  const done=()=>{toast.textContent='نُسخت الإعدادات';setTimeout(()=>toast.textContent='',2500);};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{toast.textContent=txt;});}catch(e){toast.textContent=txt;}
+});
+
+rebuild(); loop();
+})();
+</script>
+
+</body></html>

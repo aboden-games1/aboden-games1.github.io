@@ -1,0 +1,960 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>الذلول JML-01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: full-bleed 3D stage; instrument panels float on both sides; a timeline rail along the bottom. Single light look by choice. */
+:root {
+  --paper: #f3f0ea;
+  --card: rgba(255, 253, 249, 0.86);
+  --ink: #17181a;
+  --ink-2: #5d5a55;
+  --ink-3: #9a958d;
+  --line: #e2ddd4;
+  --accent: #e2531f;
+  --ok: #2f9a6a;
+  --water: #1fa3a0;
+  --f-ui: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-brand: "Baloo Bhaijaan 2", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color-scheme: light;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-ui); overflow: hidden; -webkit-user-select: none; user-select: none; }
+#bg { position: fixed; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 55%, #fbfaf7 0%, var(--paper) 70%); }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+#callouts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#callouts text { font-family: var(--f-ui); font-size: 12px; font-weight: 600; fill: var(--ink); }
+#callouts .sub { font-family: var(--f-num); font-size: 9.5px; font-weight: 400; fill: var(--ink-3); letter-spacing: .04em; }
+.hud { position: fixed; inset: 0; pointer-events: none; direction: rtl;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: max(14px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 12px; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.lbl { font-size: 10.5px; color: var(--ink-3); letter-spacing: .02em; }
+/* top bar */
+.top { display: flex; align-items: stretch; gap: 22px; min-width: 0; }
+.badge { background: var(--accent); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px; margin-inline-start: calc(-1 * max(18px, env(safe-area-inset-right, 0px))); margin-top: calc(-1 * max(14px, env(safe-area-inset-top, 0px))); padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: 12px; padding-inline-start: max(18px, env(safe-area-inset-right, 0px)); }
+.badge svg { width: 34px; height: 34px; }
+.badge b { font-family: var(--f-num); font-weight: 500; font-size: 15px; letter-spacing: .08em; }
+.title { min-width: 0; align-self: center; }
+.title small { display: block; font-size: 10.5px; color: var(--ink-3); letter-spacing: .03em; }
+.title h1 { margin: 2px 0; font-size: clamp(20px, 2.4vw, 30px); font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.title h1 i { font-style: normal; color: var(--accent); font-weight: 400; }
+.title h1 .num { font-weight: 600; }
+.metas { margin-inline-start: auto; display: flex; gap: 22px; align-items: center; }
+.meta { display: grid; gap: 3px; padding-inline-start: 14px; border-inline-start: 1px solid var(--line); }
+.meta b { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.meta .num { font-size: 13px; font-weight: 500; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-inline-end: 6px; vertical-align: middle; }
+.load { display: grid; gap: 4px; min-width: 200px; }
+.load .bar { display: flex; gap: 2px; height: 12px; }
+.load .bar i { flex: 1; background: #e6e1d8; }
+.load .bar i.on { background: var(--ink); }
+.load .ticks { display: flex; justify-content: space-between; font-size: 9px; color: var(--ink-3); }
+/* side columns */
+.mid { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 0; }
+.col { display: grid; gap: 12px; width: clamp(220px, 19vw, 280px); pointer-events: auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(6px); box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+.card h3 { margin: 0 0 8px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.card h3::before { content: ""; width: 3px; height: 12px; background: var(--accent); }
+.card h3 .idx { margin-inline-start: auto; font-family: var(--f-num); font-weight: 400; font-size: 10px; color: var(--ink-3); }
+.big { display: flex; justify-content: space-between; align-items: baseline; }
+.big .num { font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+.big .num small { font-size: 12px; color: var(--ink-2); margin-inline-start: 3px; }
+.kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+.kv div { display: grid; gap: 2px; }
+.kv .num { font-size: 12.5px; }
+#spark { width: 100%; height: 64px; display: block; margin-top: 6px; }
+.cells { display: flex; gap: 3px; height: 14px; }
+.cells i { flex: 1; background: #e6e1d8; }
+.cells i.on { background: var(--ok); }
+.cells i.hot { background: var(--accent); }
+.legs { display: grid; gap: 7px; }
+.leg { display: grid; grid-template-columns: 54px 1fr 44px; align-items: center; gap: 8px; font-size: 11.5px; }
+.leg .track { height: 6px; background: #ebe6dd; position: relative; }
+.leg .fill { position: absolute; inset: 0 0 0 auto; background: var(--accent); width: 50%; }
+.leg .num { font-size: 11px; text-align: left; }
+.pill { font-size: 9.5px; font-weight: 600; padding: 2px 7px; border-radius: 3px; color: #fff; background: var(--ok); white-space: nowrap; }
+.pill.warn { background: var(--accent); }
+.pill.idle { background: #d9d3c9; color: var(--ink-2); }
+.depth { display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: center; }
+#tank { width: 86px; height: 86px; }
+.rows { display: grid; gap: 5px; font-size: 11px; }
+.rows div { display: flex; justify-content: space-between; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 11px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip:focus-visible, .play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.subs { display: grid; gap: 7px; }
+.sub { display: grid; grid-template-columns: 20px 1fr auto; gap: 6px; align-items: start; font-size: 11.5px; }
+.sub .num { color: var(--ink-3); font-size: 10px; padding-top: 2px; }
+.sub b { font-weight: 600; display: block; }
+.sub span { display: block; font-size: 9.5px; color: var(--ink-3); }
+.sub.act b { color: var(--accent); }
+/* mode + timeline */
+.mode { pointer-events: none; }
+.mode .lbl { display: block; }
+.mode strong { display: block; font-size: clamp(26px, 3.4vw, 46px); font-weight: 700; color: var(--accent); line-height: 1.15; }
+.mode span { font-size: 11px; color: var(--ink-2); }
+.bottom { display: grid; grid-template-columns: 1fr minmax(0, 860px) 1fr; align-items: end; gap: 16px; }
+.log { grid-column: 2; pointer-events: auto; padding: 12px 16px 10px; }
+.log .rail { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.play svg { width: 16px; height: 16px; }
+.track2 { position: relative; height: 34px; cursor: pointer; touch-action: none; }
+.track2 .ends { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--ink-3); }
+.track2 .line { position: absolute; inset: 18px 0 auto; height: 2px; background: var(--line); }
+.track2 .done { position: absolute; top: 18px; right: 0; height: 2px; background: var(--accent); }
+.track2 .tick { position: absolute; top: 13px; width: 1px; height: 12px; background: #c9c2b6; }
+.track2 .knob { position: absolute; top: 12px; width: 12px; height: 12px; margin-right: -7px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+.track2 .cur { position: absolute; top: 0; transform: translateX(50%); font-size: 10px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.log .foot { display: flex; justify-content: space-between; margin-top: 2px; font-size: 10px; color: var(--ink-3); }
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 9.5px; color: var(--ink-3); letter-spacing: .04em; }
+.wm { font-family: var(--f-brand); color: var(--ink); line-height: 1; text-align: center; opacity: .82; }
+.wm b { display: block; font-size: 14px; font-weight: 800; }
+.wm span { display: block; font-size: 7.5px; font-weight: 700; letter-spacing: .16em; direction: ltr; margin-top: 2px; }
+@media (max-width: 980px) {
+  .col, .metas, .load { display: none; }
+  .hud { grid-template-rows: auto 1fr auto auto; }
+  .bottom { grid-template-columns: 1fr; }
+  .log { grid-column: 1; }
+  .footer .long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="bg"></div>
+<canvas id="stage" aria-label="جمل آلي ثلاثي الأبعاد، اسحب لتدوير الكاميرا"></canvas>
+<svg id="callouts" aria-hidden="true"></svg>
+
+<div class="hud">
+  <header class="top">
+    <div class="badge">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 31v-9c0-4 2-6 5-6 3 0 3-6 7-6s4 6 7 6c2 0 3-3 3-6 0-2 2-3 4-3l3 2-3 2v6c0 3-2 5-4 6v8M10 31v-7M29 31v-7"/></svg>
+      <b>JML-01</b>
+    </div>
+    <div class="title">
+      <small>جمل آلي رباعي الأرجل · حامل ميداني صحراوي</small>
+      <h1>الذلول <span class="num">JML-01</span> <i>/</i></h1>
+      <small>هيكل مفصلي مولّد بالكود · محاكي ميداني</small>
+    </div>
+    <div class="metas">
+      <div class="load"><span class="lbl">حمل المشي <span class="num" id="loadPct" style="float:left">0%</span></span><div class="bar" id="loadBar"></div><div class="ticks"><span>ثابت</span><span>مشي</span><span>هرولة</span></div></div>
+      <div class="meta"><span class="lbl">رقم المحاكاة</span><span class="num">JML1-0731</span></div>
+      <div class="meta"><span class="lbl">مدة التشغيل</span><span class="num" id="runtime">00:00:00</span></div>
+      <div class="meta"><span class="lbl">الحالة</span><b><span class="dot"></span><span id="status">يمشي</span></b></div>
+      <div class="meta"><span class="lbl">المشغّل</span><b>عبودين قيمز</b></div>
+    </div>
+  </header>
+
+  <div class="mid">
+    <div class="col">
+      <section class="card">
+        <h3>المحرّك <span class="idx">01</span></h3>
+        <div class="big"><span class="num" id="temp">41<small>°C</small></span><span class="num" id="torque" style="font-size:22px">0<small>N·m</small></span></div>
+        <div class="big lbl"><span>حرارة القلب</span><span>عزم المفاصل</span></div>
+        <canvas id="spark"></canvas>
+        <div class="big lbl"><span>إيقاع الخطوة <span class="num" id="cad" style="font-size:11px;font-weight:500">0.0 Hz</span></span><span id="gaitLbl">مشي الرهوان</span></div>
+      </section>
+      <section class="card">
+        <h3>الطاقة <span class="idx">02</span></h3>
+        <div class="big"><span class="num" id="batt">92<small>%</small></span><div class="cells" id="cells" style="width:56%"></div></div>
+        <div class="kv"><div><span class="lbl">السحب</span><span class="num" id="draw">0 W</span></div><div><span class="lbl">الخلية</span><span class="num" id="cell">3.74 V</span></div><div><span class="lbl">الشمس</span><span class="num">0 W</span></div></div>
+      </section>
+      <section class="card">
+        <h3>حمل الأرجل <span class="idx">03</span></h3>
+        <div class="legs" id="legs"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card">
+        <h3>خزان السنام <span class="idx">04</span></h3>
+        <div class="depth">
+          <svg id="tank" viewBox="0 0 86 86"></svg>
+          <div class="rows">
+            <div><span class="lbl">الماء</span><span class="num" id="water">148 L</span></div>
+            <div><span class="lbl">الامتلاء</span><span class="num" id="fill">74%</span></div>
+            <div><span class="lbl">الحرارة</span><span class="num" id="wtemp">19.2°</span></div>
+            <div><span class="lbl">الغطاء</span><b style="font-size:11px" id="lid">مغلق</b></div>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>التجميعات <span class="idx">05</span></h3>
+        <div class="chips" id="asm"></div>
+      </section>
+      <section class="card">
+        <h3>العرض <span class="idx">06</span></h3>
+        <div class="chips">
+          <button class="chip on" id="tLabels" aria-pressed="true">التسميات</button>
+          <button class="chip" id="tExplode" aria-pressed="false">مفكّك</button>
+          <button class="chip" id="tTurn" aria-pressed="false">دوران</button>
+        </div>
+      </section>
+      <section class="card">
+        <h3>الأنظمة الفرعية <span class="idx">07</span></h3>
+        <div class="subs" id="subs"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="mode"><span class="lbl">وضع التشغيل</span><strong id="mode">يمشي</strong><span id="modeSub">الأرجل · مشي الرهوان</span></div>
+
+  <div class="bottom">
+    <section class="card log">
+      <h3>سجل التشغيل <span class="idx">08</span></h3>
+      <div class="rail">
+        <button class="play" id="play" aria-label="إيقاف مؤقت"><svg viewBox="0 0 16 16" fill="#fff" id="playIcon"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
+        <div class="track2" id="track"><div class="ends"><span>انطلاق</span><span>مغادرة</span></div><div class="line"></div><div class="done" id="done"></div><div class="knob" id="knob"></div><div class="cur" id="cur"></div></div>
+      </div>
+      <div class="foot"><span class="num" id="clock">00:00 / 00:25</span><span>10 أوامر مشغّل</span></div>
+    </section>
+    <div class="wm" style="grid-column:3;justify-self:start;align-self:end"><b>عبودين قيمز</b><span>ABODEN GAMES</span></div>
+  </div>
+  <footer class="footer"><span>محاكي ميداني · مجسم مولّد بالكود · 4 أرجل · 11 فقرة · <span class="num" id="pc">0</span> قطعة</span><span class="long">مختبر الصحراء · عبودين قيمز ////// </span></footer>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const V3 = THREE.Vector3, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const env = (t, a, b, c, d) => sm(a, b, t) * (1 - sm(c, d, t));
+const $ = id => document.getElementById(id);
+
+// ---------- renderer ----------
+const cv = $('stage');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, .1, 200);
+const key = new THREE.DirectionalLight(0xfff6ea, 1.9); key.position.set(-5, 10, 6);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 30 });
+const fill = new THREE.DirectionalLight(0xeef2ff, .7); fill.position.set(6, 4, -3);
+scene.add(key, fill, new THREE.HemisphereLight(0xffffff, 0xe0d6c4, .5));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+// ---------- materials ----------
+const MAT = {
+  shell: new THREE.MeshStandardMaterial({ color: '#f1eee8', roughness: .6, metalness: 0, envMapIntensity: .9 }),
+  shell2: new THREE.MeshStandardMaterial({ color: '#dcd6cc', roughness: .65 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#1e1f22', roughness: .6, metalness: .15 }),
+  joint: new THREE.MeshStandardMaterial({ color: '#2c2e32', roughness: .4, metalness: .6 }),
+  chrome: new THREE.MeshStandardMaterial({ color: '#cfd2d6', roughness: .18, metalness: 1 }),
+  accent: new THREE.MeshStandardMaterial({ color: '#e0481d', roughness: .5 }),
+  lens: new THREE.MeshPhysicalMaterial({ color: '#050608', roughness: .05, metalness: .3, clearcoat: 1 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#dfeeee', roughness: .05, transparent: true, opacity: .25, depthWrite: false }),
+  water: new THREE.MeshStandardMaterial({ color: '#1fa3a0', emissive: '#1fb5b0', emissiveIntensity: .35, roughness: .2 }),
+  rubber: new THREE.MeshStandardMaterial({ color: '#1a1b1d', roughness: .92 }),
+};
+const shadowy = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+const mesh = (geo, mat, parent, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { const m = shadowy(new THREE.Mesh(geo, mat)); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); parent.add(m); return m; };
+const grp = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+function gearGeo(r, teeth, depth, hole = .35) {
+  const s = new THREE.Shape(), n = teeth * 4;
+  for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, rr = (i % 4 === 1 || i % 4 === 2) ? r : r * .8; i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  const h = new THREE.Path(); h.absarc(0, 0, r * hole, 0, Math.PI * 2, true); s.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 4 }); g.translate(0, 0, -depth / 2); return g;
+}
+class Helix extends THREE.Curve { constructor(r, h, turns) { super(); this.r = r; this.h = h; this.n = turns; } getPoint(t, o = new V3()) { const a = t * this.n * Math.PI * 2; return o.set(Math.cos(a) * this.r, -t * this.h, Math.sin(a) * this.r); } }
+function rivets(parent, pts, r = .016) {
+  const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 8, 6), MAT.joint, pts.length), o = new THREE.Object3D();
+  pts.forEach((p, i) => { o.position.copy(p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); im.castShadow = true; parent.add(im); return im;
+}
+
+// ---------- the camel, built panel by panel ----------
+// Every visible surface is a separate panel with real thickness, a seam gap, rivets along its edges and
+// small tags; some panels are left off so the machinery inside shows through. Static pieces of each moving
+// part are merged into one mesh per material, so hundreds of pieces cost only a few draw calls.
+class Kit {
+  constructor() { this.m = new Map(); }
+  add(mat, geo, mtx) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone();
+    for (const a of Object.keys(g.attributes)) if (a !== 'position' && a !== 'normal' && a !== 'uv') g.deleteAttribute(a);
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+    if (!g.attributes.normal) g.computeVertexNormals();
+    g.clearGroups(); if (mtx) g.applyMatrix4(mtx);
+    if (!this.m.has(mat)) this.m.set(mat, []); this.m.get(mat).push(g); return this;
+  }
+  into(parent) {
+    for (const [mat, list] of this.m) { const ms = new THREE.Mesh(mergeGeometries(list, false), mat); ms.castShadow = mat !== MAT.glass && mat !== MAT.water; ms.receiveShadow = true; parent.add(ms); PIECES += list.length; }
+    this.m.clear(); return parent;
+  }
+}
+let PIECES = 0;
+const Mx = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => new THREE.Matrix4().compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'XYZ')), new V3(sx, sy, sz));
+const basisAt = (p, n, hint = new V3(0, 1, 0)) => { const z = n.clone().normalize(), x = new V3().crossVectors(Math.abs(z.dot(hint)) > .95 ? new V3(1, 0, 0) : hint, z).normalize(), y = new V3().crossVectors(z, x); return new THREE.Matrix4().makeBasis(x, y, z).setPosition(p); };
+
+// a surface patch with thickness: outer skin, inner skin, and four rims
+function surfPatch(fn, u0, u1, v0, v1, nu, nv, th) {
+  const e = 1e-4, P = [], Nn = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = u0 + (u1 - u0) * i / nu, v = v0 + (v1 - v0) * j / nv, p = fn(u, v);
+    const n = fn(u + e, v).sub(fn(u - e, v)).cross(fn(u, v + e).sub(fn(u, v - e)));
+    if (n.lengthSq() < 1e-14) n.copy(fn.out(p)); n.normalize(); if (n.dot(fn.out(p)) < 0) n.negate();
+    P.push(p); Nn.push(n);
+  }
+  const W = nu + 1, cen = new V3(); P.forEach(p => cen.add(p)); cen.divideScalar(P.length);
+  const parts = [];
+  const build = (pts, tris, want) => {
+    const pos = [];
+    for (const [a, b, c] of tris) {
+      const A = pts[a], B = pts[b], Cc = pts[c], fnrm = new V3().subVectors(B, A).cross(new V3().subVectors(Cc, A));
+      const w = want(a, b, c);
+      if (fnrm.dot(w) < 0) pos.push(A.x, A.y, A.z, Cc.x, Cc.y, Cc.z, B.x, B.y, B.z); else pos.push(A.x, A.y, A.z, B.x, B.y, B.z, Cc.x, Cc.y, Cc.z);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    parts.push(g);
+  };
+  const outer = P.map((p, k) => p.clone()), inner = P.map((p, k) => p.clone().addScaledVector(Nn[k], -th));
+  const gridTris = []; for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * W + i; gridTris.push([a, a + 1, a + W + 1], [a, a + W + 1, a + W]); }
+  build(outer, gridTris, (a) => Nn[a]);
+  build(inner, gridTris, (a) => Nn[a].clone().negate());
+  const edges = [[...Array(W).keys()], [...Array(W).keys()].map(i => nv * W + i), [...Array(nv + 1).keys()].map(j => j * W), [...Array(nv + 1).keys()].map(j => j * W + nu)];
+  for (const ed of edges) {
+    const pts = [], tris = [];
+    ed.forEach(k => pts.push(outer[k], inner[k]));
+    for (let s = 0; s < ed.length - 1; s++) { const a = s * 2; tris.push([a, a + 2, a + 3], [a, a + 3, a + 1]); }
+    build(pts, tris, (a) => { const k = ed[a >> 1], d = outer[k].clone().sub(cen); return d.addScaledVector(Nn[k], -d.dot(Nn[k])); });
+  }
+  const g = mergeGeometries(parts, false); g.computeVertexNormals();
+  // smooth only the skins: recompute per part then merge keeps faceted rims crisp
+  parts.forEach(pg => pg.computeVertexNormals());
+  const g2 = mergeGeometries(parts, false); g.dispose();
+  return { geo: g2, P, Nn, W, nu, nv };
+}
+const RIVET = new THREE.SphereGeometry(.0048, 6, 4);
+function rivetsOn(kit, pt, step = .07, inset = .028) {
+  step *= 1.9; inset *= .75;
+  const { P, Nn, W, nu, nv } = pt, cen = new V3(); P.forEach(p => cen.add(p)); cen.divideScalar(P.length);
+  const lines = [[...Array(W).keys()], [...Array(W).keys()].map(i => nv * W + i), [...Array(nv + 1).keys()].map(j => j * W), [...Array(nv + 1).keys()].map(j => j * W + nu)];
+  for (const ln of lines) {
+    let acc = step * .5;
+    for (let s = 0; s < ln.length - 1; s++) {
+      const a = P[ln[s]], b = P[ln[s + 1]], L = a.distanceTo(b);
+      while (acc < L) {
+        const t = acc / L, p = a.clone().lerp(b, t), n = Nn[ln[s]].clone().lerp(Nn[ln[s + 1]], t).normalize();
+        const toC = cen.clone().sub(p); toC.addScaledVector(n, -toC.dot(n)); if (toC.lengthSq() > 1e-8) p.addScaledVector(toC.normalize(), inset);
+        p.addScaledVector(n, .002); kit.add(MAT.dark, RIVET, Mx(p.x, p.y, p.z));
+        acc += step;
+      }
+      acc -= L;
+    }
+  }
+}
+// tag or slot glued onto a patch at its parametric spot
+function onSurf(kit, fn, u, v, mat, w, h, d, lift = .004, rot = 0) {
+  const e = 1e-4, p = fn(u, v), n = fn(u + e, v).sub(fn(u - e, v)).cross(fn(u, v + e).sub(fn(u, v - e))).normalize(); if (n.dot(fn.out(p)) < 0) n.negate();
+  const tu = fn(u + e, v).sub(fn(u - e, v)).normalize();
+  const m = basisAt(p.clone().addScaledVector(n, lift + d / 2), n, new V3().crossVectors(n, tu).normalize()).multiply(Mx(0, 0, 0, 0, 0, rot));
+  kit.add(mat, new THREE.BoxGeometry(w, h, d), m);
+}
+// paneling: split a surface into a grid of panels with seams; `skip` leaves windows open
+function panels(kit, fn, us, vs, opt = {}) {
+  const gapU = opt.gapU ?? .012, gapV = opt.gapV ?? .012, th = opt.th ?? .022, out = [];
+  for (let b = 0; b < vs.length - 1; b++) for (let a = 0; a < us.length - 1; a++) {
+    if (opt.skip && opt.skip(a, b)) { out.push({ a, b, open: true }); continue; }
+    const u0 = us[a] + gapU, u1 = us[a + 1] - gapU, v0 = vs[b] + gapV, v1 = vs[b + 1] - gapV;
+    const nu = Math.max(3, Math.ceil((u1 - u0) / (opt.du || .12))), nv = Math.max(2, Math.ceil((v1 - v0) / (opt.dv || .12)));
+    const pt = surfPatch(fn, u0, u1, v0, v1, nu, nv, th);
+    const mat = opt.mat ? opt.mat(a, b) : MAT.shell;
+    kit.add(mat, pt.geo);
+    if (opt.rivets !== false) rivetsOn(kit, pt, opt.rstep || .075, opt.rinset || .03);
+    out.push({ a, b, u0, u1, v0, v1, pt });
+  }
+  return out;
+}
+function decorate(kit, fn, list, rnd) {
+  for (const p of list) {
+    if (p.open) continue;
+    const r = rnd();
+    const uc = (p.u0 + p.u1) / 2, vc = (p.v0 + p.v1) / 2;
+    if (r < .22) onSurf(kit, fn, p.u0 + (p.u1 - p.u0) * .3, p.v0 + (p.v1 - p.v0) * .7, MAT.accent, .07, .022, .006);
+    else if (r < .38) { for (let k = 0; k < 3; k++) onSurf(kit, fn, uc, p.v0 + (p.v1 - p.v0) * (.35 + k * .15), MAT.dark, .11, .012, .006); }
+    else if (r < .5) onSurf(kit, fn, uc, vc, MAT.dark, .014, .16, .006);
+    else if (r < .58) onSurf(kit, fn, p.u0 + (p.u1 - p.u0) * .7, p.v0 + (p.v1 - p.v0) * .3, MAT.accent, .018, .018, .006);
+  }
+}
+let _seed = 7; const srnd = () => { _seed = (_seed * 16807) % 2147483647; return _seed / 2147483647; };
+
+// ---------- reusable machine pieces ----------
+const lathe = (pts, seg = 28) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+function wheel(kit, m, r = .055, w = .035) { // a small pulley: knobbed black tyre, orange hub, dark cap
+  kit.add(MAT.rubber, new THREE.TorusGeometry(r * .8, r * .28, 8, 18).rotateY(Math.PI / 2), m);
+  for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; kit.add(MAT.rubber, new THREE.BoxGeometry(w * .9, r * .16, r * .2), m.clone().multiply(Mx(0, Math.cos(a) * r * 1.02, Math.sin(a) * r * 1.02, a))); }
+  kit.add(MAT.accent, new THREE.CylinderGeometry(r * .62, r * .62, w * .8, 18).rotateZ(Math.PI / 2), m);
+  kit.add(MAT.dark, new THREE.CylinderGeometry(r * .24, r * .24, w * 1.05, 12).rotateZ(Math.PI / 2), m);
+  for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; kit.add(MAT.dark, RIVET, m.clone().multiply(Mx(w * .42, Math.cos(a) * r * .42, Math.sin(a) * r * .42))); }
+}
+function spring(kit, m, r, h, turns, mat = MAT.accent, tube = .007) { kit.add(mat, new THREE.TubeGeometry(new Helix(r, h, turns), turns * 14, tube, 5), m); }
+function piston(kit, m, len, r = .022) { // sleeve + chrome rod + end eyes, along -y
+  kit.add(MAT.dark, new THREE.CylinderGeometry(r, r, len * .55, 14), m.clone().multiply(Mx(0, -len * .275, 0)));
+  kit.add(MAT.accent, new THREE.CylinderGeometry(r * 1.08, r * 1.08, .012, 14), m.clone().multiply(Mx(0, -len * .52, 0)));
+  kit.add(MAT.chrome, new THREE.CylinderGeometry(r * .5, r * .5, len * .5, 10), m.clone().multiply(Mx(0, -len * .75, 0)));
+  for (const y of [0, -len]) kit.add(MAT.joint, new THREE.TorusGeometry(r * .8, r * .32, 6, 12), m.clone().multiply(Mx(0, y, 0, 0, Math.PI / 2)));
+}
+function discStack(kit, m, r, mats = ['joint', 'accent', 'shell', 'dark']) { // joint cap: stepped discs along +x
+  let x = 0; const steps = [[r, .03], [r * .93, .012], [r * .8, .03], [r * .45, .025]];
+  steps.forEach(([rr, w], k) => { kit.add(MAT[mats[k]], new THREE.CylinderGeometry(rr, rr, w, 28).rotateZ(Math.PI / 2), m.clone().multiply(Mx(x + w / 2))); x += w; });
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; kit.add(MAT.dark, RIVET, m.clone().multiply(Mx(.072 + .002, Math.cos(a) * r * .62, Math.sin(a) * r * .62))); }
+  return x;
+}
+function gearFlat(kit, m, r, teeth, d, mat = MAT.accent) { kit.add(mat, gearGeo(r, teeth, d), m); }
+function cables(kit, pts, n, spread, r = .007, mat = MAT.dark) { // bundle of hoses following a path
+  for (let k = 0; k < n; k++) {
+    const off = new V3(srnd() - .5, srnd() - .5, srnd() - .5).multiplyScalar(spread);
+    const c = new THREE.CatmullRomCurve3(pts.map((p, i) => p.clone().add(off.clone().multiplyScalar(i === 0 || i === pts.length - 1 ? .3 : 1))));
+    kit.add(srnd() < .15 ? MAT.accent : mat, new THREE.TubeGeometry(c, 24, r * (.8 + srnd() * .6), 5));
+  }
+}
+function guts(kit, m, s = 1) { // dense machinery seen through an open panel: frame m has +z = outward
+  kit.add(MAT.dark, new THREE.BoxGeometry(.22 * s, .16 * s, .05), m.clone().multiply(Mx(0, 0, -.09)));
+  for (let k = 0; k < 3; k++) kit.add(k === 1 ? MAT.accent : MAT.joint, new THREE.CylinderGeometry(.018 * s, .018 * s, .3 * s, 10).rotateZ(Math.PI / 2), m.clone().multiply(Mx(0, (k - 1) * .045 * s, -.05)));
+  gearFlat(kit, m.clone().multiply(Mx(.06 * s, .03 * s, -.035)), .045 * s, 12, .012, MAT.chrome);
+  gearFlat(kit, m.clone().multiply(Mx(-.03 * s, -.02 * s, -.03)), .032 * s, 10, .012, MAT.accent);
+  spring(kit, m.clone().multiply(Mx(-.08 * s, .07 * s, -.04, 0, 0, 0)), .016 * s, .14 * s, 6, MAT.chrome, .004);
+  for (let k = 0; k < 4; k++) kit.add(MAT.dark, new THREE.BoxGeometry(.03, .02, .012), m.clone().multiply(Mx((srnd() - .5) * .16 * s, (srnd() - .5) * .1 * s, -.045)));
+  kit.add(MAT.accent, new THREE.BoxGeometry(.05, .03, .02), m.clone().multiply(Mx(-.05 * s, -.05 * s, -.05)));
+  const a = new V3(-.12 * s, .05 * s, -.06), b = new V3(.12 * s, -.04 * s, -.07);
+  cables(kit, [a.applyMatrix4(m), new V3(0, .08 * s, -.03).applyMatrix4(m), b.applyMatrix4(m)], 5, .03, .005);
+}
+
+// ---------- surfaces ----------
+const sgnp = (x, e) => Math.sign(x) * Math.pow(Math.abs(x), e);
+function torsoFn(u, v) { // u: around (0..2π), v: -1..1 along z
+  const z = v * 1.32, f = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(v), 3.2)), 1 / 3.2);
+  const belly = 1 - .08 * Math.max(0, -Math.sin(u));
+  return new V3(.54 * f * sgnp(Math.cos(u), .8), .6 * f * sgnp(Math.sin(u), .8) * belly, z);
+}
+torsoFn.out = p => new V3(p.x, p.y, p.z * .6);
+const domeFn = (R, H) => { const f = (u, v) => { const ph = v * Math.PI / 2, s = Math.cos(ph); return new V3(R * s * Math.cos(u), H * Math.sin(ph), R * s * Math.sin(u)); }; f.out = p => new V3(p.x, p.y * .6, p.z); return f; };
+const cylFn = (r0, r1, len, bulge = 0) => { const f = (u, v) => { const r = r0 + (r1 - r0) * v + bulge * Math.sin(Math.PI * v); return new V3(r * Math.cos(u), -v * len, r * Math.sin(u)); }; f.out = p => new V3(p.x, 0, p.z); return f; };
+const zcylFn = (r0, r1, z0, z1, sx = 1) => { const f = (u, v) => { const r = r0 + (r1 - r0) * v; return new V3(r * Math.cos(u) * sx, r * Math.sin(u), z0 + (z1 - z0) * v); }; f.out = p => new V3(p.x, p.y, 0); return f; };
+const ellFn = (a, b, c, e = .85) => { const f = (u, v) => { const ph = (v - .5) * Math.PI, cp = Math.cos(ph); return new V3(a * sgnp(cp, e) * sgnp(Math.cos(u), e), b * sgnp(cp, e) * sgnp(Math.sin(u), e), c * sgnp(Math.sin(ph), e)); }; f.out = p => p.clone(); return f; };
+const range = (a, b, n) => [...Array(n + 1)].map((_, i) => a + (b - a) * i / n);
+
+const PARTS = [], TAGS = {};
+const part = (obj, dist = 1) => { PARTS.push({ obj, base: obj.position.clone(), dist, dir: new V3() }); return obj; };
+const root = new THREE.Group(); scene.add(root);
+const body = part(grp(root, 0, 2.05, 0), 0);
+
+// ---------- torso: 12 x 6 panels, three left open ----------
+{
+  const us = range(-Math.PI / 2 + Math.PI / 12, Math.PI * 1.5 + Math.PI / 12, 12), vs = [-.985, -.72, -.38, -.05, .3, .64, .985];
+  const OPEN = new Set(['2,2', '9,3', '3,4', '8,1']), rowKits = vs.slice(0, -1).map(() => new Kit());
+  const inner = new Kit();
+  // inner hull and bulkheads seen through the windows
+  inner.add(MAT.dark, new THREE.SphereGeometry(1, 40, 24), Mx(0, 0, 0, 0, 0, 0, .47, .53, 1.22));
+  vs.slice(1, -1).forEach(v => { const p = torsoFn(0, v); inner.add(MAT.joint, new THREE.TorusGeometry(1, .02, 6, 48), Mx(0, 0, p.z, 0, 0, 0, .5, .56, 1)); });
+  inner.add(MAT.joint, new THREE.BoxGeometry(.08, .08, 2.3), Mx(0, .4, 0)); inner.add(MAT.joint, new THREE.BoxGeometry(.1, .06, 2.3), Mx(0, -.45, 0));
+  for (let k = 0; k < 6; k++) inner.add(MAT.accent, new THREE.CylinderGeometry(.02, .02, 2.1, 8).rotateX(Math.PI / 2), Mx(Math.cos(k) * .3, Math.sin(k) * .35, 0));
+  inner.into(part(grp(body), .3));
+  for (let b = 0; b < vs.length - 1; b++) {
+    const zc = torsoFn(0, (vs[b] + vs[b + 1]) / 2).z, g = part(grp(body, 0, 0, zc), .75), holder = grp(g, 0, 0, -zc), kit = rowKits[b];
+    const list = panels(kit, torsoFn, us, [vs[b], vs[b + 1]], { skip: (a) => OPEN.has(a + ',' + b), du: .1, dv: .1 });
+    decorate(kit, torsoFn, list, srnd);
+    for (const p of list) if (p.open) {
+      const u = (us[p.a] + us[p.a + 1]) / 2, v = (vs[b] + vs[b + 1]) / 2, pp = torsoFn(u, v), e = 1e-4;
+      const n = torsoFn(u + e, v).sub(torsoFn(u - e, v)).cross(torsoFn(u, v + e).sub(torsoFn(u, v - e))).normalize(); if (n.dot(torsoFn.out(pp)) < 0) n.negate();
+      guts(kit, basisAt(pp, n, new V3(0, 0, 1)), 1.1);
+      // a hinged hatch standing open beside the window
+      const hp = surfPatch(torsoFn, us[p.a] + .012, us[p.a + 1] - .012, vs[b] + .012, vs[b + 1] - .012, 4, 3, .02);
+      const hk = new Kit(); hk.add(MAT.shell, hp.geo); rivetsOn(hk, hp, .075); const hinge = torsoFn(us[p.a + 1], v);
+      const hg = grp(holder, hinge.x, hinge.y, hinge.z); hk.into(grp(hg, -hinge.x, -hinge.y, -hinge.z)); hg.rotation.z = (hinge.x > 0 ? 1 : -1) * .55; hg.rotation.y = 0;
+      kit.add(MAT.joint, new THREE.CylinderGeometry(.012, .012, (torsoFn(0, vs[b + 1]).z - torsoFn(0, vs[b]).z) * .8, 8).rotateX(Math.PI / 2), Mx(hinge.x, hinge.y, hinge.z));
+    }
+    // seam band between rows
+    if (b) { const z = torsoFn(0, vs[b]).z; kit.add(MAT.dark, new THREE.TorusGeometry(1, .009, 5, 64), Mx(0, 0, z, 0, 0, 0, torsoFn(0, vs[b]).x / 1, torsoFn(Math.PI / 2, vs[b]).y, 1)); }
+    kit.into(holder);
+    if (b === 3) TAGS.core = g;
+  }
+  // nose cone hatch at the chest and rear hatch
+  const k = new Kit();
+  for (const [z, s] of [[1.31, 1], [-1.31, -1]]) {
+    k.add(MAT.joint, lathe([[0, 0], [.13, 0], [.15, .02], [.13, .04], [0, .04]], 28).rotateX(s * Math.PI / 2), Mx(0, 0, z));
+    k.add(MAT.accent, new THREE.TorusGeometry(.115, .008, 6, 28), Mx(0, 0, z + s * .042));
+    for (let i = 0; i < 6; i++) k.add(MAT.dark, new THREE.BoxGeometry(.16 - Math.abs(i - 2.5) * .03, .01, .01), Mx(0, -.05 + i * .02, z + s * .045));
+  }
+  // belly keel with mounting lugs
+  k.add(MAT.joint, new THREE.BoxGeometry(.18, .05, 1.8), Mx(0, -.6, 0));
+  for (let z = -.8; z <= .81; z += .2) { k.add(MAT.dark, new THREE.BoxGeometry(.24, .03, .05), Mx(0, -.625, z)); k.add(MAT.accent, RIVET, Mx(.1, -.6, z, 0, 0, 0, 1.4)); }
+  k.into(part(grp(body), .9));
+}
+
+// ---------- hump: eight hinged petals over a tank wrapped in hoses ----------
+const hump = part(grp(body, 0, .5, -.1), 1.3); hump.scale.set(.92, 1, 1.08);
+const PET = [], HR = .6, HH = .68, dome = domeFn(HR, HH);
+for (let i = 0; i < 8; i++) {
+  const u0 = i / 8 * Math.PI * 2, u1 = (i + 1) / 8 * Math.PI * 2, mid = (u0 + u1) / 2;
+  const rim = new V3(Math.cos(mid) * HR, 0, Math.sin(mid) * HR), out = rim.clone().normalize(), axis = new V3(0, 1, 0).cross(out).normalize();
+  const piv = grp(hump, rim.x, 0, rim.z), holder = grp(piv, -rim.x, 0, -rim.z), kit = new Kit();
+  const list = panels(kit, dome, [u0, u1], [0, .34, .7, .93], { gapU: .01, gapV: .008, du: .09, dv: .08, mat: (a, b) => b === 1 && i % 3 === 0 ? MAT.shell2 : MAT.shell, skip: (a, b) => b === 1 && i === 2 });
+  decorate(kit, dome, list, srnd);
+  onSurf(kit, dome, mid, .2, MAT.accent, .12, .03, .006);
+  kit.add(MAT.joint, new THREE.CylinderGeometry(.014, .014, .16, 8).rotateZ(Math.PI / 2).rotateY(-mid), Mx(rim.x * 1.01, .012, rim.z * 1.01));
+  kit.into(holder); PET.push({ piv, axis }); part(piv, .55);
+}
+{ const k = new Kit(); k.add(MAT.joint, new THREE.TorusGeometry(HR, .03, 8, 64).rotateX(Math.PI / 2)); for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; k.add(MAT.dark, RIVET, Mx(Math.cos(a) * (HR + .03), .02, Math.sin(a) * (HR + .03))); } k.into(hump); }
+const tank = part(grp(hump), .9);
+const waterM = (() => {
+  const k = new Kit();
+  k.add(MAT.glass, new THREE.CylinderGeometry(.24, .24, .5, 32), Mx(0, .3, 0));
+  for (const y of [.04, .56]) k.add(MAT.joint, lathe([[0, 0], [.29, 0], [.3, .015], [.29, .05], [0, .05]], 32), Mx(0, y - .025, 0));
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; k.add(MAT.chrome, new THREE.CylinderGeometry(.012, .012, .5, 6), Mx(Math.cos(a) * .27, .3, Math.sin(a) * .27)); }
+  // hose nest around the tank: dozens of curved black lines with orange clips and small modules
+  for (let c = 0; c < 46; c++) {
+    const a0 = srnd() * Math.PI * 2, y0 = .05 + srnd() * .5, pts = [];
+    for (let s = 0; s < 5; s++) { const a = a0 + (s - 2) * (.4 + srnd() * .3), rr = .3 + srnd() * .14, y = clamp(y0 + (srnd() - .5) * .3, .03, .62); pts.push(new V3(Math.cos(a) * rr, y, Math.sin(a) * rr)); }
+    k.add(srnd() < .1 ? MAT.accent : MAT.dark, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 28, .009 + srnd() * .008, 5));
+  }
+  for (let c = 0; c < 26; c++) { const a = srnd() * Math.PI * 2, rr = .34 + srnd() * .1, y = .05 + srnd() * .55; k.add(srnd() < .25 ? MAT.accent : MAT.joint, new THREE.BoxGeometry(.04, .025, .03), Mx(Math.cos(a) * rr, y, Math.sin(a) * rr, 0, -a, 0)); }
+  gearFlat(k, Mx(0, .61, 0, Math.PI / 2), .17, 18, .03);
+  k.add(MAT.dark, new THREE.CylinderGeometry(.06, .06, .05, 16), Mx(0, .63, 0));
+  k.into(tank);
+  const w = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .38, 32), MAT.water); w.position.y = .24; tank.add(w); return w;
+})();
+TAGS.tank = tank; TAGS.hump = hump;
+
+// ---------- neck: eleven vertebra modules with windows, pulleys and pistons ----------
+const NECK = [], NSEG = 11, SEG = .2, NB = [1.62];
+{ const w = [...Array(NSEG - 1)].map((_, k) => Math.sin(Math.PI * (k + .7) / NSEG)), sw = w.reduce((a, b) => a + b); w.forEach(x => NB.push(-1.52 * x / sw)); }
+let prev = part(grp(body, 0, .25, 1.06), 1.2);
+for (let k = 0; k < NSEG; k++) {
+  const seg = k === 0 ? prev : part(grp(prev, 0, SEG, 0), .35);
+  seg.rotation.x = NB[k];
+  const r = .21 - k * .009, kit = new Kit(), fn = cylFn(r, r * .96, SEG * .78, .006);
+  const list = panels(kit, fn, range(0, Math.PI * 2, 4).map(u => u + Math.PI / 4), [0, 1], { gapU: .03, gapV: 0, du: .1, dv: .06, rstep: .06, skip: (a) => a === (k % 2 ? 1 : 3) && k > 1 && k < 9 });
+  // swap y direction so the module grows upward along the chain
+  const flipM = Mx(0, SEG * .88, 0);
+  const kk = new Kit();
+  for (const [mat, l] of kit.m) for (const g of l) kk.add(mat, g, flipM);
+  if (k % 2 === 0) { const ff = (u, v) => fn(u, v).applyMatrix4(flipM); ff.out = fn.out; onSurf(kk, ff, Math.PI, .5, MAT.accent, .06, .02, .005); }
+  // end rims and spine fin
+  kk.add(MAT.dark, lathe([[r * .9, 0], [r * 1.03, .006], [r * 1.03, .022], [r * .9, .028]], 32), Mx(0, SEG * .06, 0));
+  kk.add(MAT.joint, new THREE.SphereGeometry(r * .78, 24, 16), Mx(0, .02, 0));
+  kk.add(MAT.shell, new RoundedBoxGeometry(.04, SEG * .7, .08, 2, .012), Mx(0, SEG * .5, -r - .03));
+  kk.add(MAT.accent, new THREE.BoxGeometry(.042, .02, .082), Mx(0, SEG * .75, -r - .03));
+  // windows show a spring around the core shaft
+  kk.add(MAT.chrome, new THREE.CylinderGeometry(.03, .03, SEG * .9, 10), Mx(0, SEG * .45, 0));
+  spring(kk, Mx(0, SEG * .85, 0), r * .55, SEG * .7, 5, MAT.accent, .006);
+  cables(kk, [new V3(r * .5, 0, .05), new V3(r * .55, SEG * .5, .07), new V3(r * .5, SEG, .05)], 3, .03, .006);
+  // a pair of pulleys under the throat
+  if (k > 0 && k < NSEG - 1) { const m = Mx(0, SEG * .45, r + .05); kk.add(MAT.joint, new THREE.BoxGeometry(.012, .05, .06), Mx(.045, SEG * .45, r + .02)); kk.add(MAT.joint, new THREE.BoxGeometry(.012, .05, .06), Mx(-.045, SEG * .45, r + .02)); wheel(kk, m, .042, .05); }
+  // piston bridging to the next module on the back
+  if (k < NSEG - 1) piston(kk, Mx(.0, SEG * 1.05, -r - .075, 0, 0, 0), SEG * .8, .014);
+  kk.into(seg);
+  NECK.push({ seg, base: NB[k] });
+  prev = seg;
+}
+
+// ---------- head ----------
+const head = part(grp(prev, 0, SEG * .95, 0), .6); head.rotation.x = -.05;
+const skull = grp(head, 0, .1, .02);
+const IRIS = [];
+{
+  const k = new Kit(), cr = ellFn(.21, .2, .27, .8);
+  const crl = panels(k, cr, range(0, Math.PI * 2, 8), [.06, .3, .55, .8, .97], { du: .08, dv: .08, gapU: .015, gapV: .015, rstep: .05, rinset: .022, skip: (a, b) => (a === 7 && b === 1) });
+  decorate(k, cr, crl, srnd);
+  guts(k, basisAt(cr(Math.PI * 1.875, .43), new V3(0, .3, -1).normalize()), .55);
+  // muzzle: tapered tube along +z with its own panels
+  const mz = zcylFn(.17, .12, .12, .58, 1.05), mzl = panels(k, mz, range(0, Math.PI * 2, 6).map(u => u + Math.PI / 6), [0, .5, 1], { du: .08, dv: .08, gapU: .02, gapV: .01, rstep: .05, rinset: .02 });
+  decorate(k, mz, mzl, srnd);
+  k.add(MAT.joint, lathe([[0, 0], [.125, 0], [.13, .012], [.12, .03], [0, .03]], 28).rotateX(Math.PI / 2), Mx(0, 0, .585));
+  k.add(MAT.accent, new THREE.TorusGeometry(.105, .008, 6, 28), Mx(0, 0, .618));
+  for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) k.add(MAT.dark, new THREE.BoxGeometry(.012, .045, .01), Mx(sx * (.03 + i * .018), .02, .62));
+  // heavy brow hoods over the eyes
+  for (const sx of [-1, 1]) {
+    k.add(MAT.shell, new RoundedBoxGeometry(.1, .035, .19, 2, .012), Mx(sx * .17, .135, .1, -.15, sx * .45, sx * -.25));
+    k.add(MAT.accent, new THREE.BoxGeometry(.08, .008, .02), Mx(sx * .19, .155, .17, -.15, sx * .45, sx * -.25));
+    // ears: two thin fins with a seam
+    const ear = Mx(sx * .1, .2, -.15, -.7, sx * .2, sx * .35);
+    k.add(MAT.shell, new RoundedBoxGeometry(.07, .15, .025, 2, .01), ear.clone().multiply(Mx(0, .07, 0)));
+    k.add(MAT.dark, new THREE.BoxGeometry(.04, .1, .028), ear.clone().multiply(Mx(0, .07, .002)));
+    discStack(k, Mx(sx * .085, .2, -.15, 0, sx < 0 ? Math.PI : 0, 0), .035);
+  }
+  // crest antenna
+  k.add(MAT.joint, new THREE.CylinderGeometry(.006, .006, .26, 6), Mx(0, .3, -.12, -.35));
+  k.add(MAT.accent, new THREE.SphereGeometry(.014, 10, 8), Mx(0, .42, -.17));
+  k.into(skull);
+}
+for (const sx of [-1, 1]) {
+  const eye = part(grp(skull, sx * .17, .07, .12), .5); eye.rotation.y = sx * .9;
+  const k = new Kit(); // a stepped lens barrel along +z
+  k.add(MAT.shell, lathe([[.095, -.05], [.1, -.04], [.1, .0], [.088, .012], [.08, .012]], 32).rotateX(Math.PI / 2));
+  k.add(MAT.dark, lathe([[.08, 0], [.082, .012], [.075, .03], [.07, .03]], 32).rotateX(Math.PI / 2));
+  k.add(MAT.accent, new THREE.TorusGeometry(.074, .007, 8, 32), Mx(0, 0, .03));
+  k.add(MAT.dark, lathe([[.07, .0], [.065, .022], [.058, .022]], 32).rotateX(Math.PI / 2), Mx(0, 0, .03));
+  k.add(MAT.lens, new THREE.SphereGeometry(.056, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), Mx(0, 0, .03, 0, 0, 0, 1, 1, .45));
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; k.add(MAT.accent, new THREE.SphereGeometry(.004, 6, 4), Mx(Math.cos(a) * .066, Math.sin(a) * .066, .05)); }
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; k.add(MAT.dark, RIVET, Mx(Math.cos(a) * .092, Math.sin(a) * .092, .006)); }
+  k.into(eye);
+  const ring = grp(eye, 0, 0, .046);
+  for (let i = 0; i < 10; i++) {
+    const p = grp(ring); p.rotation.z = i / 10 * Math.PI * 2;
+    const b = grp(p, .058, 0, 0); const m = new THREE.Mesh(new THREE.BoxGeometry(.06, .028, .003), MAT.joint); m.position.set(-.03, .006, 0); m.rotation.z = .35; b.add(m); IRIS.push(b);
+  }
+  TAGS['eye' + sx] = eye;
+}
+// jaw
+const jaw = part(grp(skull, 0, -.1, .16), .45);
+{
+  const k = new Kit(), jf = zcylFn(.13, .09, .02, .42, 1.0); jf.out = p => new V3(p.x, p.y + .05, 0);
+  const jfo = (u, v) => jf(u, v).add(new V3(0, -.03, 0)); jfo.out = jf.out;
+  const jl = panels(k, jfo, range(Math.PI * 1.08, Math.PI * 1.92, 3), [0, .5, 1], { du: .07, dv: .08, gapU: .015, gapV: .012, rstep: .05, rinset: .02 });
+  for (let i = 0; i < 8; i++) k.add(MAT.chrome, new THREE.BoxGeometry(.016, .022, .016), Mx(-.05 + (i % 2) * .1, -.02, .12 + Math.floor(i / 2) * .07));
+  k.add(MAT.dark, new THREE.BoxGeometry(.13, .012, .34), Mx(0, -.035, .24));
+  for (const sx of [-1, 1]) discStack(k, Mx(sx * .1, 0, 0, 0, sx < 0 ? Math.PI : 0, 0), .05);
+  k.into(jaw);
+}
+TAGS.jaw = jaw; TAGS.head = skull;
+
+// ---------- tail ----------
+let tprev = part(grp(body, 0, .22, -1.32), .8); tprev.rotation.x = 2.75;
+const TAIL = [];
+for (let k = 0; k < 9; k++) {
+  const s = k === 0 ? tprev : part(grp(tprev, 0, .11, 0), .2), kk = new Kit(), r = .05 - k * .003;
+  if (k) s.rotation.x = .08;
+  kk.add(MAT.shell, lathe([[r * .7, 0], [r, .01], [r, .07], [r * .85, .085]], 18));
+  kk.add(MAT.joint, new THREE.SphereGeometry(r * .75, 12, 8), Mx(0, .1, 0));
+  kk.add(k % 3 === 0 ? MAT.accent : MAT.dark, new THREE.TorusGeometry(r * 1.01, .004, 5, 18).rotateX(Math.PI / 2), Mx(0, .04, 0));
+  kk.into(s); TAIL.push(s); tprev = s;
+}
+{ const kk = new Kit(); for (let i = 0; i < 26; i++) { const a = srnd() * Math.PI * 2, rr = srnd() * .025, len = .16 + srnd() * .12; kk.add(srnd() < .12 ? MAT.accent : MAT.dark, new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new V3(Math.cos(a) * rr * .3, .1, Math.sin(a) * rr * .3), new V3(Math.cos(a) * rr, .1 + len * .5, Math.sin(a) * rr), new V3(Math.cos(a) * rr * 2.5, .1 + len, Math.sin(a) * rr * 2.5)), 8, .004, 4)); } kk.into(tprev); }
+
+// ---------- legs ----------
+const L1 = .95, L2 = 1.0, LEGS = [];
+const LEGDEF = [['FR', 'أمامية يمنى', -1, .78, true], ['FL', 'أمامية يسرى', 1, .78, true], ['RR', 'خلفية يمنى', -1, -.82, false], ['RL', 'خلفية يسرى', 1, -.82, false]];
+for (const [id, name, sx, hz, front] of LEGDEF) {
+  const hip = part(grp(body, sx * .44, -.28, hz), .9);
+  { const k = new Kit(); k.add(MAT.joint, new THREE.SphereGeometry(.17, 24, 16)); const w = discStack(k, Mx(sx * .1, 0, 0, 0, sx < 0 ? Math.PI : 0, 0), .19); gearFlat(k, Mx(sx * (.1 + w + .006), 0, 0, 0, Math.PI / 2), .14, 18, .012); k.into(hip); }
+  const thigh = grp(hip), tk = new Kit();
+  const tf = cylFn(.17, .11, L1 * .78, .025); const tfo = (u, v) => tf(u, v).add(new V3(0, -L1 * .1, Math.sin(Math.PI * v) * .03 * (front ? 1 : -1)));
+  tfo.out = tf.out;
+  const tl = panels(tk, tfo, range(0, Math.PI * 2, 5).map(u => u + .3), [0, .45, 1], { du: .09, dv: .1, gapU: .025, gapV: .012, rstep: .065, skip: (a, b) => a === (front ? 1 : 3) && b === 0 });
+  decorate(tk, tfo, tl, srnd);
+  tk.add(MAT.joint, new THREE.CylinderGeometry(.07, .07, L1 * .9, 12), Mx(0, -L1 * .48, 0));
+  piston(tk, Mx(0, -L1 * .12, (front ? 1 : -1) * .05), L1 * .7, .03);
+  spring(tk, Mx(0, -L1 * .2, 0), .09, L1 * .3, 7, MAT.accent, .008);
+  cables(tk, [new V3(sx * .1, -.05, -.12 * (front ? 1 : -1)), new V3(sx * .14, -L1 * .5, -.16 * (front ? 1 : -1)), new V3(sx * .08, -L1 * .95, -.1 * (front ? 1 : -1))], 4, .03, .008);
+  for (let i = 0; i < 3; i++) { const y = -L1 * (.3 + i * .2), m = Mx(0, y, (front ? -1 : 1) * .18); tk.add(MAT.joint, new THREE.BoxGeometry(.012, .05, .06), Mx(.035, y, (front ? -1 : 1) * .15)); tk.add(MAT.joint, new THREE.BoxGeometry(.012, .05, .06), Mx(-.035, y, (front ? -1 : 1) * .15)); wheel(tk, m, .045, .05); }
+  tk.into(thigh);
+  const knee = part(grp(thigh, 0, -L1, 0), .45);
+  { const k = new Kit(); k.add(MAT.joint, new THREE.CylinderGeometry(.11, .11, .2, 24).rotateZ(Math.PI / 2)); for (const s2 of [-1, 1]) { const w = discStack(k, Mx(s2 * .1, 0, 0, 0, s2 < 0 ? Math.PI : 0, 0), .13); if (s2 === sx) gearFlat(k, Mx(s2 * (.1 + w + .006), 0, 0, 0, Math.PI / 2), .1, 14, .012); } k.into(knee); }
+  const shin = grp(knee), sk = new Kit();
+  const sf = cylFn(.105, .085, L2 * .42, .01), sfo = (u, v) => sf(u, v).add(new V3(0, -.08, 0)); sfo.out = sf.out;
+  const sl = panels(sk, sfo, range(0, Math.PI * 2, 4).map(u => u + .2), [0, 1], { du: .08, dv: .1, gapU: .03, rstep: .06 });
+  decorate(sk, sfo, sl, srnd);
+  sk.add(MAT.dark, lathe([[.09, 0], [.1, .01], [.1, .03], [.09, .04]], 24), Mx(0, -.54, 0));
+  sk.add(MAT.chrome, new THREE.CylinderGeometry(.04, .04, L2 * .5, 14), Mx(0, -L2 * .74, 0));
+  sk.add(MAT.dark, new THREE.CylinderGeometry(.052, .052, .03, 16), Mx(0, -L2 * .52, 0));
+  spring(sk, Mx(0, -L2 * .53, 0), .062, L2 * .38, 8, MAT.accent, .008);
+  cables(sk, [new V3(sx * .06, -.05, (front ? -1 : 1) * -.1), new V3(sx * .08, -L2 * .5, (front ? -1 : 1) * -.12), new V3(sx * .05, -L2 * .95, (front ? -1 : 1) * -.07)], 3, .025, .007);
+  for (let i = 0; i < 2; i++) { const y = -L2 * (.62 + i * .14), m = Mx(0, y, (front ? -1 : 1) * -.1); sk.add(MAT.joint, new THREE.BoxGeometry(.01, .045, .05), Mx(.03, y, (front ? -1 : 1) * -.075)); sk.add(MAT.joint, new THREE.BoxGeometry(.01, .045, .05), Mx(-.03, y, (front ? -1 : 1) * -.075)); wheel(sk, m, .036, .04); }
+  sk.into(shin);
+  const foot = part(grp(shin, 0, -L2, 0), .35), pad = grp(foot);
+  {
+    const k = new Kit();
+    k.add(MAT.joint, new THREE.SphereGeometry(.065, 16, 12));
+    k.add(MAT.shell, lathe([[.07, 0], [.11, -.02], [.12, -.05], [.11, -.06], [.06, -.06]], 24));
+    k.add(MAT.accent, new THREE.TorusGeometry(.115, .006, 6, 24).rotateX(Math.PI / 2), Mx(0, -.045, 0));
+    for (const tx of [-1, 1]) { // two toe shells with seams, rubber sole with treads
+      const te = ellFn(.085, .05, .13, .8); const tfn = (u, v) => { const p = te(u, v); return new V3(p.x + tx * .08, Math.max(p.y, -.0) - .07, p.z + .09); }; tfn.out = p => new V3(p.x - tx * .08, p.y + .1, p.z - .09);
+      const tl2 = panels(k, tfn, range(0, Math.PI * 2, 4), [.5, .78, 1], { du: .05, dv: .05, gapU: .02, gapV: .015, rstep: .045, rinset: .016 });
+      k.add(MAT.rubber, new RoundedBoxGeometry(.17, .03, .27, 2, .012), Mx(tx * .08, -.085, .09));
+      for (let i = 0; i < 6; i++) k.add(MAT.rubber, new THREE.BoxGeometry(.15, .01, .012), Mx(tx * .08, -.104, .0 + i * .04));
+    }
+    k.add(MAT.accent, new THREE.BoxGeometry(.012, .012, .2), Mx(0, -.075, .12));
+    k.into(pad);
+  }
+  LEGS.push({ id, name, sx, hz, front, hip, thigh, knee, shin, foot, pad, load: .25 });
+}
+TAGS.kneeFL = LEGS[1].knee; TAGS.footFR = LEGS[0].pad; TAGS.neck = NECK[5].seg; TAGS.tail = TAIL[4];
+
+// orbit rings and markers around the model, like a drafting overlay
+const overlay = new THREE.Group(); scene.add(overlay);
+function ring(r, rx, rz, dashed, y = 0) {
+  const pts = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 2; pts.push(new V3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  const m = dashed ? new THREE.LineDashedMaterial({ color: 0x9d968b, dashSize: .12, gapSize: .1, transparent: true, opacity: .55 }) : new THREE.LineBasicMaterial({ color: 0xb4ada2, transparent: true, opacity: .6 });
+  const l = new THREE.Line(g, m); if (dashed) l.computeLineDistances(); l.rotation.set(rx, 0, rz); l.position.y = y; overlay.add(l); return l;
+}
+ring(3.1, 0, 0, true, .005); ring(4.4, 0, 0, false, .005); ring(4.0, 1.25, .35, false, 2.0); ring(3.4, 1.5, -.6, true, 2.1);
+const marks = new THREE.InstancedMesh(new THREE.TorusGeometry(.06, .012, 6, 18), new THREE.MeshBasicMaterial({ color: 0x8e877c }), 10);
+{ const o = new THREE.Object3D(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + .3; o.position.set(Math.cos(a) * 4.4, .01, Math.sin(a) * 4.4); o.rotation.set(-Math.PI / 2, 0, 0); o.updateMatrix(); marks.setMatrixAt(i, o.matrix); } overlay.add(marks); }
+// faint ground dots that slide while it walks
+const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = 'rgba(120,110,95,.5)'; x.beginPath(); x.arc(32, 32, 2.2, 0, 7); x.fill(); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); return t; })();
+const dots = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshBasicMaterial({ map: dotTex, transparent: true, depthWrite: false, opacity: .8 }));
+dots.rotation.x = -Math.PI / 2; dots.position.y = .003; scene.add(dots);
+{ const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 40, 128, 128, 128); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); dots.material.alphaMap = new THREE.CanvasTexture(c); }
+
+// explode directions, measured once at the rest pose
+root.updateMatrixWorld(true);
+{ const center = new V3(0, 2.1, 0), wp = new V3(), q = new THREE.Quaternion();
+  for (const p of PARTS) {
+    if (!p.dist) continue;
+    p.obj.getWorldPosition(wp); const d = wp.sub(center); d.y = d.y * .7 + .25; if (d.lengthSq() < 1e-4) d.set(0, 1, 0); d.normalize();
+    p.obj.parent.getWorldQuaternion(q); p.dir.copy(d.applyQuaternion(q.invert()));
+  } }
+PARTS.forEach(p => p.base.copy(p.obj.position));
+
+// ---------- timeline ----------
+const T = 25;
+const SCENES = [
+  { t: 0, key: 'walk', name: 'يمشي', sub: 'الأرجل · مشي الرهوان', status: 'يمشي', asm: 'legs' },
+  { t: 3.2, key: 'hold', name: 'ثبات', sub: 'الأرجل الأربع · وضع الوقوف', status: 'ثابت', asm: 'legs' },
+  { t: 5.6, key: 'optics', name: 'العيون تنفتح', sub: 'مصفوفة البصر · القزحية 100%', status: 'العيون مفتوحة', asm: 'optics' },
+  { t: 8.2, key: 'hump', name: 'السنام ينفتح', sub: 'السنام · 8 بتلات · الخزان ظاهر', status: 'السنام مفتوح', asm: 'hump' },
+  { t: 11.2, key: 'neck', name: 'الرقبة مفصولة', sub: 'الرقبة · 11 فقرة · 100% مفصولة', status: 'الرقبة مفصولة', asm: 'neck' },
+  { t: 13.6, key: 'jaw', name: 'الفك ينفتح', sub: 'الرأس · مفصل الفك 28°', status: 'الفك مفتوح', asm: 'head' },
+  { t: 15.6, key: 'teardown', name: 'تفكيك كامل', sub: 'كل التجميعات · 100% مفككة', status: 'تفكيك', asm: 'all' },
+  { t: 18.6, key: 'rebuild', name: 'إعادة تركيب', sub: 'كل التجميعات · تتركّب', status: 'تركيب', asm: 'all' },
+  { t: 21.2, key: 'kneel', name: 'بروك', sub: 'الأرجل · طي الركب الأمامية', status: 'بارك', asm: 'legs' },
+  { t: 23.4, key: 'depart', name: 'ينهض ويمشي', sub: 'الأرجل · مشي الرهوان', status: 'يغادر', asm: 'legs' },
+];
+const sceneAt = t => { let s = SCENES[0]; for (const x of SCENES) if (t >= x.t) s = x; return s; };
+const CAM = [ // time, azimuth°, elevation°, distance, target y, target z
+  [0, 38, 11, 11.5, 1.9, .4], [3.2, 22, 9, 10.8, 1.9, .4], [5.6, 18, 6, 5.6, 3.25, 1.75], [8.2, 48, 34, 7.6, 2.5, -.1],
+  [11.2, 82, 12, 8.6, 2.7, 1.1], [13.6, 14, 4, 5.8, 3.2, 1.85], [15.6, 42, 16, 15, 2.1, .3], [18.6, -30, 15, 13.5, 2.0, .3],
+  [21.2, -58, 10, 10.6, 1.4, .3], [23.4, -24, 10, 11, 1.8, .4], [25, -6, 10, 11.5, 1.9, .4]];
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+  const a = CAM[i], b = CAM[i + 1], f = sm(a[0], b[0], t);
+  return a.map((v, k) => v + (b[k] - v) * f);
+}
+const STATE = {};
+function evalState(t) {
+  const walk = 1 - sm(2.4, 3.4, t) + sm(24.0, 24.8, t);
+  return {
+    walk, optics: env(t, 5.8, 6.7, 18.9, 19.8), hump: env(t, 8.4, 9.6, 18.9, 20.0), neck: env(t, 11.4, 12.3, 13.2, 13.9),
+    jaw: env(t, 13.8, 14.4, 15.2, 15.7), explode: env(t, 15.8, 17.5, 18.8, 20.8), kneel: env(t, 21.3, 22.8, 23.3, 24.3),
+  };
+}
+
+// ---------- posing ----------
+const STRIDE = .8, PERIOD = 1.15;
+let gaitT = 0;
+const tmpW = new V3(), tmpL = new V3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+function footTarget(L, s, t) {
+  const hipW = new V3(L.sx * .44, 0, L.hz);
+  let z = hipW.z, y = .12, x = hipW.x;
+  if (s.walk > 0) {
+    const ph = ((t / PERIOD) + (L.sx > 0 ? 0 : .5)) % 1;
+    let dz, dy = 0;
+    if (ph < .6) dz = STRIDE / 2 - ph / .6 * STRIDE; else { const u = (ph - .6) / .4; dz = -STRIDE / 2 + u * STRIDE; dy = .26 * Math.sin(Math.PI * u); }
+    z += dz * s.walk; y += dy * s.walk;
+  }
+  if (s.kneel > 0) { const k = L.front ? sm(0, .7, s.kneel) : sm(.3, 1, s.kneel); z += (L.front ? -.58 : .46) * k; }
+  return new V3(x, y, z);
+}
+function solveLeg(L, target) {
+  L.hip.updateMatrixWorld(true);
+  tmpL.copy(target); L.hip.worldToLocal(tmpL);
+  const vz = tmpL.z, vy = tmpL.y, d = clamp(Math.hypot(vz, vy), .2, L1 + L2 - .002);
+  const a = Math.atan2(vz, -vy);
+  const bend = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1));
+  const h = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  if (L.front) { L.thigh.rotation.x = -(a + h); L.shin.rotation.x = bend; }
+  else { L.thigh.rotation.x = -(a - h); L.shin.rotation.x = -bend; }
+  L.foot.updateMatrixWorld(true); L.foot.parent.getWorldQuaternion(qa); L.foot.quaternion.copy(qa.invert());
+}
+function pose(t, s) {
+  PARTS.forEach(p => p.obj.position.copy(p.base));
+  const kn = s.kneel, fk = sm(0, .7, kn), rk = sm(.3, 1, kn);
+  body.position.y = 2.05 - .95 * (fk * .55 + rk * .45) + s.walk * .035 * Math.cos(4 * Math.PI * t / PERIOD);
+  body.rotation.x = .2 * fk - .2 * rk + .08 * fk * rk;
+  body.rotation.z = s.walk * .03 * Math.sin(2 * Math.PI * t / PERIOD);
+  // neck sway; head stays near level
+  const sway = Math.sin(t * 1.3) * .03 + s.walk * .05 * Math.sin(4 * Math.PI * t / PERIOD + .6);
+  NECK.forEach((n, k) => { n.seg.rotation.x = n.base + (k ? sway * .4 : sway) + (k === 0 ? -.12 * s.jaw - .25 * kn : 0); n.seg.rotation.y = Math.sin(t * .7) * .015 * (1 - s.explode); });
+  head.rotation.x = -.05 + .1 * s.jaw - .15 * kn - body.rotation.x * .6;
+  jaw.rotation.x = .5 * s.jaw;
+  TAIL.forEach((p, k) => { p.rotation.z = Math.sin(t * 2.2 - k * .5) * .12 * (k ? 1 : .5); });
+  IRIS.forEach(b => b.rotation.z = s.optics * 1.0);
+  PET.forEach((p, i) => p.piv.quaternion.setFromAxisAngle(p.axis, s.hump * 1.75));
+  TAGS.tank.position.y = s.hump * .32;
+  MAT.water.emissiveIntensity = .35 + s.hump * 1.4;
+  waterM.scale.y = 1 + .04 * Math.sin(t * 3);
+  root.updateMatrixWorld(true);
+  for (const L of LEGS) solveLeg(L, footTarget(L, s, t));
+  // offsets: neck apart, then the full teardown
+  NECK.forEach((n, k) => { if (k) n.seg.position.y += .16 * s.neck; });
+  head.position.y += .22 * s.neck;
+  const E = s.explode, e2 = E * E * (3 - 2 * E);
+  if (e2 > 0) for (const p of PARTS) if (p.dist) p.obj.position.addScaledVector(p.dir, p.dist * e2 * 1.15);
+  if (e2 > 0) PET.forEach(p => p.piv.position.y += .4 * e2);
+}
+
+// ---------- UI ----------
+const loadBar = $('loadBar'); loadBar.innerHTML = '<i></i>'.repeat(24);
+$('cells').innerHTML = '<i></i>'.repeat(10);
+$('legs').innerHTML = LEGS.map(L => `<div class="leg"><span>${L.name.replace('أمامية', 'أمام').replace('خلفية', 'خلف')}</span><span class="track"><span class="fill" id="lf${L.id}"></span></span><span class="num" id="lv${L.id}">25%</span></div>`).join('');
+const ASM = [['head', 'الرأس'], ['optics', 'العيون'], ['neck', 'الرقبة'], ['hump', 'السنام'], ['legs', 'الأرجل'], ['tail', 'الذيل']];
+$('asm').innerHTML = ASM.map(([k, n]) => `<button class="chip" data-a="${k}" aria-pressed="false">${n}</button>`).join('');
+const SUBS = [['01', 'مصفوفة البصر', 'عدستان · قزحية 10 شفرات'], ['02', 'السنام والخزان', '8 بتلات · 200 لتر'], ['03', 'فقرات الرقبة', '11 فقرة · 22 درجة حرية'], ['04', 'الفك', 'مفصل واحد · 14 سن'], ['05', 'الأرجل الأربع', '8 مفاصل · 4 مكابس'], ['06', 'الذيل', '9 حلقات · 26 خيط']];
+$('subs').innerHTML = SUBS.map(([n, a, b], i) => `<div class="sub" id="sub${i}"><span class="num">${n}</span><div><b>${a}</b><span>${b}</span></div><span class="pill" id="sp${i}">—</span></div>`).join('');
+const track = $('track');
+track.insertAdjacentHTML('beforeend', SCENES.slice(1).map(s => `<div class="tick" style="right:${s.t / T * 100}%"></div>`).join(''));
+const spark = $('spark'), sctx = spark.getContext('2d');
+const tankSvg = $('tank');
+const fmt = (n, d = 0) => n.toFixed(d);
+const pad2 = n => String(Math.floor(n)).padStart(2, '0');
+let lastScene = null;
+function stepLoad(t, s) { const ph = (t / PERIOD) % 1; return s.walk * (.55 + .35 * Math.abs(Math.sin(ph * Math.PI * 2))) + (1 - s.walk) * .08; }
+function setPill(i, txt, cls) { const p = $('sp' + i); if (p.textContent !== txt) p.textContent = txt; p.className = 'pill' + (cls ? ' ' + cls : ''); }
+function updateUI(t, s) {
+  const sc = sceneAt(t), E = s.explode;
+  if (sc !== lastScene) {
+    lastScene = sc; $('mode').textContent = sc.name; $('modeSub').textContent = sc.sub; $('status').textContent = sc.status; $('cur').textContent = 'المشغّل · ' + sc.name;
+    document.querySelectorAll('#asm .chip').forEach(c => { const on = sc.asm === 'all' || c.dataset.a === sc.asm; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+  }
+  const f = t / T * 100; $('done').style.width = f + '%'; $('knob').style.right = f + '%'; $('cur').style.right = clamp(f, 8, 92) + '%';
+  $('clock').textContent = `00:${pad2(t)} / 00:25`; $('runtime').textContent = `00:00:${pad2(t)}`;
+  const ld = stepLoad(t, s), on = Math.round(ld * 24);
+  [...loadBar.children].forEach((c, i) => c.classList.toggle('on', i < on)); $('loadPct').textContent = Math.round(ld * 100) + '%';
+  $('temp').innerHTML = fmt(38 + 6 * s.walk + 3 * E + Math.sin(t * .8) * .4, 0) + '<small>°C</small>';
+  $('torque').innerHTML = fmt(ld * 180 + s.kneel * 120, 0) + '<small>N·m</small>';
+  $('cad').textContent = fmt(s.walk / PERIOD, 2) + ' Hz';
+  $('gaitLbl').textContent = s.kneel > .5 ? 'بارك' : s.walk > .3 ? 'مشي الرهوان' : 'وقوف';
+  const batt = 92 - t * .32; $('batt').innerHTML = fmt(batt, 0) + '<small>%</small>';
+  [...$('cells').children].forEach((c, i) => { c.className = i < Math.round(batt / 10) ? (i < 2 ? 'hot' : 'on') : ''; });
+  $('draw').textContent = fmt(140 + ld * 620, 0) + ' W'; $('cell').textContent = fmt(3.74 - t * .002, 2) + ' V';
+  for (const L of LEGS) {
+    let v = s.walk ? (() => { const ph = ((t / PERIOD) + (L.sx > 0 ? 0 : .5)) % 1; return ph < .6 ? .38 + .1 * Math.sin(ph / .6 * Math.PI) : .04; })() * s.walk + (1 - s.walk) * .25 : .25;
+    if (E > .5) v = 0;
+    const el = $('lf' + L.id); el.style.width = (v * 200) + '%'; $('lv' + L.id).textContent = E > .5 ? 'مفصولة' : s.kneel > .6 ? 'مطوية' : Math.round(v * 100) + '%';
+  }
+  const fill = .74 - t * .0015, lvl = 74 - t * .15;
+  $('water').textContent = fmt(fill * 200, 0) + ' L'; $('fill').textContent = fmt(lvl, 0) + '%'; $('wtemp').textContent = fmt(19.2 + s.hump * 1.3, 1) + '°';
+  $('lid').textContent = s.hump > .5 ? 'مفتوح' : 'مغلق'; $('lid').style.color = s.hump > .5 ? 'var(--accent)' : 'var(--ink)';
+  drawTank(lvl / 100, s.hump);
+  setPill(0, s.optics > .5 ? 'مفتوحة' : 'تتبّع', s.optics > .5 ? 'warn' : '');
+  setPill(1, s.hump > .5 ? 'مفتوح' : 'مغلق', s.hump > .5 ? 'warn' : '');
+  setPill(2, s.neck > .5 || E > .5 ? 'مفصولة' : 'متصلة', s.neck > .5 || E > .5 ? 'warn' : '');
+  setPill(3, s.jaw > .5 ? 'مفتوح' : 'مغلق', s.jaw > .5 ? 'warn' : '');
+  setPill(4, E > .5 ? 'مفصولة' : s.kneel > .5 ? 'مطوية' : s.walk > .3 ? 'تمشي' : 'ثابتة', E > .5 ? 'warn' : s.walk > .3 || s.kneel > .5 ? '' : 'idle');
+  setPill(5, 'يتأرجح', '');
+  [s.optics, s.hump, s.neck, s.jaw, Math.max(s.walk, s.kneel), 0].forEach((v, i) => $('sub' + i).classList.toggle('act', v > .5 || E > .5));
+  drawSpark(t, s);
+}
+function drawSpark(t) {
+  const w = spark.clientWidth, h = spark.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+  if (spark.width !== Math.round(w * dpr)) { spark.width = Math.round(w * dpr); spark.height = Math.round(h * dpr); }
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, w, h);
+  sctx.strokeStyle = '#e6e0d6'; sctx.lineWidth = 1; for (const y of [.25, .5, .75]) { sctx.beginPath(); sctx.moveTo(0, h * y); sctx.lineTo(w, h * y); sctx.stroke(); }
+  sctx.strokeStyle = '#e2531f'; sctx.lineWidth = 1.6; sctx.beginPath();
+  const N = 90; for (let i = 0; i <= N; i++) { const tt = t - 4 + i / N * 4, v = tt < 0 ? .08 : stepLoad(tt, evalState(tt)); const x = w - i / N * w, y = h - 6 - v * (h - 12); i ? sctx.lineTo(x, y) : sctx.moveTo(x, y); } sctx.stroke();
+  const v = stepLoad(t, evalState(t)); sctx.fillStyle = '#e2531f'; sctx.beginPath(); sctx.arc(4, h - 6 - v * (h - 12), 3, 0, 7); sctx.fill();
+}
+function drawTank(lvl, open) {
+  const a = lvl * Math.PI * 2, r = 36, cx = 43, cy = 43, x = cx + Math.sin(a) * r, y = cy - Math.cos(a) * r;
+  tankSvg.innerHTML = `<circle cx="43" cy="43" r="36" fill="none" stroke="#e6e0d6" stroke-width="6"/>
+    <path d="M43 7 A36 36 0 ${a > Math.PI ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)}" fill="none" stroke="#1fa3a0" stroke-width="6"/>
+    <circle cx="43" cy="43" r="25" fill="${open > .5 ? '#e2531f' : '#fff'}" stroke="#e2ddd4"/>
+    <text x="43" y="47" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="${open > .5 ? '#fff' : '#17181a'}">${Math.round(lvl * 100)}%</text>`;
+}
+
+// ---------- callouts that follow parts on screen ----------
+const svg = $('callouts');
+const CALL = [
+  { tag: 'eye1', name: 'مصفوفة البصر', sub: 'عدسة 48 مم · 10 شفرات', when: ['optics', 'hold', 'jaw'], dx: 70, dy: -60 },
+  { tag: 'hump', name: 'السنام', sub: '8 بتلات · مفصّلة', when: ['hump', 'walk', 'hold'], dx: -110, dy: -70 },
+  { tag: 'tank', name: 'خزان الماء', sub: '200 لتر · زجاج مقوّى', when: ['hump'], dx: 110, dy: -40 },
+  { tag: 'neck', name: 'فقرات الرقبة', sub: '11 فقرة · 22 درجة حرية', when: ['neck', 'walk'], dx: 90, dy: 40 },
+  { tag: 'jaw', name: 'مفصل الفك', sub: 'تروس مزدوجة · 14 سن', when: ['jaw'], dx: -90, dy: 60 },
+  { tag: 'kneeFL', name: 'مشغّل الركبة', sub: 'ترس 12 سن · مكبس', when: ['walk', 'hold', 'kneel', 'teardown'], dx: -100, dy: 30 },
+  { tag: 'footFR', name: 'خف القدم', sub: 'إصبعان · مطاط', when: ['walk', 'kneel', 'depart', 'teardown'], dx: 90, dy: 30 },
+  { tag: 'tail', name: 'الذيل', sub: '9 حلقات', when: ['teardown', 'rebuild', 'depart'], dx: -80, dy: 50 },
+];
+let showLabels = true;
+const proj = new V3();
+function updateCallouts(t) {
+  if (!showLabels) { if (svg.innerHTML) svg.innerHTML = ''; return; }
+  const sc = sceneAt(t).key, W = innerWidth, H = innerHeight, k = W < 700 ? .6 : 1; let out = '';
+  for (const c of CALL) {
+    const a = c.when.includes(sc) ? 1 : 0; if (!a) continue;
+    TAGS[c.tag].getWorldPosition(proj); proj.project(camera);
+    if (proj.z > 1) continue;
+    const x = (proj.x * .5 + .5) * W, y = (-proj.y * .5 + .5) * H, lx = x + c.dx * k, ly = y + c.dy * k, right = c.dx > 0;
+    out += `<g><circle cx="${x}" cy="${y}" r="3.5" fill="#e2531f"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#e2531f" stroke-opacity=".4"/>
+      <polyline points="${x},${y} ${lx},${ly} ${lx + (right ? 14 : -14)},${ly}" fill="none" stroke="#e2531f" stroke-width="1"/>
+      <rect x="${right ? lx + 18 : lx - 26}" y="${ly - 13}" width="8" height="8" fill="#e2531f"/>
+      <text x="${right ? lx + 30 : lx - 30}" y="${ly - 5}" text-anchor="${right ? 'start' : 'end'}">${c.name}</text>
+      <text class="sub" x="${right ? lx + 30 : lx - 30}" y="${ly + 9}" text-anchor="${right ? 'start' : 'end'}">${c.sub}</text></g>`;
+  }
+  svg.innerHTML = out;
+}
+
+// ---------- controls ----------
+let playing = true, time = 0, userAz = 0, userEl = 0, turn = false, forceExplode = false, fx = 0;
+const playBtn = $('play');
+function setPlaying(p) { playing = p; playBtn.setAttribute('aria-label', p ? 'إيقاف مؤقت' : 'تشغيل'); $('playIcon').innerHTML = p ? '<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>' : '<path d="M4 2l10 6-10 6z"/>'; }
+playBtn.onclick = () => setPlaying(!playing);
+let scrub = false;
+const seekFromX = e => { const r = track.getBoundingClientRect(); time = clamp((r.right - e.clientX) / r.width, 0, 1) * T * .9999; };
+track.addEventListener('pointerdown', e => { scrub = true; track.setPointerCapture(e.pointerId); seekFromX(e); });
+track.addEventListener('pointermove', e => { if (scrub) seekFromX(e); });
+track.addEventListener('pointerup', () => scrub = false); track.addEventListener('pointercancel', () => scrub = false);
+const tog = (id, fn) => { const b = $(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); b.classList.toggle('on', v); fn(v); }; };
+tog('tLabels', v => showLabels = v); tog('tExplode', v => forceExplode = v); tog('tTurn', v => turn = v);
+document.querySelectorAll('#asm .chip').forEach(c => c.onclick = () => { const s = SCENES.find(x => x.asm === c.dataset.a && x.key !== 'walk') || SCENES[0]; time = s.t + .01; });
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: userAz, el: userEl }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (!drag) return; userAz = drag.az - (e.clientX - drag.x) * .3; userEl = clamp(drag.el + (e.clientY - drag.y) * .2, -8, 50); });
+cv.addEventListener('pointerup', () => drag = null); cv.addEventListener('pointercancel', () => drag = null);
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setPlaying(!playing); } });
+
+function resize() {
+  const w = innerWidth, h = innerHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.fov = w < h ? 46 : 30; camera.updateProjectionMatrix();
+}
+resize(); addEventListener('resize', resize);
+
+// ---------- frame ----------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let turnAz = 0;
+function frame(t) {
+  const s = evalState(t);
+  fx += ((forceExplode ? 1 : 0) - fx) * .08; s.explode = Math.max(s.explode, fx);
+  pose(t, s);
+  dotTex.offset.y = -(t / PERIOD) * STRIDE / 12 * 24 * .5 * (s.walk > 0 ? 1 : 0) + 0;
+  const c = camAt(t), az = (c[1] + userAz + turnAz) * Math.PI / 180, el = clamp(c[2] + userEl, -5, 70) * Math.PI / 180, aspect = innerWidth / innerHeight, hf = 2 * Math.atan(Math.tan(camera.fov * Math.PI / 360) * aspect), d = c[3] * clamp(.62 * Math.tan(.445) / Math.tan(hf / 2), 1, 1.8);
+  const tgt = new V3(0, c[4], c[5]);
+  camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * d, tgt.y + Math.sin(el) * d, tgt.z + Math.cos(az) * Math.cos(el) * d);
+  camera.lookAt(tgt);
+  renderer.render(scene, camera);
+  updateCallouts(t); updateUI(t, s);
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (playing && !scrub) time = (time + dt) % T;
+  if (turn && !reduce) turnAz += dt * 18;
+  frame(time);
+  requestAnimationFrame(loop);
+}
+$('pc').textContent = PIECES.toLocaleString('en');
+window.__seek = t => { time = t; frame(t); };
+if (reduce) setPlaying(false);
+requestAnimationFrame(loop);
+</script>
+
+</body></html>
