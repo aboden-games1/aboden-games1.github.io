@@ -270,16 +270,6 @@
     "sha256": "b50e67bd9d826d9abaa02b0210f5ee4cd139669968ffe97f043dc3b33f9f37aa",
     "note": "Capture of the studio gallery viewer public/lab/studio/dahrooj/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
   },
-  "gallery/fahras.webp": {
-    "source": "viewer-capture",
-    "sha256": "9294a12cd8973540e9a40429845643d9dcf4c0e4d33fa3f142496765f6dc7585",
-    "note": "Capture of the studio gallery viewer public/lab/studio/fahras/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
-  },
-  "gallery/fanous.webp": {
-    "source": "viewer-capture",
-    "sha256": "2953ab9a1ca4465e239f58381c7b36d482e0a3115171ffdb9204a67ce2f87ef0",
-    "note": "Capture of the studio gallery viewer public/lab/studio/fanous/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
-  },
   "gallery/jazirat-sanabil.webp": {
     "source": "viewer-capture",
     "sha256": "3193f13e2ff50b4b08afa64bcdcb229ed76dddc981d1bc69ef57730840350aac",
