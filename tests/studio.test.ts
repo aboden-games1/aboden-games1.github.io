@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadCatalog } from '../src/lib/catalog.ts';
-import {renderHome,renderGames,renderProject,renderStudio,renderTeam,renderSupport,renderContact,renderQuest,renderLicenses,renderAR,toEnglish,renderPlay} from '../src/lib/site.ts';
+import {renderHome,renderGames,renderProject,renderStudio,renderTeam,renderSupport,renderContact,renderQuest,renderLicenses,renderAR,renderFamily,toEnglish,renderPlay} from '../src/lib/site.ts';
 import {filterProjects,composeMessage} from '../public/app.js';
 const read=(p:string)=>readFileSync(p,'utf8');
 const hash=(p:string)=>createHash('sha256').update(readFileSync(p)).digest('hex');
@@ -22,7 +22,7 @@ test('every migrated source file is retained; game covers, approvals and catalog
  }
 });
 test('all public studio HTML removes repository links and internal repository names',()=>{
- const pages=[renderHome(),renderGames(),renderStudio(),renderTeam(),renderSupport(),renderContact(),renderQuest(),renderLicenses(),renderAR(),...loadCatalog().map(p=>renderProject(p))];
+ const pages=[renderHome(),renderGames(),renderStudio(),renderTeam(),renderSupport(),renderContact(),renderQuest(),renderLicenses(),renderAR(),renderFamily(),...loadCatalog().map(p=>renderProject(p))];
  for(const html of pages){
   assert.doesNotMatch(html,/href=["'][^"']*(?:github\.com|api\.github\.com|raw\.githubusercontent\.com)/i);
   // The owner-requested tools section may name GitHub as a tool; everything else must not.
@@ -113,13 +113,13 @@ test('games open in their own tab (owner 2026-11-07); old play pages forward the
   const en=toEnglish(html);assert.match(en,/<html lang="en"/);
   assert.equal((en.replace(/<a class="lang-switch"[^>]*>عربي<\/a>/,'').replace(/<[^>]*>/g,' ').match(/[\u0600-\u06FF]/g)||[]).length,0);
  }
- for(const html of [renderHome(),renderGames(),...games.map(p=>renderProject(p))]){assert.doesNotMatch(html,/href="https?:\/\/(?:www\.)?github\.com/);for(const m of html.matchAll(/href="(https:\/\/3wasfnjd\.github\.io\/[^"]*)"([^>]*)>/g))assert.match(m[2],/target="_blank" rel="noopener noreferrer" data-play=/);}
+ for(const html of [renderHome(),renderGames(),renderFamily(),...games.map(p=>renderProject(p))]){assert.doesNotMatch(html,/href="https?:\/\/(?:www\.)?github\.com/);for(const m of html.matchAll(/href="(https:\/\/3wasfnjd\.github\.io\/[^"]*)"([^>]*)>/g))assert.match(m[2],/target="_blank" rel="noopener noreferrer" data-play=/);}
 });
 test('search: sitemap lists every indexable page in both languages, play pages stay noindex, JSON-LD is safe',async()=>{
  const {sitemapRoutes,renderSitemap,renderStudioPlay,renderStudioGame,studioGames}=await import('../src/lib/site.ts');
  const xml=renderSitemap('2026-10-21'),routes=sitemapRoutes();
  assert.equal((xml.match(/<url>/g)||[]).length,routes.length*2);
- for(const r of ['','games/','roblox/',...studioGames().map(g=>`games/${g.slug}/`)]){assert.ok(xml.includes(`<loc>https://abodengames.com/${r}</loc>`));assert.ok(xml.includes(`<loc>https://abodengames.com/en/${r}</loc>`));}
+ for(const r of ['','games/','roblox/','family/',...studioGames().map(g=>`games/${g.slug}/`)]){assert.ok(xml.includes(`<loc>https://abodengames.com/${r}</loc>`));assert.ok(xml.includes(`<loc>https://abodengames.com/en/${r}</loc>`));}
  assert.doesNotMatch(xml,/play\/|privacy|ar-lab|404/);
  for(const g of studioGames().filter(g=>g.webUrl))assert.match(renderStudioPlay(g.slug),/content="noindex, follow"/);
  const game=renderStudioGame(studioGames()[0].slug),ld=game.match(/<script type="application\/ld\+json">([^<]*)<\/script>/);
