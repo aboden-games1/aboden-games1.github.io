@@ -25,7 +25,7 @@ const ORG={'@type':'Organization','@id':'https://abodengames.com/#org',name:'ع�
 /** schema.org VideoGame for a game page; only facts already shown on the page. */
 const videoGame=(o:{name:string;nameEn:string;description:string;url:string;image:string;platform:string[];released?:string;free?:boolean;price?:{amount:string;currency:string}})=>({'@context':'https://schema.org','@type':'VideoGame',name:o.name,alternateName:o.nameEn,description:o.description,url:`${SITE}/${o.url}`,image:`${SITE}/${o.image}`,gamePlatform:o.platform,...(o.released?{datePublished:o.released}:{}),...(o.price?{offers:{'@type':'Offer',price:o.price.amount,priceCurrency:o.price.currency,availability:'https://schema.org/InStock'}}:o.free?{offers:{'@type':'Offer',price:0,priceCurrency:'SAR',availability:'https://schema.org/InStock'}}:{}),publisher:ORG,author:ORG,inLanguage:'ar'});
 function page(content:string,title:string,description:string,base:string,route='',meta:PageMeta={}):string {
- const b=basePath(base);const nav=[['','الرئيسية'],['games/','الألعاب'],['ar/','الواقع المعزز'],['roblox/','روبلوكس'],['family/','ألعاب العائلة'],['studio/','الاستديو'],['team/','الفريق'],['support/','الدعم'],['contact/','تواصل معنا']].map(([url,label])=>`<a href="${b}${url}" ${route===url?'aria-current="page"':''}>${label}</a>`).join('');
+ const b=basePath(base);const nav=[['','الرئيسية'],['games/','الألعاب'],['ar/','الواقع المعزز'],['roblox/','روبلوكس'],['family/','ألعاب العائلة'],['gallery/','المعرض'],['studio/','الاستديو'],['team/','الفريق'],['support/','الدعم'],['contact/','تواصل معنا']].map(([url,label])=>`<a href="${b}${url}" ${route===url?'aria-current="page"':''}>${label}</a>`).join('');
  const bilingual=route!=='404.html';
  const langSwitch=bilingual?`<a class="lang-switch" href="${b}en/${route}" data-route="${route}" hreflang="en" lang="en">EN</a>`:'';
  const alternates=bilingual?`<link rel="alternate" hreflang="ar" href="https://abodengames.com${b}${route}"/><link rel="alternate" hreflang="en" href="https://abodengames.com${b}en/${route}"/><link rel="alternate" hreflang="x-default" href="https://abodengames.com${b}${route}"/>`:'';
@@ -47,7 +47,7 @@ function translate(raw:string,attr=false):string {
  const out=escText(v),lead=raw.match(/^\s*/)![0],trail=raw.match(/\s*$/)![0];
  return lead+(attr?out.replace(/"/g,'&quot;'):out)+trail;
 }
-const ROUTES='games|ar|roblox|family|studio|team|support|contact|licenses|projects|play';
+const ROUTES='games|ar|roblox|family|gallery|studio|team|support|contact|licenses|projects|play';
 export function toEnglish(html:string):string {
  const sw=html.match(/<a class="lang-switch" href="[^"]*" data-route="([^"]*)"[^>]*>EN<\/a>/);
  let out=sw?html.replace(sw[0],`<a class="lang-switch" href="__AR__/${sw[1]}" hreflang="ar" lang="ar">عربي</a>`):html;
@@ -176,6 +176,15 @@ export function renderFamily(base='/'):string {
  const card=(g:typeof items[number])=>`<article class="family-game" id="${e(g.slug)}"><div class="family-media">${img(g.play,1280,720,'family-play')}<div class="family-shots">${img(g.lobby,1280,720)}${img(g.phone,520,1125,'family-phone')}</div></div><div class="family-copy"><span class="tag">${icon('web')} تلفزيون + جوال</span> <span class="tag">${e(g.players)}</span><h2>${e(g.title)} <span lang="en" dir="ltr" class="muted">${e(g.titleEn)}</span></h2><p class="family-line">${e(g.line)}</p><ul class="family-points">${g.points.map(t=>`<li>${e(t)}</li>`).join('')}</ul><div class="detail-actions"><a class="button button-primary" href="${e(g.url)}"${playAttrs(g.slug)}>افتح على التلفزيون ${icon('out')}</a></div></div></article>`;
  return page(`<section class="shell">${heading('FAMILY / ألعاب العائلة','العبوا سوا.<br/><span class="accent-text">التلفزيون والجوال.</span>','ألعاب جماعية للعائلة: التلفزيون شاشة اللعب، وجوال كل واحد يد التحكم. تفتح من المتصفح بدون تحميل.')}<div class="section-heading"><div><p class="eyebrow">HOW TO PLAY / طريقة اللعب</p><h2>ثلاث خطوات وتبدأون.</h2></div></div>${how}<div class="family-list">${items.map(card).join('')}</div></section>`,'ألعاب العائلة | عبودين قيمز','ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ أم ناصر» و«سباق الهجن» و«قال الشايب» و«بلوت». التلفزيون شاشة اللعب، والجوال يد التحكم.',b,'family/');
 }
+export function renderGallery(base='/'):string {
+ // Owner pick 2026-12-10: «معرض الاستديو» (src/data/studio-gallery.json). Each viewer is copied as-is into public/lab/studio/<slug>/ and opens in a new tab.
+ type Item={slug:string;title:string;line:string};type Group={id:string;eyebrow:string;title:string;note:string;items:Item[]};
+ const b=basePath(base),groups=(data('studio-gallery').groups||[]) as Group[];
+ const card=(m:Item)=>`<article class="gallery-card"><a class="gallery-media" href="${b}lab/studio/${e(m.slug)}/"${playAttrs('studio-'+m.slug)} tabindex="-1" aria-hidden="true"><img src="${b}assets/gallery/${e(m.slug)}.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"/></a><div class="gallery-copy"><h3>${e(m.title)}</h3><p>${e(m.line)}</p><a class="card-play" href="${b}lab/studio/${e(m.slug)}/"${playAttrs('studio-'+m.slug)}>افتح ${icon('out')}<span class="sr-only"> ${e(m.title)}</span></a></div></article>`;
+ const nav=`<nav class="platform-nav gallery-nav" aria-label="أقسام المعرض">${groups.map((g,i)=>`<a href="#${e(g.id)}">${e(g.title)} <span>0${i+1}</span></a>`).join('')}</nav>`;
+ const sections=groups.map(g=>`<section id="${e(g.id)}" class="section gallery-group"><div class="section-heading"><div><p class="eyebrow">${e(g.eyebrow)}</p><h2>${e(g.title)}</h2></div><p class="section-note">${e(g.note)}</p></div><div class="gallery-grid">${g.items.map(card).join('')}</div></section>`).join('');
+ return page(`<section class="shell">${heading('STUDIO GALLERY / معرض الاستديو','من ورشة<br/><span class="accent-text">عبودين قيمز.</span>','مشاهد وشخصيات وحزم أصول صنعناها لألعابنا. كل وحدة تنفتح في المتصفح وتقدر تجربها بنفسك.')}${nav}${sections}</section>`,'معرض الاستديو | عبودين قيمز','معرض استديو عبودين قيمز: مشاهد مثل «جزيرة سنابل»، وشخصيات بحركاتها مثل «تمّور»، وحزم أصول ثلاثية الأبعاد مبنية بالكود. كل وحدة تنفتح في المتصفح.',b,'gallery/');
+}
 export function toolsSection(b:string):string {
  const tools=(data('tools') as {tools:{name:string;kind:string;logo:string}[]}).tools;
  const mark=(t:{name:string;logo:string})=>t.logo?`<img src="${b}${e(t.logo)}" alt="" width="28" height="28" loading="lazy"/>`:`<span class="tool-mono" aria-hidden="true">${e(t.name.slice(0,1))}</span>`;
@@ -205,7 +214,7 @@ export function renderLicenses(base='/'):string {
 export function renderNotFound(base='/'):string {const b=basePath(base);return page(`<section class="shell not-found"><span class="error-code">404</span><h1>طلعت خارج الخريطة.</h1><p>هذه الصفحة غير موجودة. نرجعك إلى مكان فيه لعب؟</p><a class="button button-primary" href="${b}games/">اكتشف الألعاب ${icon('arrow')}</a></section>`,'الصفحة غير موجودة | عبودين قيمز','العودة إلى ألعاب عبودين قيمز.',b,'404.html',{robots:'noindex, follow'});}
 /** Indexable routes for sitemap.xml (each also has an /en/ twin). Play pages, redirects, 404, privacy policies and AR-lab apps stay out. */
 export function sitemapRoutes():string[] {
- return ['','games/','ar/','roblox/','family/','studio/','team/','support/','contact/','licenses/',...studioGames().map(g=>`games/${g.slug}/`),...loadCatalog().filter(p=>!internal(p)).map(p=>`projects/${p.slug}/`)];
+ return ['','games/','ar/','roblox/','family/','gallery/','studio/','team/','support/','contact/','licenses/',...studioGames().map(g=>`games/${g.slug}/`),...loadCatalog().filter(p=>!internal(p)).map(p=>`projects/${p.slug}/`)];
 }
 export function renderSitemap(lastmod:string):string {
  const url=(r:string)=>`${SITE}/${r}`,alt=(r:string)=>`<xhtml:link rel="alternate" hreflang="ar" href="${url(r)}"/><xhtml:link rel="alternate" hreflang="en" href="${url('en/'+r)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${url(r)}"/>`;
