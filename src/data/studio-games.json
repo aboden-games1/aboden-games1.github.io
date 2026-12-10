@@ -590,6 +590,513 @@
     "title": "صقر | عبودين قيمز"
    },
    "source": "Owner, 2026-11-08: «https://3wasfnjd.github.io/saqr/ لعبة جديدة اضفها للموقع وخذ صور منها». Text from the repository's web README and the game's own screens (3wasfnjd/saqr, web/ «غارة صقر»); images are captures of the published build taken through a GitHub Actions run on 2026-11-08."
+  },
+  {
+   "slug": "zahmat-aldeera",
+   "platform": "web",
+   "title": "زحمة الديرة",
+   "titleEn": "Zahmat Al-Deera",
+   "description": "لغز زحمة: الركاب بالموقف ينتظرون، طلّع المركبات من الزحمة ووصّل كل واحد للمركبة اللي بلونه.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/zahmat-aldeera/",
+   "genre": "ألغاز",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/zahmat-aldeera-keyart.webp",
+    "alt": "شاشة بداية زحمة الديرة: «الركاب بالموقف ينتظرون» وخطوات اللعب الثلاث وزر «يلّا نبدأ» فوق ساحة الديرة",
+    "w": 780,
+    "h": 1688
+   },
+   "page": {
+    "kicker": "ZAHMAT AL-DEERA / WEB",
+    "headline": "زحمة الديرة.",
+    "tagline": "طلّع المركبات من الزحمة.",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "اضغط المركبة.",
+     "وتطلع باتجاه السهم."
+    ],
+    "howTo": "اضغط المركبة تطلع باتجاه السهم · توقف بالموقف ويركبها اللي بلونها · لا تعبّي المواقف كلها",
+    "body": [
+     "الركاب بالموقف ينتظرون، كل واحد بلون. طلّع المركبات من الزحمة بالترتيب الصح، وكل مركبة توقف بالموقف ويركبها اللي بلونها."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "زحمة الديرة",
+    "supportLabel": "مساعدة بخصوص زحمة الديرة",
+    "about": {
+     "title": [
+      "مواقف محدودة.",
+      "فكّر قبل تضغط."
+     ],
+     "paragraphs": [
+      "إذا امتلأت المواقف وما فيه مركبة بلون اللي واقف قدّام، تخسر المرحلة. وتقدر تفتح موقف إضافي أو تعيد المرحلة."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/zahmat-aldeera-shot-1.webp",
+      "alt": "المرحلة ١: الركاب بألوانهم في الساحة، والمركبات محشورة بالأسهم تحت الموقف"
+     },
+     {
+      "src": "assets/posters/zahmat-aldeera-shot-2.webp",
+      "alt": "مركبتين وردية طلعت من الزحمة ووقفت بالموقف"
+     }
+    ],
+    "tallShots": true,
+    "title": "زحمة الديرة | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/zahmat-aldeera/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "tahadda-uyunak",
+   "platform": "web",
+   "title": "تحدّى عيونك",
+   "titleEn": "Tahadda Uyunak",
+   "description": "تحديات للعين على مراحل: دوائر، والمقلوبة، ووين الكرة، وتذكّر، وكم نقطة. ومعها تحدي يومي وأوسمة.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/tahadda-uyunak/",
+   "genre": "ألغاز",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/tahadda-uyunak-keyart.webp",
+    "alt": "شاشة بداية تحدّى عيونك: عين متوهجة وزر «العب» و«تحدي اليوم» و«الأوسمة»",
+    "w": 780,
+    "h": 1688
+   },
+   "page": {
+    "kicker": "TAHADDA UYUNAK / WEB",
+    "headline": "تحدّى عيونك.",
+    "tagline": "شف زين.",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "مراحل على خريطة.",
+     "وتحدي كل يوم."
+    ],
+    "howTo": "اضغط «العب» وابدأ من المرحلة ١، وكل مرحلة تفتح اللي بعدها · «تحدي اليوم» تحدي جديد كل يوم",
+    "body": [
+     "أنواع تحديات مختلفة: دوائر، والمقلوبة، ووين الكرة، وتذكّر، وكم نقطة. تمشي على خريطة المراحل وتجمع النجوم والعملات."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "تحدّى عيونك",
+    "supportLabel": "مساعدة بخصوص تحدّى عيونك",
+    "about": {
+     "title": [
+      "١٢٠ نجمة.",
+      "و١٦ وسام."
+     ],
+     "paragraphs": [
+      "الأوسمة لها شروط، منها: اختم المرحلة ٤٠، واختم تحدي اليوم، ودوائر بدون غلطة، ودائرة بأقل من ثانيتين، ووين الكرة بدون غلطة."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/tahadda-uyunak-shot-1.webp",
+      "alt": "خريطة المراحل: المرحلة الأولى مفتوحة والباقي مقفل على الطريق"
+     }
+    ],
+    "tallShots": true,
+    "title": "تحدّى عيونك | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/tahadda-uyunak/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "hurras-almamar",
+   "platform": "web",
+   "title": "حُرّاس الممرّ",
+   "titleEn": "Hurras Al-Mamar",
+   "description": "دفاع أبراج بالليل: هياكل وعدّاؤون ومدرّعون، وفي آخر الليل العملاق العظمي. نوّع أسلحتك واطلب الضربة الجوية في اللحظة الصح.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/hurras-almamar/",
+   "genre": "استراتيجية",
+   "mobile": true,
+   "cardTag": "جديدة · متصفح وجوال",
+   "keyArt": {
+    "src": "assets/posters/hurras-almamar-keyart.webp",
+    "alt": "شاشة بداية حُرّاس الممرّ فوق ساحة المعركة بالليل: «المرحلة ١ من ١٠ — أول الليل» وأيقونات الأسلحة وزر «ابدأ الحراسة»",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "HURRAS AL-MAMAR / WEB",
+    "headline": "حُرّاس الممرّ.",
+    "tagline": "أول الليل.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "خمسة أسلحة.",
+     "وأربع موجات."
+    ],
+    "howTo": "ابنِ الأبراج على المنصات وطوّرها أو بِعها · زر الضربة الجوية ثم اضغط على الطريق لتحدّد مكان الضربة",
+    "body": [
+     "هياكل وعدّاؤون ومدرّعون، وفي آخر الليل العملاق العظمي. نوّع أسلحتك، واستلم المنصات من القائد الآلي، واطلب الضربة الجوية في اللحظة الصح."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "حُرّاس الممرّ",
+    "supportLabel": "مساعدة بخصوص حُرّاس الممرّ",
+    "about": {
+     "title": [
+      "المدفع والراجمة.",
+      "والصاعقة والثلج والليزر."
+     ],
+     "paragraphs": [
+      "المدفع قذيفة تنفجر على مجموعة، والراجمة دفعة صواريخ تغطي منطقة، والصاعقة تقفز بين عدة أعداء، والثلج يبطّئ كل من حوله، والليزر شعاع يشتدّ كلما ثبت على الهدف وهو قاتل للمدرّعين.",
+      "القائد الآلي يبني على المنصات الفاضية لين تستلمها منه. وكل ما قتلت أكثر تشحن الضربة الجوية."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/hurras-almamar-shot-1.webp",
+      "alt": "شاشة البداية على الجوال: الموجة ١ من ٤ وزر الضربة الجوية تحت"
+     }
+    ],
+    "tallShots": true,
+    "title": "حُرّاس الممرّ | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/hurras-almamar/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "sayarat-qitaliya",
+   "platform": "web",
+   "title": "سيارات قتالية",
+   "titleEn": "Sayarat Qitaliya",
+   "description": "سيارات قتالية بكسل: اختر سيارتك ولونها من الكراج وانطلق، والرشاش والمدفع يصوّبون تلقائيًا على أقرب عدو. كل شي في الماب ينفجر.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/sayarat-qitaliya/",
+   "genre": "أكشن",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال بالعرض",
+   "keyArt": {
+    "src": "assets/posters/sayarat-qitaliya-keyart.webp",
+    "alt": "الكراج: سيارة «الشاص» وأشرطة السرعة والدروع والتحكم والبر، وألوان السيارة وزر «انطلق»",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "SAYARAT QITALIYA / WEB",
+    "headline": "سيارات قتالية.",
+    "tagline": "بكسل.",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "رشاش ومدفع.",
+     "وتفحيط."
+    ],
+    "howTo": "اسحب بإصبعك في يسار الشاشة والسيارة تتجه لنفس الاتجاه · الرشاش والمدفع يصوّبون تلقائيًا على أقرب عدو · زر التفحيط",
+    "body": [
+     "الكراج منطقة آمنة: ما أحد يقدر يضربك فيها. وكل شي في الماب ينفجر."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال بالعرض",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "سيارات قتالية",
+    "supportLabel": "مساعدة بخصوص سيارات قتالية",
+    "about": {
+     "title": [
+      "الكراج.",
+      "سيارتك على كيفك."
+     ],
+     "paragraphs": [
+      "في الكراج تقلّب بين السيارات وتشوف السرعة والدروع والتحكم والبر لكل وحدة، وتختار لونها من تسعة ألوان."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/sayarat-qitaliya-shot-1.webp",
+      "alt": "الشاص في الماب بين المواقف، وأزرار الرشاش والمدفع والتفحيط"
+     },
+     {
+      "src": "assets/posters/sayarat-qitaliya-shot-2.webp",
+      "alt": "السيارة طالعة من الكراج وأشرطة الهيكل والرشاش والمدفع فوق"
+     }
+    ],
+    "title": "سيارات قتالية | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/sayarat-qitaliya/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "alam-alqans",
+   "platform": "web",
+   "title": "عالم القنص",
+   "titleEn": "Alam Al-Qans",
+   "description": "رملة ومرج: عالم قنص مفتوح بالبندقية والصقر والسلق. والمها العربي وحيوانات الأدغال محمية.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/alam-alqans/",
+   "genre": "مغامرات",
+   "mobile": true,
+   "cardTag": "جديدة · متصفح وجوال",
+   "keyArt": {
+    "src": "assets/posters/alam-alqans-keyart.webp",
+    "alt": "عالم القنص من عين الصياد: البندقية بيدك والمخيم والمرج والجبال قدّامك",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "ALAM AL-QANS / WEB",
+    "headline": "عالم القنص.",
+    "tagline": "رملة ومرج.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "بندقية وصقر وسلق.",
+     "وسيارة تركبها."
+    ],
+    "howTo": "الكيبورد: WASD مشي · Shift ركض · C جاثي · زر الفأرة الأيمن منظار · الأيسر أطلق · 1/2/3 السلاح · مسافة نفَس · F نادِ · M خريطة · E اركب/انزل · V الكاميرا · اللمس: اسحب يسار الشاشة للمشي ويمينها للتلفت",
+    "body": [
+     "قوانين الصيد: المها العربي وكل حيوانات الأدغال محمية، وصيدها مخالفة تخصم نقاط. والحلال (الإبل والدجاج) ممنوع دائماً."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "عالم القنص",
+    "supportLabel": "مساعدة بخصوص عالم القنص",
+    "about": {
+     "title": [
+      "خريطة وسجل.",
+      "وطرق قنص مختلفة."
+     ],
+     "paragraphs": [
+      "تبدّل بين البندقية والصقر والسلق، وتنشّن بالمنظار وتحبس نفَسك قبل الطلقة. وفي الماب سيارة تركبها وتتنقل فيها."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/alam-alqans-shot-1.webp",
+      "alt": "شاشة البداية: «رملة ومرج — عالم القنص» وزر «ابدأ القنص» وأزرار الكيبورد"
+     }
+    ],
+    "title": "عالم القنص | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/alam-alqans/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "dawlat-aboden",
+   "platform": "web",
+   "title": "دولة عبودين",
+   "titleEn": "Dawlat Aboden",
+   "description": "عالم مفتوح: تمشّى وسُق أي سيارة بين العاصمة والديرة والمدينة الصناعية والمعسكر وقرية النخيل والبادية.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/dawlat-aboden/",
+   "genre": "مغامرات",
+   "mobile": true,
+   "cardTag": "جديدة · متصفح وجوال",
+   "keyArt": {
+    "src": "assets/posters/dawlat-aboden-keyart.webp",
+    "alt": "شاشة بداية دولة عبودين: المناطق الست واختيار الشخصية من عشر شخصيات وزر «ابدأ»",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "DAWLAT ABODEN / WEB",
+    "headline": "دولة عبودين.",
+    "tagline": "تمشّى وسُق أي سيارة.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "ست مناطق.",
+     "وعشر شخصيات."
+    ],
+    "howTo": "الكيبورد: WASD أو الأسهم مشي · Shift ركض · اللمس: اسحب يسار الشاشة للمشي ويمينها للتلفت · جنب أي سيارة يطلع لك زر «اركب» · «ضرب» و«سلاح» للقتال",
+    "body": [
+     "تختار شخصيتك من عشر: بثوب وشماغ، وبثوب وغترة، وكاجوال، ورياضي، وبدلة، وبنت، وبعباية، وعامل، وشايب ببشت، وجندي. وتتنقل بين المدن من الخريطة."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "دولة عبودين",
+    "supportLabel": "مساعدة بخصوص دولة عبودين",
+    "about": {
+     "title": [
+      "فصول ووقت يمشي.",
+      "وتصوير سينمائي."
+     ],
+     "paragraphs": [
+      "كل فصل ثلاثة أيام لعبة، والوقت يمشي حتى وأنت واقف. اضغط أي مكان على الخريطة أو اختر مدينة عشان تنتقل لها. والجودة الخفيفة أنسب للجوال."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/dawlat-aboden-shot-1.webp",
+      "alt": "الشخصية بالثوب والشماغ تمشي في شارع العاصمة بين الأبراج والنخيل"
+     }
+    ],
+    "title": "دولة عبودين | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/dawlat-aboden/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "alam-alhulm",
+   "platform": "web",
+   "title": "عالم الحلم",
+   "titleEn": "Alam Al-Hulm",
+   "description": "عالم سريالي تتجول فيه بين كائنات غريبة وناس برؤوس مستحيلة، في خمس مناطق.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/alam-alhulm/",
+   "genre": "مغامرات",
+   "mobile": true,
+   "cardTag": "جديدة · متصفح وجوال",
+   "keyArt": {
+    "src": "assets/posters/alam-alhulm-keyart.webp",
+    "alt": "شاشة بداية عالم الحلم: المناطق الخمس واختيار الشخصية وزر «ادخل الحلم»",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "ALAM AL-HULM / WEB",
+    "headline": "عالم الحلم.",
+    "tagline": "ادخل الحلم.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "خمس مناطق.",
+     "وكائنات غريبة."
+    ],
+    "howTo": "امشِ بـ W A S D أو الأسهم · Shift ركض · مسافة نطّة (في جزر الحلم الجاذبية خفيفة) · E سلّم على أي أحد قريب · اسحب بالماوس تلف الكاميرا · باللمس: اسحب يسار للمشي ويمين للكاميرا",
+    "body": [
+     "المناطق: سهل المجسّات، وسياج الغروب، وصحراء الساعات، وجزر الحلم، وغابة العيون. وتختار شخصيتك قبل ما تدخل."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "عالم الحلم",
+    "supportLabel": "مساعدة بخصوص عالم الحلم",
+    "about": {
+     "title": [
+      "سلّم على الكل.",
+      "كل واحد له كلمة."
+     ],
+     "paragraphs": [
+      "العالم مرسوم بألوان مطفية وحبيبات مثل لوحات الأحلام. وتقدر تغيّر الجودة والشخصية من الإعدادات."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/alam-alhulm-shot-1.webp",
+      "alt": "سهل المجسّات: مجسّات خضراء طالعة من الأرض وكائنات غريبة حولك"
+     }
+    ],
+    "title": "عالم الحلم | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/alam-alhulm/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "nasma",
+   "platform": "web",
+   "title": "نسمة",
+   "titleEn": "Nasma",
+   "description": "بذرة صغيرة تسافر مع الريح فوق وادٍ مرسوم بالألوان المائية. لا وقت، لا خسارة… فقط تنفّس.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/nasma/",
+   "genre": "مغامرات",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/nasma-keyart.webp",
+    "alt": "شاشة بداية نسمة: الاسم فوق وادٍ بالألوان المائية وشمس وغيوم، وزر «المس للبدء»",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "NASMA / WEB",
+    "headline": "نسمة.",
+    "tagline": "فقط تنفّس.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "لا وقت.",
+     "لا خسارة."
+    ],
+    "howTo": "المس للبدء · حرّك إصبعك بهدوء لتقود البذرة · كل نورٍ تجمعه يُزهر في الأرض",
+    "body": [
+     "بذرة صغيرة تسافر مع الريح فوق وادٍ مرسوم بالألوان المائية. لا وقت، لا خسارة… فقط تنفّس."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "نسمة",
+    "supportLabel": "مساعدة بخصوص نسمة",
+    "about": {
+     "title": [
+      "وادٍ بالألوان المائية.",
+      "ونور يُزهر."
+     ],
+     "paragraphs": [
+      "تقود البذرة بين الغيوم والتلال، وتجمع الأنوار، وكل نورٍ تجمعه يُزهر في الأرض تحتك."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/nasma-shot-1.webp",
+      "alt": "البذرة طايرة مع الريح فوق التلال والأنوار حولها"
+     }
+    ],
+    "title": "نسمة | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/nasma/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "harat-allail",
+   "platform": "web",
+   "title": "حارة الليل",
+   "titleEn": "Harat Al-Layl",
+   "description": "حي نجدي ثلاثي الأبعاد بالليل تتمشى فيه، وأبواب البيوت تنفتح لما تقرب منها.",
+   "released": "2026-12-10",
+   "webUrl": "https://abodengames.com/lab/harat-allail/",
+   "genre": "مغامرات",
+   "mobile": true,
+   "cardTag": "جديدة · متصفح وجوال",
+   "keyArt": {
+    "src": "assets/posters/harat-allail-keyart.webp",
+    "alt": "زقاق نجدي بالليل: جدران طين وباب خشبي منقوش وفانوس وأنوار معلّقة فوق الطريق",
+    "w": 1280,
+    "h": 720
+   },
+   "page": {
+    "kicker": "HARAT AL-LAYL / WEB",
+    "headline": "حارة الليل.",
+    "tagline": "حي نجدي بالليل.",
+    "tag": "متصفح · جوال وكمبيوتر",
+    "pitch": [
+     "تمشّى في الحي.",
+     "وادخل البيوت."
+    ],
+    "howTo": "اسحب بيسار الشاشة لتمشي، وبيمينها لتتلفت · زر «تنقّل» يوديك لأي معلم",
+    "body": [
+     "زر «تنقّل» يوديك لأي معلم، وأبواب البيوت تنفتح لما تقرب منها. وداخل البيت دهليز وحوش ومطبخ وغرفة نوم ومخزن."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · جوال وكمبيوتر",
+     "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "حارة الليل",
+    "supportLabel": "مساعدة بخصوص حارة الليل",
+    "about": {
+     "title": [
+      "أنوار وفوانيس.",
+      "وخريطة للحي."
+     ],
+     "paragraphs": [
+      "الحي بالليل بأنواره المعلّقة وفوانيسه، وفي الزاوية خريطة صغيرة للحي. وتقدر تختار الجودة حسب جهازك."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/harat-allail-shot-1.webp",
+      "alt": "الزقاق من قريب والباب المنقوش والخريطة الصغيرة بالزاوية"
+     }
+    ],
+    "title": "حارة الليل | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/harat-allail/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
   }
  ]
 }
