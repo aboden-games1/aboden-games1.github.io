@@ -1,0 +1,281 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>دحروج · أنماط جديدة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: a toy-shop catalogue — one live diorama per mode, stacked, each with its look and what it needs built. */
+:root{
+  --paper:#fbf6ee; --card:#fffdf8; --ink:#2c2d3d; --soft:#6b6a78; --line:rgba(44,45,61,.12);
+  --coral:#e2603f; --gold:#e5ad2e; --leaf:#3f8f5a; --sky:#6fa8d6; --stage:#efe5d6;
+  --display:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1f2029;--card:#272836;--ink:#f3ede3;--soft:#b5b0c2;--line:rgba(243,237,227,.14);--stage:#2f3040;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1f2029;--card:#272836;--ink:#f3ede3;--soft:#b5b0c2;--line:rgba(243,237,227,.14);--stage:#2f3040;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.75 var(--body);padding-inline:16px;padding-block:28px 56px}
+main{max-width:1060px;margin-inline:auto;display:grid;gap:28px}
+header{display:grid;gap:6px;padding-block:8px 4px}
+.kicker{font:600 13px var(--body);letter-spacing:.04em;color:var(--coral)}
+h1{font:800 clamp(30px,5vw,46px)/1.15 var(--display);margin:0;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:62ch}
+.mode{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;align-items:start}
+@media (max-width:760px){.mode{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11;max-width:100%;background:var(--stage)}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.hint{position:absolute;inset-inline-start:12px;bottom:10px;font:500 12px var(--body);color:var(--soft);background:color-mix(in srgb,var(--card) 80%,transparent);padding:2px 10px;border-radius:99px}
+.info{display:grid;gap:12px;min-width:0;padding-block:4px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);color:var(--soft)}
+.tag i{width:10px;height:10px;border-radius:50%;display:inline-block}
+h2{font:800 30px/1.2 var(--display);margin:0}
+.info p{margin:0}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches span{width:30px;height:30px;border-radius:10px;border:1px solid var(--line)}
+h3{font:600 14px var(--body);margin:4px 0 0;color:var(--soft)}
+ul{margin:0;padding-inline-start:20px;display:grid;gap:2px}
+.pick{justify-self:start;font:600 13px var(--body);color:var(--leaf);border:1.5px solid currentColor;border-radius:99px;padding:2px 12px}
+footer{color:var(--soft);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.stage canvas{cursor:default}}
+</style>
+
+<main dir="rtl" lang="ar">
+  <header>
+    <span class="kicker">تصوّر قبل التصميم</span>
+    <h1>خمسة أنماط جديدة لدحروج</h1>
+    <p>كل نمط مجسّم صغير حيّ بألوان دحروج وأسلوبه: ناعم ومدوّر وكأنه لعبة أطفال فاخرة. اسحب أي مشهد لتدوّره، وقل لي أي واحد يعجبك شكله نبدأ فيه.</p>
+  </header>
+
+  <section class="mode" id="tower">
+    <div class="stage"><canvas data-scene="tower" aria-label="مجسم نمط هدّ البرج"></canvas><span class="hint">اسحب لتدوير المشهد</span></div>
+    <div class="info">
+      <span class="tag"><i style="background:var(--coral)"></i>للنظارة وAR على الطاولة</span>
+      <h2>هدّ البرج</h2>
+      <p>برج من صناديق خشبية مدوّرة وألواح ملوّنة، فوقه وحوش القمة. ترمي دحروج بالنبيطة وتشوف البرج يتمايل ويطيح.</p>
+      <div class="swatches" aria-label="ألوان النمط"><span style="background:#c98f5c"></span><span style="background:#e2603f"></span><span style="background:#f2c14e"></span><span style="background:#7bbf8a"></span><span style="background:#fffaf2"></span></div>
+      <h3>الموديلات اللي يحتاجها</h3>
+      <ul><li>صناديق وألواح بزوايا مدوّرة وخامة خشب ناعمة</li><li>وحوش صغيرة بتعابير (موجودة في القمة، تحتاج تلميع)</li><li>نبيطة خشب (موجودة)</li><li>منصّة حجرية صغيرة</li></ul>
+      <span class="pick">مقترحي الأول</span>
+    </div>
+  </section>
+
+  <section class="mode" id="wall">
+    <div class="stage"><canvas data-scene="wall" aria-label="مجسم نمط حائط الطوب"></canvas><span class="hint">اسحب لتدوير المشهد</span></div>
+    <div class="info">
+      <span class="tag"><i style="background:var(--sky)"></i>للواقع المختلط على جدارك</span>
+      <h2>حائط الطوب</h2>
+      <p>طوب بألوان الحلوى يظهر على جدار غرفتك الحقيقي. دحروج يرتد عن الجدار ويرجع لك، وكل طوبة تنكسر تطلع منها نجمة.</p>
+      <div class="swatches" aria-label="ألوان النمط"><span style="background:#f4a7b9"></span><span style="background:#9fcbe8"></span><span style="background:#f7d488"></span><span style="background:#b8e0c2"></span><span style="background:#c9b8f0"></span></div>
+      <h3>الموديلات اللي يحتاجها</h3>
+      <ul><li>طوب مدوّر لامع بخمس ألوان</li><li>أثر تكسّر ونجوم</li><li>إطار ناعم حول منطقة الطوب على الجدار</li></ul>
+    </div>
+  </section>
+
+  <section class="mode" id="keeper">
+    <div class="stage"><canvas data-scene="keeper" aria-label="مجسم نمط أنت الحارس"></canvas><span class="hint">اسحب لتدوير المشهد</span></div>
+    <div class="info">
+      <span class="tag"><i style="background:var(--leaf)"></i>للنظارة، حركة جسدية</span>
+      <h2>أنت الحارس</h2>
+      <p>دحروج ينطلق عليك من بعيد وأنت تصدّه بقفازين كبار. السرعة تزيد، والصدّة الحلوة تطلع لها موجة ضوء.</p>
+      <div class="swatches" aria-label="ألوان النمط"><span style="background:#3f8f5a"></span><span style="background:#fffaf2"></span><span style="background:#e2603f"></span><span style="background:#2c2d3d"></span></div>
+      <h3>الموديلات اللي يحتاجها</h3>
+      <ul><li>قفازات حارس كرتونية على اليدين</li><li>مرمى بشبكة ناعمة (موجود)</li><li>أثر صدّة دائري</li></ul>
+    </div>
+  </section>
+
+  <section class="mode" id="fair">
+    <div class="stage"><canvas data-scene="fair" aria-label="مجسم نمط ملاهي دحروج"></canvas><span class="hint">اسحب لتدوير المشهد</span></div>
+    <div class="info">
+      <span class="tag"><i style="background:var(--gold)"></i>للنظارة، ٦٠ ثانية</span>
+      <h2>ملاهي دحروج</h2>
+      <p>كشك ملاهي بمظلة مخططة، بط وبالونات تمشي على سكة، وجرس ذهبي. الرمية الملتفة تجيب نقاط مضاعفة.</p>
+      <div class="swatches" aria-label="ألوان النمط"><span style="background:#e2603f"></span><span style="background:#fffaf2"></span><span style="background:#f2c14e"></span><span style="background:#6fa8d6"></span></div>
+      <h3>الموديلات اللي يحتاجها</h3>
+      <ul><li>كشك خشبي بمظلة مخططة</li><li>بط وبالونات وجرس</li><li>سكة أهداف متحركة ولوحة نقاط</li></ul>
+    </div>
+  </section>
+
+  <section class="mode" id="golf">
+    <div class="stage"><canvas data-scene="golf" aria-label="مجسم نمط قولف دحروج"></canvas><span class="hint">اسحب لتدوير المشهد</span></div>
+    <div class="info">
+      <span class="tag"><i style="background:#7bbf8a"></i>AR على أرضك</span>
+      <h2>قولف دحروج</h2>
+      <p>مسار قولف مصغّر من سجاد أخضر بحواف مدوّرة على أرض غرفتك، فيه منحدرات وجسر، ودحروج يتدحرج للحفرة.</p>
+      <div class="swatches" aria-label="ألوان النمط"><span style="background:#7bbf8a"></span><span style="background:#fffaf2"></span><span style="background:#e2603f"></span><span style="background:#c98f5c"></span></div>
+      <h3>الموديلات اللي يحتاجها</h3>
+      <ul><li>قطع مسار تتركّب (مستقيم، منعطف، منحدر)</li><li>حفرة وعلم</li><li>عقبات: طاحونة صغيرة وجسر</li></ul>
+    </div>
+  </section>
+
+  <footer>المجسمات مبنية بأشكال بسيطة للتصوّر فقط؛ النسخة النهائية تكون بموديلات مفصّلة بنفس الروح.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mat = (c, o = {}) => new T.MeshStandardMaterial({ color: c, roughness: .55, ...o });
+  const shadowy = o => { o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return o; };
+
+  // A rounded box: an extruded rounded rectangle with a soft bevel.
+  function rbox(w, h, d, r, c) {
+    const s = new T.Shape(), x = -w / 2 + r, y = -h / 2 + r, iw = w - 2 * r, ih = h - 2 * r;
+    s.moveTo(x, -h / 2); s.lineTo(x + iw, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, y); s.lineTo(w / 2, y + ih);
+    s.quadraticCurveTo(w / 2, h / 2, x + iw, h / 2); s.lineTo(x, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, y + ih);
+    s.lineTo(-w / 2, y); s.quadraticCurveTo(-w / 2, -h / 2, x, -h / 2);
+    const g = new T.ExtrudeGeometry(s, { depth: d - 2 * r, bevelEnabled: true, bevelThickness: r, bevelSize: r * .9, bevelSegments: 4, curveSegments: 6 });
+    g.translate(0, 0, -(d - 2 * r) / 2);
+    return new T.Mesh(g, typeof c === 'object' ? c : mat(c));
+  }
+  // Dahrooj: a soft round ball with glossy eyes and a small smile.
+  function dahrooj(color = 0x2c2d3d, r = .3, o = {}) {
+    const g = new T.Group();
+    g.add(new T.Mesh(new T.SphereGeometry(r, 40, 28), new T.MeshPhysicalMaterial({ color, roughness: o.rough ?? .25, clearcoat: .7, ...o })));
+    for (const s of [-1, 1]) {
+      const e = new T.Mesh(new T.SphereGeometry(r * .2, 20, 14), mat(0xffffff, { roughness: .2 })); e.position.set(s * r * .33, r * .15, r * .86); e.scale.z = .6; g.add(e);
+      const p = new T.Mesh(new T.SphereGeometry(r * .11, 16, 12), mat(0x1b1c26, { roughness: .1 })); p.position.set(s * r * .33, r * .14, r * .98); p.scale.z = .5; g.add(p);
+    }
+    const smile = new T.Mesh(new T.TorusGeometry(r * .16, r * .025, 8, 20, Math.PI), mat(0x1b1c26)); smile.position.set(0, -r * .14, r * .95); smile.rotation.z = Math.PI; g.add(smile);
+    return shadowy(g);
+  }
+  function monster(c) {
+    const g = new T.Group(), b = new T.Mesh(new T.SphereGeometry(.22, 28, 20), mat(c, { roughness: .45 })); b.scale.y = .9; g.add(b);
+    for (const s of [-1, 1]) {
+      const h = new T.Mesh(new T.ConeGeometry(.05, .14, 12), mat(0xfffaf2)); h.position.set(s * .1, .2, 0); h.rotation.z = -s * .35; g.add(h);
+      const e = new T.Mesh(new T.SphereGeometry(.045, 12, 10), mat(0xffffff)); e.position.set(s * .07, .05, .19); g.add(e);
+      const p = new T.Mesh(new T.SphereGeometry(.024, 10, 8), mat(0x1b1c26)); p.position.set(s * .07, .05, .225); g.add(p);
+    }
+    return shadowy(g);
+  }
+  function base(radius, c) { const m = new T.Mesh(new T.CylinderGeometry(radius, radius * 1.03, .16, 64), mat(c, { roughness: .8 })); m.position.y = -.08; m.receiveShadow = true; return m; }
+
+  const SCENES = {
+    tower(s) {
+      s.add(base(2.4, 0xd9c7ad));
+      const plat = rbox(1.6, .22, 1.2, .06, 0xb9ad9c); plat.position.set(0, .11, -.4); s.add(shadowy(plat));
+      const wood = [0xc98f5c, 0xd9a26e, 0xb97b4a], tower = new T.Group(); tower.position.set(0, .22, -.4); s.add(tower);
+      const crates = [[-.3, 0], [.3, 0], [0, .52]];
+      crates.forEach(([x, y], i) => { const c = rbox(.5, .5, .5, .07, wood[i % 3]); c.position.set(x, y + .25, 0); tower.add(shadowy(c)); });
+      const plank = rbox(1.2, .1, .42, .04, 0xe2603f); plank.position.set(0, 1.07, 0); tower.add(shadowy(plank));
+      const c2 = rbox(.42, .42, .42, .06, 0xf2c14e); c2.position.set(-.28, 1.33, 0); tower.add(shadowy(c2));
+      const m1 = monster(0x7bbf8a); m1.position.set(.3, 1.32, 0); tower.add(m1);
+      const m2 = monster(0xc9a2e6); m2.scale.setScalar(.8); m2.position.set(-.28, 1.73, 0); tower.add(m2);
+      // The slingshot and Dahrooj on his arc.
+      const fork = new T.Group(); const w = mat(0x8a5a34, { roughness: .7 });
+      const stem = new T.Mesh(new T.CylinderGeometry(.04, .05, .5, 12), w); stem.position.y = .25; fork.add(stem);
+      for (const sd of [-1, 1]) { const a = new T.Mesh(new T.CylinderGeometry(.03, .035, .32, 10), w); a.position.set(sd * .09, .62, 0); a.rotation.z = -sd * .35; fork.add(a); }
+      fork.position.set(0, 0, 1.6); s.add(shadowy(fork));
+      const d = dahrooj(0x2c2d3d, .2); s.add(d);
+      const dots = []; for (let i = 0; i < 9; i++) { const m = new T.Mesh(new T.SphereGeometry(.025, 10, 8), mat(0xfffaf2)); s.add(m); dots.push(m); }
+      const P = t => V(0, .8 + Math.sin(t * Math.PI) * .9, 1.6 - t * 1.9);
+      dots.forEach((m, i) => m.position.copy(P(i / 10)));
+      return t => { const k = (t * .35) % 1.4, u = Math.min(1, k); d.position.copy(P(u)); d.rotation.x = -u * 6; tower.rotation.z = k > 1 ? Math.sin((k - 1) * 30) * .04 * (1.4 - k) * 2.5 : 0; };
+    },
+    wall(s) {
+      s.add(base(2.4, 0xe8ddcf));
+      const wall = rbox(3.2, 2.2, .14, .05, 0xf4ecdf); wall.position.set(0, 1.1, -.9); s.add(shadowy(wall));
+      const frame = new T.Mesh(new T.TorusGeometry(1, .02, 8, 4), mat(0xffffff)); void frame;
+      const cols = [0xf4a7b9, 0x9fcbe8, 0xf7d488, 0xb8e0c2, 0xc9b8f0], bricks = [];
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
+        const b = rbox(.36, .2, .14, .05, new T.MeshPhysicalMaterial({ color: cols[(r + c) % 5], roughness: .25, clearcoat: .6 }));
+        b.position.set((c - 3) * .4 + (r % 2 ? .2 : 0) * (c < 6 ? 1 : 0), .85 + r * .24, -.78); if (Math.abs(b.position.x) < 1.45) { s.add(shadowy(b)); bricks.push(b); }
+      }
+      const d = dahrooj(0xe9f6ff, .2, { transmission: .0, roughness: .1, opacity: 1 }); s.add(d);
+      const star = new T.Mesh(new T.OctahedronGeometry(.08), mat(0xf2c14e, { emissive: 0xf2c14e, emissiveIntensity: .4 })); s.add(star);
+      return t => { const k = (t * .5) % 2, z = k < 1 ? 1.4 - k * 2.05 : -.65 + (k - 1) * 2.05; d.position.set(Math.sin(t * .7) * .5, 1.1 + Math.sin(k * Math.PI) * .25, z);
+        const hit = bricks[Math.floor(t * .5) % bricks.length]; bricks.forEach(b => b.scale.setScalar(1)); const f = (k % 1); if (k > .85 && k < 1.25) { hit.scale.setScalar(Math.max(.01, 1 - (k - .85) * 3)); star.visible = true; star.position.copy(hit.position).add(V(0, (k - .85) * .8, .2)); star.rotation.y = t * 4; } else star.visible = false; void f; };
+    },
+    keeper(s) {
+      s.add(base(2.4, 0x9ccc8f));
+      const post = mat(0xfffaf2, { roughness: .4 }), goal = new T.Group();
+      for (const x of [-1.2, 1.2]) { const p = new T.Mesh(new T.CylinderGeometry(.05, .05, 1.3, 16), post); p.position.set(x, .65, 0); goal.add(p); }
+      const bar = new T.Mesh(new T.CylinderGeometry(.05, .05, 2.45, 16), post); bar.rotation.z = Math.PI / 2; bar.position.y = 1.3; goal.add(bar);
+      const net = new T.Mesh(new T.PlaneGeometry(2.4, 1.3, 16, 9), new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: .35 })); net.position.set(0, .65, -.35); goal.add(net);
+      goal.position.z = 1.1; s.add(shadowy(goal));
+      const glove = sd => { const g = new T.Group(); const palm = rbox(.34, .38, .16, .07, 0x3f8f5a); g.add(palm);
+        const cuff = rbox(.3, .14, .17, .05, 0xfffaf2); cuff.position.y = -.24; g.add(cuff);
+        const th = rbox(.1, .2, .12, .045, 0x3f8f5a); th.position.set(sd * .2, -.03, 0); th.rotation.z = sd * .5; g.add(th); return shadowy(g); };
+      const L = glove(-1), R = glove(1); s.add(L, R);
+      const d = dahrooj(0xe2603f, .2, { roughness: .6, clearcoat: 0 }); s.add(d);
+      const ring = new T.Mesh(new T.TorusGeometry(.3, .02, 8, 40), new T.MeshBasicMaterial({ color: 0xf2c14e, transparent: true })); s.add(ring);
+      return t => { const k = (t * .45) % 1.3, u = Math.min(1, k); d.position.set(Math.sin(t) * .4 * (1 - u), .6 + Math.sin(u * Math.PI) * .5, -1.9 + u * 2.8);
+        const reach = Math.min(1, u * 1.3), gx = d.position.x;
+        L.position.set(gx - .22, .75 + reach * .1, .95); R.position.set(gx + .22, .75 + reach * .1, .95); L.rotation.z = .2; R.rotation.z = -.2;
+        if (k > 1) { const q = (k - 1) / .3; ring.visible = true; ring.position.set(gx, .85, .9); ring.scale.setScalar(1 + q * 1.5); ring.material.opacity = 1 - q; } else ring.visible = false; };
+    },
+    fair(s) {
+      s.add(base(2.4, 0xd9c7ad));
+      const booth = rbox(2.6, 1.1, .7, .06, 0xc98f5c); booth.position.set(0, .55, -.7); s.add(shadowy(booth));
+      const counter = rbox(2.8, .14, .9, .05, 0xfffaf2); counter.position.set(0, 1.15, -.6); s.add(shadowy(counter));
+      for (const x of [-1.3, 1.3]) { const p = new T.Mesh(new T.CylinderGeometry(.05, .05, 1.3, 14), mat(0xfffaf2)); p.position.set(x, 1.85, -.6); s.add(shadowy(p)); }
+      for (let i = 0; i < 10; i++) { const st = new T.Mesh(new T.CylinderGeometry(.18, .18, .28, 16, 1, false, 0, Math.PI), mat(i % 2 ? 0xfffaf2 : 0xe2603f)); st.rotation.set(0, 0, Math.PI / 2); st.position.set(-1.2 + i * .267, 2.5, -.55); st.scale.set(1, 1.1, 1.6); s.add(shadowy(st)); }
+      const duck = c => { const g = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(.14, 20, 16), mat(c)); b.scale.set(1.2, .9, 1); g.add(b);
+        const h = new T.Mesh(new T.SphereGeometry(.09, 16, 12), mat(c)); h.position.set(.1, .14, 0); g.add(h);
+        const bk = new T.Mesh(new T.ConeGeometry(.035, .08, 10), mat(0xe2603f)); bk.rotation.z = -Math.PI / 2; bk.position.set(.21, .13, 0); g.add(bk); return shadowy(g); };
+      const ducks = []; for (let i = 0; i < 5; i++) { const d = duck(0xf2c14e); s.add(d); ducks.push(d); }
+      const balloons = []; for (let i = 0; i < 4; i++) { const b = new T.Mesh(new T.SphereGeometry(.15, 24, 18), new T.MeshPhysicalMaterial({ color: [0x6fa8d6, 0xe2603f, 0x7bbf8a, 0xc9a2e6][i], roughness: .15, clearcoat: 1 })); b.scale.y = 1.15; s.add(shadowy(b)); balloons.push(b); }
+      const bell = new T.Mesh(new T.SphereGeometry(.16, 24, 16, 0, Math.PI * 2, 0, Math.PI * .6), mat(0xe5ad2e, { metalness: .7, roughness: .25 })); bell.position.set(1.05, 2.05, -.6); s.add(shadowy(bell));
+      const d = dahrooj(0x2c2d3d, .17); s.add(d);
+      return t => { ducks.forEach((dk, i) => { const x = ((i * .55 + t * .35) % 2.75) - 1.37; dk.position.set(x, 1.36, -.55); });
+        balloons.forEach((b, i) => b.position.set(-.9 + i * .5, 1.75 + Math.sin(t * 1.5 + i) * .06, -.75));
+        bell.rotation.z = Math.sin(t * 6) * .15; const k = (t * .4) % 1; d.position.set(Math.sin(k * 3) * .3, .9 + Math.sin(k * Math.PI) * .9, 1.8 - k * 2.3); };
+    },
+    golf(s) {
+      s.add(base(2.4, 0xe8ddcf));
+      const green = mat(0x7bbf8a, { roughness: .95 }), rim = mat(0xfffaf2, { roughness: .5 });
+      const path = new T.Group(); s.add(path);
+      const seg = (x, z, w, d) => { const g = rbox(w, .08, d, .03, green); g.position.set(x, .04, z); path.add(shadowy(g)); };
+      seg(0, 1.1, .7, 1.4); seg(-.35, .1, 1.4, .7); seg(-.7, -.8, .7, 1.2);
+      const wallSeg = (x, z, w, d) => { const b = rbox(w, .14, d, .03, rim); b.position.set(x, .1, z); path.add(shadowy(b)); };
+      wallSeg(.38, 1.1, .06, 1.4); wallSeg(-.38, 1.45, .06, .7); wallSeg(-.35, -.28, 1.4, .06); wallSeg(-1.08, -.6, .06, 1.6); wallSeg(-.32, -.95, .06, .9);
+      const ramp = rbox(.6, .06, .5, .02, 0xc98f5c); ramp.rotation.x = .25; ramp.position.set(0, .12, .6); path.add(shadowy(ramp));
+      const hole = new T.Mesh(new T.CircleGeometry(.09, 28), mat(0x1b1c26)); hole.rotation.x = -Math.PI / 2; hole.position.set(-.7, .085, -1.2); path.add(hole);
+      const pole = new T.Mesh(new T.CylinderGeometry(.012, .012, .7, 8), mat(0xfffaf2)); pole.position.set(-.7, .43, -1.2); path.add(pole);
+      const flag = new T.Mesh(new T.PlaneGeometry(.26, .16), new T.MeshStandardMaterial({ color: 0xe2603f, side: T.DoubleSide })); flag.position.set(-.57, .7, -1.2); path.add(flag);
+      const mill = new T.Group(); const tower = rbox(.3, .45, .3, .05, 0xf2c14e); tower.position.y = .3; mill.add(tower);
+      const blades = new T.Group(); for (let i = 0; i < 4; i++) { const b = rbox(.06, .36, .02, .01, 0xfffaf2); b.position.y = .18; const h = new T.Group(); h.add(b); h.rotation.z = i * Math.PI / 2; blades.add(h); }
+      blades.position.set(0, .4, .17); mill.add(blades); mill.position.set(.3, 0, .1); path.add(shadowy(mill));
+      const d = dahrooj(0xfffaf2, .09, { roughness: .9, clearcoat: 0 }); s.add(d);
+      const pts = [V(0, .17, 1.6), V(0, .17, .6), V(-.1, .17, .1), V(-.7, .17, .1), V(-.7, .17, -.6), V(-.7, .17, -1.2)], curve = new T.CatmullRomCurve3(pts);
+      return t => { blades.rotation.z = t * 2; flag.rotation.y = Math.sin(t * 3) * .2; const u = Math.min(.999, (t * .18) % 1.25); d.position.copy(curve.getPoint(u)); d.rotation.x = -u * 30; };
+    },
+  };
+
+  const stages = [];
+  for (const cv of document.querySelectorAll('canvas[data-scene]')) {
+    let r;
+    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.parentElement.querySelector('.hint').textContent = 'المتصفح ما يدعم العرض ثلاثي الأبعاد'; continue; }
+    r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; // plain output, like the game: colours read as their hex
+    const s = new T.Scene(), root = new T.Group(); s.add(root);
+    s.add(new T.HemisphereLight(0xfff4e6, 0x8c7f70, .62));
+    const sun = new T.DirectionalLight(0xffffff, .78); sun.position.set(-3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); sun.shadow.radius = 4; s.add(sun);
+    const fill = new T.DirectionalLight(0xc8dcff, .22); fill.position.set(4, 2, -3); s.add(fill);
+    const cam = new T.PerspectiveCamera(32, 16 / 11, .1, 50); cam.position.set(0, 3.4, 6.2); cam.lookAt(0, .8, 0);
+    const step = SCENES[cv.dataset.scene](root);
+    const st = { cv, r, s, cam, root, step, yaw: -.35, target: -.35, drag: null, on: true };
+    root.rotation.y = st.yaw;
+    cv.addEventListener('pointerdown', e => { st.drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (st.drag == null) return; st.target += (e.clientX - st.drag) * .008; st.drag = e.clientX; });
+    const end = () => { st.drag = null; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    stages.push(st);
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const st = stages.find(x => x.cv === e.target); if (st) st.on = e.isIntersecting; })) : null;
+  stages.forEach(st => io && io.observe(st.cv));
+  function size(st) { const w = st.cv.clientWidth, h = st.cv.clientHeight; if (st.w !== w || st.h !== h) { st.w = w; st.h = h; st.r.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } }
+  let t0 = performance.now();
+  function frame(now) {
+    const t = still ? 2.2 : Math.max(0, now - t0) / 1000;
+    for (const st of stages) {
+      if (!st.on && !still) continue;
+      size(st); st.yaw += (st.target - st.yaw) * .12; st.root.rotation.y = st.yaw; st.step(t); st.r.render(st.s, st.cam);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

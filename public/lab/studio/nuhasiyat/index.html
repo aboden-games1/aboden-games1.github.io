@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نحاسيات وتحف — أصول عبودين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1a;--panel:#151a2b;--line:#2a3150;--ink:#f3e7cf;--mute:#a99c84;--brass:#c9944a;--glow:#ffb35a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:22px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+h1{font:700 clamp(30px,4.6vw,46px)/1.05 "Reem Kufi",sans-serif;margin:0}
+.lead{color:var(--mute);margin:6px 0 0;font-size:15px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:12px max(4vw,16px)}
+#stage{position:relative;height:min(68vh,640px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 65%,#232a48 0%,#0d0f1a 70%)}
+#stage canvas{display:block;width:100%;height:100%}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+.tools{position:absolute;bottom:12px;inset-inline:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button{font:500 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #c9944a55;background:#141a30cc;color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
+button[aria-pressed=true]{background:var(--brass);color:#1a1205;border-color:var(--brass)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+aside h2{font:700 28px/1.1 "Reem Kufi",sans-serif;margin:0;color:var(--brass)}
+aside p{margin:0;color:var(--ink);font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;white-space:nowrap}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:22px;background:var(--brass);color:#1a1205;text-decoration:none;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(4vw,16px) 14px}
+.card{flex:none;width:150px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;color:var(--ink);text-align:center;cursor:pointer;font:500 14px "IBM Plex Sans Arabic",sans-serif;min-height:auto}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eef0f6;display:block;margin-bottom:6px}
+.card[aria-current=true]{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+#packs{padding:10px max(4vw,16px) 30px}
+#packs h3{font:600 15px "IBM Plex Sans Arabic";color:var(--mute);margin:0 0 8px}
+.packs{display:flex;flex-wrap:wrap;gap:8px}
+.pack{display:flex;flex-direction:column;padding:8px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-size:14px}
+.pack small{color:var(--mute);font-size:12px}
+.pack[aria-current=page]{border-color:var(--brass)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}#stage{height:56vh}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>نحاسيات وتحف</h1>
+    <p class="lead">أدوات وأباريق ونحاسيات وتحف قديمة، مبنية بالكود بمحرك Sculta، وكل أصل له ملف GLB جاهز للمحركات.</p>
+  </div>
+</header>
+<div class="wrap">
+  <div id="stage">
+    <div id="msg">جاري التحميل…</div>
+    <div class="tools">
+      <button id="bNight" aria-pressed="true">ليل</button>
+      <button id="bSpin" aria-pressed="true">دوران</button>
+      <button id="bWire" aria-pressed="false">الشبكة</button>
+      <button id="bReset">إعادة الضبط</button>
+    </div>
+  </div>
+  <aside aria-live="polite">
+    <h2 id="name">—</h2>
+    <p id="desc"></p>
+    <dl>
+      <dt>المثلثات</dt><dd id="tris">—</dd>
+      <dt>القطع</dt><dd id="parts">—</dd>
+      <dt>المقاس</dt><dd id="size">—</dd>
+      <dt>الخامات</dt><dd id="mats" style="white-space:normal">—</dd>
+    </dl>
+        <p class="note">المقاسات بالمتر، المحور Y للأعلى، والأصل على الأرض. ملفات GLB والكود المصدر في مستودع Aboden-Assets داخل مجلد <code>brass/</code>.</p>
+  </aside>
+</div>
+<nav class="strip" id="strip" aria-label="الأصول"></nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),msg=$('msg');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.AgXToneMapping;renderer.toneMappingExposure=1.15;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(32,1,0.01,50);
+const controls=new OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.enablePan=false;controls.autoRotate=!reduce;controls.autoRotateSpeed=1.1;
+const key=new THREE.DirectionalLight(0xffffff,1);key.position.set(-1.2,2,1.4);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-.6,right:.6,top:.6,bottom:-.6});scene.add(key);
+const hemi=new THREE.HemisphereLight(0x8090c0,0x1a120a,0.4);scene.add(hemi);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshStandardMaterial({color:0x1a1f33,roughness:.92}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),0.5,0.5,0.85);composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const loader=new GLTFLoader(),cache={};
+let items=[],cur=null,model=null,lights=[],home={p:new THREE.Vector3(),t:new THREE.Vector3()},night=true;
+const glowNames=['flame','ember','amber_glass'];
+function applyNight(){
+  key.color.set(night?0x9fb4ff:0xfff4e0);key.intensity=night?.7:2.2;hemi.intensity=night?.25:.7;
+  scene.environmentIntensity=night?.35:.9;ground.material.color.set(night?0x161a2c:0x3a3226);
+  bloom.strength=night?.6:.15;
+  lights.forEach(l=>l.visible=night);
+  if(model)model.traverse(o=>{if(o.isMesh&&glowNames.includes(o.material.name))o.material.emissiveIntensity=night?(o.material.name==='amber_glass'?.6:3):(o.material.name==='amber_glass'?.15:1.2);});
+}
+function frame(obj){
+  const box=new THREE.Box3().setFromObject(obj),s=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+  obj.position.x-=c.x;obj.position.z-=c.z;obj.position.y-=box.min.y;
+  const r=Math.max(s.x,s.y,s.z);
+  home.t.set(0,s.y*.45,0);home.p.set(r*1.15,s.y*.6+r*.55,r*1.8);
+  controls.minDistance=r*.6;controls.maxDistance=r*5;
+  cam.position.copy(home.p);controls.target.copy(home.t);controls.update();
+}
+function show(it){
+  cur=it;document.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-current',c.dataset.id===it.id));
+  $('name').textContent=it.title;$('desc').textContent=it.desc.split(' — ').slice(1).join(' — ')||it.desc;
+  $('tris').textContent=it.tris.toLocaleString('ar-SA');$('parts').textContent=it.parts.toLocaleString('ar-SA');
+  $('size').textContent=it.size.map(v=>Math.round(v*100)).join(' × ')+' سم';
+  $('mats').textContent=it.materials.join('، ');
+  try{history.replaceState(null,'','#'+it.id);}catch(e){}
+  msg.textContent='جاري التحميل…';msg.style.opacity=1;
+  const done=g=>{if(cur!==it)return;
+    if(model)scene.remove(model);lights.forEach(l=>scene.remove(l));lights=[];
+    model=g.scene.clone(true);
+    model.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();
+      const m=o.material;
+      if(m.transparent||m.opacity<1||m.transmission>0){m.transparent=true;m.depthWrite=false;m.transmission=0;m.opacity=Math.min(m.opacity,.35);m.side=THREE.DoubleSide;o.castShadow=false;}
+      if(glowNames.includes(m.name))o.castShadow=false;});
+    scene.add(model);frame(model);model.updateMatrixWorld(true);
+    model.traverse(o=>{if(o.isMesh&&(o.material.name==='flame'||o.material.name==='ember')){
+      const p=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+      const l=new THREE.PointLight(0xffa04a,1.6,1.6,1.6);l.position.copy(p);l.position.y+=.01;l.castShadow=lights.length===0;l.shadow&&(l.shadow.bias=-.002);
+      l.userData.base=1.6;scene.add(l);lights.push(l);}});
+    $('bWire').setAttribute('aria-pressed','false');applyNight();msg.style.opacity=0;};
+  if(cache[it.id])done(cache[it.id]);
+  else{const fail=e=>{msg.textContent='تعذّر تحميل '+it.title;console.error(e);};
+    const parse=()=>{try{const bin=Uint8Array.from(atob(window.GLB[it.id]),c=>c.charCodeAt(0)).buffer;loader.parse(bin,'',g=>{cache[it.id]=g;done(g);},fail);}catch(e){fail(e);}};
+    if(window.GLB&&window.GLB[it.id])parse();else{const sc=document.createElement('script');sc.src=it.glb;sc.onload=parse;sc.onerror=fail;document.head.append(sc);}}
+}
+fetch('manifest.json').then(r=>r.json()).then(m=>{
+  items=m.items;
+  const strip=$('strip');
+  for(const it of items){const b=document.createElement('button');b.className='card';b.dataset.id=it.id;
+    const im=document.createElement('img');im.src=it.preview;im.alt='';im.loading='lazy';
+    const t=document.createElement('span');t.textContent=it.title;b.append(im,t);b.addEventListener('click',()=>show(it));strip.append(b);}
+  const h=location.hash.slice(1);show(items.find(i=>i.id===h)||items.find(i=>i.id==='fanous')||items[0]);
+}).catch(e=>{msg.textContent='تعذّر تحميل الفهرس';console.error(e);});
+const tog=(id,fn)=>{const b=$(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v);});};
+tog('bNight',v=>{night=v;applyNight();});
+tog('bSpin',v=>controls.autoRotate=v);
+tog('bWire',v=>model&&model.traverse(o=>{if(o.isMesh)o.material.wireframe=v;}));
+$('bReset').addEventListener('click',()=>{cam.position.copy(home.p);controls.target.copy(home.t);controls.update();});
+addEventListener('keydown',e=>{if(!items.length||!cur||e.target.closest('input'))return;const i=items.indexOf(cur);
+  if(e.key==='ArrowLeft')show(items[(i+1)%items.length]);if(e.key==='ArrowRight')show(items[(i-1+items.length)%items.length]);});
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();});
+ro.observe(stage);
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();
+  if(night&&!reduce)lights.forEach((l,k)=>l.intensity=l.userData.base*(1+.08*Math.sin(t*11+k)+.05*Math.sin(t*17.3+k*2)));
+  controls.update();composer.render();});
+}
+</script>
+</body>
+</html>

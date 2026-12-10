@@ -1,0 +1,251 @@
+{
+ "pack": "brass",
+ "items": [
+  {
+   "id": "ewer_basin",
+   "title": "إبريق وطست",
+   "desc": "إبريق وطست — إبريق نحاس بصنبور طويل ومقبض، فوق طست بمنصة وسطى",
+   "glb": "data/ewer_basin.js",
+   "preview": "thumbs/ewer_basin.jpg",
+   "parts": 10,
+   "materials": [
+    "brass",
+    "tinned_copper",
+    "copper"
+   ],
+   "tris": 15720,
+   "size": [
+    0.455,
+    0.376,
+    0.454
+   ]
+  },
+  {
+   "id": "fanous",
+   "title": "فانوس",
+   "desc": "فانوس — نحاس سداسي: نوافذ بأقواس مدببة، نجوم مخرّمة على السقف، شُرَف نجدية، وشمعة",
+   "glb": "data/fanous.js",
+   "preview": "thumbs/fanous.jpg",
+   "parts": 12,
+   "materials": [
+    "brass",
+    "wax",
+    "flame",
+    "glass"
+   ],
+   "tris": 5620,
+   "size": [
+    0.25,
+    0.457,
+    0.217
+   ]
+  },
+  {
+   "id": "mabkhara",
+   "title": "مبخرة نحاس",
+   "desc": "مبخرة نحاس — قبة مخرّمة بنجوم ثمانية، على قاعدة مربعة بأربع أرجل، وجمر بداخلها",
+   "glb": "data/mabkhara.js",
+   "preview": "thumbs/mabkhara.jpg",
+   "parts": 10,
+   "materials": [
+    "brass",
+    "ember"
+   ],
+   "tris": 11612,
+   "size": [
+    0.147,
+    0.246,
+    0.147
+   ]
+  },
+  {
+   "id": "mazhariya",
+   "title": "جرّة نحاس",
+   "desc": "جرّة نحاس — نحاس أحمر بعروتين، وأحزمة بارزة على البطن والعنق",
+   "glb": "data/mazhariya.js",
+   "preview": "thumbs/mazhariya.jpg",
+   "parts": 4,
+   "materials": [
+    "brass",
+    "copper"
+   ],
+   "tris": 8898,
+   "size": [
+    0.216,
+    0.333,
+    0.204
+   ]
+  },
+  {
+   "id": "mizan",
+   "title": "ميزان بكفّتين",
+   "desc": "ميزان بكفّتين — نحاس: قاعدة مخروطة، عمود، ذراع بمؤشر، وكفّتان معلّقتان بثلاثة خيوط",
+   "glb": "data/mizan.js",
+   "preview": "thumbs/mizan.jpg",
+   "parts": 9,
+   "materials": [
+    "brass",
+    "iron"
+   ],
+   "tris": 9740,
+   "size": [
+    0.452,
+    0.354,
+    0.184
+   ]
+  },
+  {
+   "id": "qandeel",
+   "title": "قنديل معلّق",
+   "desc": "قنديل معلّق — زيت: كأس زجاج أخضر في حلقة نحاس، ثلاث أذرع وسلسلة وحلقة تعليق، وفتيل مشتعل",
+   "glb": "data/qandeel.js",
+   "preview": "thumbs/qandeel.jpg",
+   "parts": 10,
+   "materials": [
+    "brass",
+    "green_glass",
+    "flame",
+    "oil"
+   ],
+   "tris": 14856,
+   "size": [
+    0.161,
+    0.388,
+    0.161
+   ]
+  },
+  {
+   "id": "qarurat_dihn",
+   "title": "قارورة دهن عود",
+   "desc": "قارورة دهن عود — زجاج مضلّع بثماني أوجه، طوق ذهبي، سدادة طويلة بعود تقطير، ودهن داخلها",
+   "glb": "data/qarurat_dihn.js",
+   "preview": "thumbs/qarurat_dihn.jpg",
+   "parts": 6,
+   "materials": [
+    "glass",
+    "brass",
+    "mother_of_pearl",
+    "oil"
+   ],
+   "tris": 3820,
+   "size": [
+    0.056,
+    0.171,
+    0.056
+   ]
+  },
+  {
+   "id": "saa_ramliya",
+   "title": "ساعة رملية",
+   "desc": "ساعة رملية — إطار خشب مخروط وثلاثة أعمدة، زجاج مزدوج ورمل نازل",
+   "glb": "data/saa_ramliya.js",
+   "preview": "thumbs/saa_ramliya.jpg",
+   "parts": 8,
+   "materials": [
+    "dark_wood",
+    "brass",
+    "glass",
+    "sand"
+   ],
+   "tris": 13052,
+   "size": [
+    0.149,
+    0.28,
+    0.149
+   ]
+  },
+  {
+   "id": "sanduq",
+   "title": "صندوق مطعّم",
+   "desc": "صندوق مطعّم — خشب داكن مطعّم بالنحاس: غطاء مقوّس، زوايا وأحزمة ومسامير نحاس، قفل وأرجل كروية",
+   "glb": "data/sanduq.js",
+   "preview": "thumbs/sanduq.jpg",
+   "parts": 19,
+   "materials": [
+    "dark_wood",
+    "brass"
+   ],
+   "tris": 1348,
+   "size": [
+    0.246,
+    0.162,
+    0.168
+   ]
+  },
+  {
+   "id": "seniya",
+   "title": "صينية نحاس منقوشة",
+   "desc": "صينية نحاس منقوشة — نجمة ثمانية بارزة في الوسط، حلقات، ودائرة من النجوم الصغيرة حول الحافة",
+   "glb": "data/seniya.js",
+   "preview": "thumbs/seniya.jpg",
+   "parts": 7,
+   "materials": [
+    "antique_brass",
+    "brass"
+   ],
+   "tris": 6596,
+   "size": [
+    0.485,
+    0.033,
+    0.485
+   ]
+  },
+  {
+   "id": "shamadan",
+   "title": "شمعدان",
+   "desc": "شمعدان — نحاس مخروط بحلقات، بصحن للشمع وشمعة مشتعلة",
+   "glb": "data/shamadan.js",
+   "preview": "thumbs/shamadan.jpg",
+   "parts": 5,
+   "materials": [
+    "wax",
+    "flame",
+    "brass",
+    "iron"
+   ],
+   "tris": 7160,
+   "size": [
+    0.162,
+    0.384,
+    0.162
+   ]
+  },
+  {
+   "id": "sindan",
+   "title": "سندان ومطرقة",
+   "desc": "سندان ومطرقة — سندان حدّاد على جذع خشب، ومطرقة وملقط",
+   "glb": "data/sindan.js",
+   "preview": "thumbs/sindan.jpg",
+   "parts": 8,
+   "materials": [
+    "iron",
+    "wood"
+   ],
+   "tris": 3924,
+   "size": [
+    0.32,
+    0.337,
+    0.337
+   ]
+  },
+  {
+   "id": "usturlab",
+   "title": "أسطرلاب",
+   "desc": "أسطرلاب — نحاس: قرص بحافة مدرّجة، عنكبوت مفرّغ بمؤشرات نجوم، عضادة دوّارة، كرسي وحلقة، على حامل خشب",
+   "glb": "data/usturlab.js",
+   "preview": "thumbs/usturlab.jpg",
+   "parts": 12,
+   "materials": [
+    "brass",
+    "dark_wood",
+    "antique_brass"
+   ],
+   "tris": 5184,
+   "size": [
+    0.208,
+    0.308,
+    0.162
+   ]
+  }
+ ]
+}
