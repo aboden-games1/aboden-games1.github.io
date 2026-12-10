@@ -1,0 +1,69 @@
+name: Capture published games (screenshots for their site pages)
+# Temporary helper on the working branch only: explores and plays the family TV game «eyes» (one TV page, two phone
+# pages joined by room code) in Chromium and commits screenshots to this branch.
+on:
+  push:
+    branches: [claude/check-repo-add-website-synq0r]
+    paths: ['.github/workflows/capture-game.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -20; npx playwright install --with-deps chromium 2>&1 | tail -5
+          cat > cap.mjs <<'JS'
+          import {chromium} from 'playwright';
+          const out=process.argv[2],base='https://3wasfnjd.github.io/Aboden-fun/games/';
+          const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const dump=async(pg,tag)=>{try{const d=await pg.evaluate(()=>({text:document.body.innerText.slice(0,1500),btns:[...document.querySelectorAll('button,[role=button],input,select')].filter(e=>e.offsetParent).map(e=>`${e.tagName}#${e.id}.${e.className}|${(e.innerText||e.value||e.placeholder||'').trim().slice(0,30)}`).slice(0,40)}));console.log('DUMP',tag,JSON.stringify(d));}catch(e){console.log('DUMP',tag,'fail')}};
+          for(const g of ['eyes']){
+            try{
+              const ctx=await b.newContext();const tv=await ctx.newPage({viewport:{width:1280,height:720}});
+              tv.on('console',m=>console.log(g,'tv',m.type(),m.text().slice(0,140)));
+              await tv.setViewportSize({width:1280,height:720});
+              await tv.goto(base+g+'/',{waitUntil:'load',timeout:90000});await sleep(3000);
+              await tv.screenshot({path:`${out}/${g}-home.png`});await dump(tv,'tv-home');
+              await tv.click('#btnTv',{timeout:5000}).catch(e=>console.log('btnTv',e.message.slice(0,60)));await sleep(8000);
+              await tv.mouse.click(640,360).catch(()=>{});await sleep(1000);
+              await tv.screenshot({path:`${out}/${g}-tv-lobby.png`});await dump(tv,'tv-lobby');
+              const code=(await tv.locator('#roomCode').innerText({timeout:3000}).catch(()=>'')).trim();console.log(g,'code',code);
+              const phones=[];
+              for(const name of ['ناصر','جود']){
+                const pc=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await pc.newPage();
+                await p.goto(base+g+'/',{waitUntil:'load',timeout:90000});await sleep(2000);
+                await dump(p,'phone-home');await p.click('#btnPhone',{timeout:5000}).catch(e=>console.log('btnPhone',e.message.slice(0,60)));await sleep(1000);await dump(p,'phone-join');
+                await p.fill('#inCode',code,{timeout:3000}).catch(()=>{});await p.fill('#inName',name,{timeout:3000}).catch(()=>{});await p.click('#btnJoin',{timeout:3000}).catch(()=>{});await sleep(4000);phones.push(p);}
+              await phones[0].screenshot({path:`${out}/${g}-phone-wait.png`});await dump(phones[0],'phone-wait');
+              await tv.screenshot({path:`${out}/${g}-tv-players.png`});
+              await phones[0].click('#btnStart').catch(e=>console.log(g,'start',e.message.slice(0,80)));
+              for(let i=0;i<10;i++){
+                for(let k=0;k<12;k++){for(const p of phones){
+                  if(g==='eyes'){const bt=p.locator('button:visible');const n=await bt.count().catch(()=>0);if(n)await bt.nth(Math.floor(Math.random()*n)).click({timeout:500}).catch(()=>{});}
+                  if(g==='baloot'){const a=p.locator('#pgActions button:visible');if(await a.count().catch(()=>0))await a.first().click({timeout:500}).catch(()=>{});
+                    const c=p.locator('#pgHand > *');const n=await c.count().catch(()=>0);if(n)await c.nth(Math.floor(Math.random()*n)).click({timeout:500}).catch(()=>{});}
+                  if(g==='matbakh'){const bt=p.locator('#ingGrid button, #ingGrid .ing');const n=await bt.count().catch(()=>0);if(n)await bt.nth(Math.floor(Math.random()*n)).click({timeout:500}).catch(()=>{});
+                    await p.locator('#gasBtn:not(.hidden), #fireBtn:not(.hidden)').first().click({timeout:300}).catch(()=>{});}
+                }await sleep(g==='baloot'?600:400);}
+                await tv.screenshot({path:`${out}/${g}-tv-${i}.png`});
+                if(i%3===1){await phones[0].screenshot({path:`${out}/${g}-phone-${i}.png`});await dump(phones[0],'phone-'+i);await dump(tv,'tv-'+i);}
+              }
+              await ctx.close();
+            }catch(e){console.log(g,'ERROR',e.message);}
+          }
+          await b.close();
+          JS
+          mkdir -p "$GITHUB_WORKSPACE/capture" && node cap.mjs "$GITHUB_WORKSPACE/capture"
+      - name: Commit screenshots to this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capture && git commit -m 'Capture screenshots [skip ci]' && git push origin HEAD:${GITHUB_REF_NAME}
