@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>عالم الحلم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap">
+<style>
+/* ثيم واحد مقصود: ورق كريمي مطفي مثل لوحات الأحلام، والمشهد بملء الشاشة تحت واجهة خفيفة */
+:root{
+  --ink:#2f2a2c; --paper:rgba(246,240,230,.86); --paper2:rgba(248,243,235,.97); --deep:#3c3540; --accent:#7d8f5a; --muted:#7a6f72;
+  --font:"Baloo Bhaijaan 2","Tahoma","Segoe UI",system-ui,sans-serif; color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:#b4c390;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0}#app canvas{display:block;width:100%;height:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+/* حبيبات لوحة وتعتيم أطراف فوق المشهد */
+#grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.09;mix-blend-mode:multiply;background-size:220px}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,20,30,.32) 100%)}
+/* الشعار مرة واحدة */
+#splash{position:fixed;inset:0;background:#1b1719;display:grid;place-items:center;z-index:60;transition:opacity .7s}
+#splash img{width:min(46vw,280px);height:auto}#splash.out{opacity:0;pointer-events:none}
+/* شاشة العنوان */
+#title{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,rgba(150,172,122,.55) 0%,rgba(214,169,160,.55) 55%,rgba(124,104,96,.75) 100%)}
+#title .card{max-width:640px;width:100%;text-align:center;background:var(--paper);border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 50px rgba(40,30,40,.25)}
+#title h1{margin:0;font-size:clamp(46px,12vw,82px);line-height:1;font-weight:800;color:var(--deep);letter-spacing:-1px}
+#title h2{margin:8px 0 4px;font-size:clamp(16px,4.2vw,22px);font-weight:600;color:var(--muted)}
+.regions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 16px}
+.regions span{border-radius:99px;padding:3px 12px 1px;font-size:14px;font-weight:700;color:#fff}
+.bar{height:8px;border-radius:99px;background:rgba(60,53,64,.15);overflow:hidden;margin:0 auto;max-width:360px}
+.bar i{display:block;height:100%;width:0;background:var(--deep);border-radius:99px;transition:width .2s}
+#loadTxt{margin:8px 0 0;font-size:15px;color:var(--muted);min-height:1.4em}
+#pick h3{margin:12px 0 8px;font-size:17px;color:var(--deep);font-weight:700}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:min(46vh,380px);overflow:auto;padding:2px 4px 6px}
+.looks button{background:rgba(255,255,255,.55);border-radius:14px;padding:4px 3px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:700;color:var(--deep);border:2px solid transparent;transition:transform .12s,border-color .12s}
+.looks button img,.looks button i{width:100%;aspect-ratio:4/5;border-radius:10px;display:block;object-fit:cover;background:rgba(60,53,64,.08)}
+.looks button[aria-pressed=true]{border-color:var(--deep);background:#fff;transform:translateY(-2px)}
+#startBtn{margin-top:14px;padding:12px 44px 9px;border-radius:999px;background:var(--deep);color:#f6f0e6;font-size:22px;font-weight:700;box-shadow:0 6px 0 #241f27}
+#startBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #241f27}
+.howto{margin:14px auto 0;font-size:14px;color:var(--muted);line-height:1.75;max-width:500px}
+.howto b{color:var(--deep)}
+kbd{font:inherit;font-size:12px;background:#fff;border-radius:6px;padding:0 6px;box-shadow:0 1px 0 rgba(0,0,0,.2);color:var(--deep)}
+/* واجهة اللعب */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));left:max(12px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start}
+.chip{background:var(--paper);border-radius:14px;padding:6px 14px 3px;font-weight:700;font-size:16px;pointer-events:auto;box-shadow:0 4px 14px rgba(40,30,40,.12)}
+#area{background:rgba(47,42,44,.6);color:#f6f0e6}
+#actHint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--paper);border-radius:14px;padding:7px 16px 4px;font-weight:700;font-size:16px;white-space:nowrap}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:8}
+.bubble{position:absolute;left:0;top:0;max-width:220px;background:#fbf7f0;border-radius:16px;padding:7px 12px 5px;font-size:15px;line-height:1.45;font-weight:600;color:var(--deep);box-shadow:0 6px 18px rgba(40,30,40,.18);text-align:center}
+.bubble::after{content:'';position:absolute;bottom:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fbf7f0;border-bottom:0}
+.bubble b{display:block;font-size:12px;color:var(--muted);font-weight:700}
+#toasts{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:12;pointer-events:none}
+.toast{background:rgba(47,42,44,.72);color:#f6f0e6;border-radius:14px;padding:7px 18px 4px;font-weight:700;font-size:18px;transition:opacity .5s,transform .5s}
+.toast.out{opacity:0;transform:translateY(-8px)}
+#acts{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:auto}
+.rb{width:64px;height:64px;border-radius:50%;background:var(--paper);font-weight:800;font-size:16px;color:var(--deep);box-shadow:0 5px 14px rgba(40,30,40,.18)}
+.rb.big{width:78px;height:78px;background:var(--deep);color:#f6f0e6}.rb.on{background:#fff;outline:3px solid var(--deep)}
+.touchOnly{display:none}@media (pointer:coarse){.touchOnly{display:flex}#actHint{bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;background:rgba(246,240,230,.25);box-shadow:inset 0 0 0 2px rgba(246,240,230,.7);display:none;z-index:9;pointer-events:none}
+#joyK{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(246,240,230,.9)}
+/* الإعدادات */
+#setPanel{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(30,24,30,.35);padding:16px}
+#setPanel .set{background:var(--paper2);border-radius:24px;padding:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.set h3{margin:0 0 10px;font-size:22px;color:var(--deep)}.set label{display:block;margin:10px 0;font-weight:700;color:var(--deep)}
+.seg{display:inline-flex;gap:6px;margin-inline-start:8px}.seg button{background:#fff;border-radius:10px;padding:4px 12px 2px;font-weight:700}.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+#setClose{margin-top:8px;background:var(--deep);color:#fff;border-radius:999px;padding:8px 26px 5px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="grain"></div><div id="vig"></div>
+<div id="splash"><img src="aboden-games-white.svg" alt="عبودين قيمز"></div>
+<div id="title"><div class="card">
+  <h1>عالم الحلم</h1>
+  <h2>عالم سريالي تتجول فيه بين كائنات غريبة وناس برؤوس مستحيلة</h2>
+  <div class="regions"><span style="background:#7d8f5a">سهل المجسّات</span><span style="background:#b98a8a">سياج الغروب</span><span style="background:#c49a5a">صحراء الساعات</span><span style="background:#9a8ac8">جزر الحلم</span><span style="background:#3c3560">غابة العيون</span></div>
+  <div class="bar"><i id="loadBar"></i></div><p id="loadTxt">نجهّز الحلم…</p>
+  <div id="pick" class="hidden"><h3>اختر شخصيتك</h3><div class="looks" id="looksTitle"></div></div>
+  <button id="startBtn" class="hidden">ادخل الحلم</button>
+  <p class="howto">امشِ بـ <kbd>W A S D</kbd> أو الأسهم، <kbd>Shift</kbd> ركض، <kbd>مسافة</kbd> نطّة (في جزر الحلم الجاذبية خفيفة)، <kbd>E</kbd> سلّم على أي أحد قريب، واسحب بالماوس تلف الكاميرا. باللمس: اسحب يسار للمشي ويمين للكاميرا.</p>
+</div></div>
+<div id="hud" class="hidden">
+  <div id="top"><span class="chip" id="area">…</span><button class="chip" id="bSet" aria-label="الإعدادات">⚙️ الإعدادات</button></div>
+  <div id="actHint" class="hidden"></div>
+  <div id="acts"><button class="rb touchOnly" id="bRun">ركض</button><button class="rb touchOnly" id="bAct">سلّم</button><button class="rb big touchOnly" id="bJump">نطّة</button></div>
+</div>
+<div id="bubbles"></div><div id="toasts"></div>
+<div id="joy"><div id="joyK"></div></div>
+<div id="setPanel" class="hidden"><div class="set">
+  <h3>الإعدادات</h3>
+  <label>شخصيتك<div class="looks" id="looksSet"></div></label>
+  <label>الجودة<span class="seg"><button data-q="low">خفيفة</button><button data-q="med">متوسطة</button><button data-q="high">عالية</button></span></label>
+  <label><input type="checkbox" id="sSound"> الصوت</label>
+  <button id="setClose">رجوع</button>
+</div></div>
+<script>
+// حبيبات الورق (تُرسم مرة وحدة)
+(function(){const c=document.createElement('canvas');c.width=c.height=220;const x=c.getContext('2d'),d=x.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){const v=150+Math.random()*105;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);document.getElementById('grain').style.backgroundImage='url('+c.toDataURL()+')';})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="surreal-assets.js"></script>
+<script src="surreal.js"></script>
+</body>
+</html>
