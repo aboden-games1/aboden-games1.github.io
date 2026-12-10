@@ -1,0 +1,5 @@
+---
+import { renderFamily, toEnglish } from '../../lib/site.ts';
+const html = toEnglish(renderFamily('/'));
+---
+<Fragment set:html={html} />

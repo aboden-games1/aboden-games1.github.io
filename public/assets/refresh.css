@@ -322,3 +322,19 @@ html[dir=ltr] .news-nav button{transform:scaleX(-1)}
 @media(max-width:700px){.feature-game.is-wide{grid-template-columns:1fr}.feature-game.is-wide>img{height:auto}}
 /* Studio game page: the owner's dedication, right above the poster. */
 .game-dedication{margin:0 auto 18px;width:fit-content;max-width:100%;padding:10px 20px;border-radius:22px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);font-weight:700;text-align:center;line-height:1.7}
+/* Family TV + phone games (/family/, owner request 2026-12-10) */
+.family-steps{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.family-steps li{display:flex;gap:14px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.family-steps h3{margin:0 0 6px;font-size:18px}
+.family-steps p{margin:0;font-size:var(--fs-small)}
+.family-step-n{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent,#ff8a3d);color:#1a0d02;font-weight:800}
+.family-list{display:grid;gap:40px;margin-bottom:var(--section-space,90px)}
+.family-game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding:clamp(16px,2.4vw,28px);border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.family-media img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.family-shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.32fr);gap:12px;margin-top:12px;align-items:start}
+.family-copy h2{margin:14px 0 8px;font-size:clamp(26px,1.4vw + 18px,36px)}
+.family-copy h2 .muted{display:block;font-size:.5em;margin-top:4px}
+.family-line{font-weight:700;color:var(--accent);margin:0 0 12px}
+.family-points{margin:0 0 22px;padding-inline-start:20px;display:grid;gap:8px;font-size:var(--fs-small)}
+@media(max-width:900px){.family-steps{grid-template-columns:1fr}.family-game{grid-template-columns:1fr}}
+html[lang="en"] .family-copy h2 .muted{display:none}

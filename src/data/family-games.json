@@ -1,0 +1,50 @@
+{
+  "_note": "Owner request 2026-12-10: a new section for the family co-op TV + phone games (/family/). The TV runs the game, every phone joins by room code or QR. Text comes from the games' own screens; images are real captures of the published games (TV 1280x720, phone 390x844 at 2x). Add the English of every Arabic string to i18n-en.json.",
+  "items": [
+    {
+      "slug": "matbakh",
+      "title": "مطبخ أم ناصر",
+      "titleEn": "Umm Nasser's Kitchen",
+      "url": "https://3wasfnjd.github.io/Aboden-fun/games/matbakh/",
+      "line": "لعبة طبخ جماعية: التلفزيون مطبخ، وجوالاتكم أركانه.",
+      "points": [
+        "الضيوف جايين… والمكونات موزعة على جوالاتكم!",
+        "الوصفة في جوال واحد، والمكونات موزعة عليكم: اللي عنده الوصفة يقول وش المطلوب، واللي عنده المكوّن يحطه.",
+        "تكلموا ونسّقوا، وارفعوا أصواتكم 😄"
+      ],
+      "play": {"src": "assets/family/matbakh-play.webp", "alt": "مطبخ أم ناصر على التلفزيون: أم ناصر جنب القدر والطلبات فوق"},
+      "lobby": {"src": "assets/family/matbakh-lobby.webp", "alt": "شاشة دخول مطبخ أم ناصر على التلفزيون: رمز QR ورمز الغرفة وأسماء الطباخين"},
+      "phone": {"src": "assets/family/matbakh-phone.webp", "alt": "جوال لاعب في مطبخ أم ناصر: أزرار المكونات"}
+    },
+    {
+      "slug": "hejn",
+      "title": "سباق الهجن",
+      "titleEn": "Camel Race",
+      "url": "https://3wasfnjd.github.io/Aboden-fun/games/hejn/",
+      "line": "اضغط أسرع… وخذ الكأس.",
+      "points": [
+        "اختر لون هجينك، واضغط على شاشة جوالك بأسرع ما تقدر، والسباق ينقل على التلفزيون بث مباشر من الميدان.",
+        "في شوط التحمّل: لا تهلك هجينك، ريّحه إذا تعب.",
+        "في شوط الطاسة: اضغط الزر الذهبي أول ما يلمع، وإذا ضغطته بدري تتعاقب."
+      ],
+      "play": {"src": "assets/family/hejn-play.webp", "alt": "سباق الهجن على التلفزيون: الهجن تركض في الميدان وقت الغروب"},
+      "lobby": {"src": "assets/family/hejn-lobby.webp", "alt": "شاشة دخول سباق الهجن على التلفزيون: رمز QR ورمز الغرفة وأسماء الهجانة"},
+      "phone": {"src": "assets/family/hejn-phone.webp", "alt": "جوال لاعب في سباق الهجن: اختيار لون الهجين والتعليمات"}
+    },
+    {
+      "slug": "shayeb",
+      "title": "قال الشايب",
+      "titleEn": "Shayeb Says",
+      "url": "https://3wasfnjd.github.io/Aboden-fun/games/shayeb/",
+      "line": "نفّذ الأمر بجوالك… بس إذا قال الشايب!",
+      "points": [
+        "الشايب يعطي الأمر على التلفزيون، وأنت تنفذه بجوالك: هزّ، اقلب، ميّل، انقز…",
+        "إذا ما بدأ الأمر بـ«قال الشايب» لا تتحرك، و«تجمّدوا» يعني ولا حركة.",
+        "تستخدم حساسات الحركة في الجوال، والفائز شيخ المجلس 🏆"
+      ],
+      "play": {"src": "assets/family/shayeb-play.webp", "alt": "قال الشايب على التلفزيون: الشايب يعطي أمر «انقزوا والجوال بيدكم»"},
+      "lobby": {"src": "assets/family/shayeb-lobby.webp", "alt": "شاشة دخول قال الشايب على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين"},
+      "phone": {"src": "assets/family/shayeb-phone.webp", "alt": "جوال لاعب في قال الشايب: الأمر وزر «نفّذت»"}
+    }
+  ]
+}
