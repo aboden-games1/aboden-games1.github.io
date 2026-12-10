@@ -1,0 +1,238 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>عالم القنص</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap">
+<style>
+/* طبقات: المشهد بملء الشاشة، فوقه واجهة اللعب، وفوقها شاشات البداية واللوحات. أسلوب ثابت دافئ (ثيم واحد مقصود). */
+:root{
+  --ink:#3b2a26; --paper:rgba(255,242,224,.88); --paper2:rgba(255,236,212,.94); --sand:#d6ae80; --ember:#e9874e;
+  --danger:#b8402e; --good:#5f8a45; --shade:rgba(40,24,20,.55);
+  --font:"Baloo Bhaijaan 2","Tahoma","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:#e8c09c;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0}
+#app canvas{display:block;width:100%;height:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.hidden{display:none!important}
+
+/* شاشة الشعار (مرة واحدة) */
+#splash{position:fixed;inset:0;background:#1b1412;display:grid;place-items:center;z-index:50;transition:opacity .7s}
+#splash img{width:min(46vw,280px);height:auto}
+#splash.out{opacity:0;pointer-events:none}
+/* شاشة العنوان والتحميل */
+#title{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(120% 90% at 50% 30%,#f3d3b0 0%,#e3b48a 55%,#b9826a 100%)}
+#title .card{max-width:520px;width:100%;text-align:center}
+#title h1{margin:0;font-size:clamp(44px,12vw,78px);line-height:1;font-weight:800;color:#5a3a2e;letter-spacing:0}
+#title h2{margin:6px 0 18px;font-size:clamp(20px,5vw,28px);font-weight:600;color:#7a4e3a}
+.bar{height:10px;border-radius:99px;background:rgba(90,58,46,.18);overflow:hidden;margin:0 auto;max-width:360px}
+.bar i{display:block;height:100%;width:0;background:#7a4e3a;border-radius:99px;transition:width .2s}
+#loadTxt{margin:10px 0 0;font-size:15px;color:#6a4434;min-height:1.4em}
+#startBtn{margin-top:18px;padding:12px 34px 9px;border-radius:999px;background:#5a3a2e;color:#fff1e2;font-size:22px;font-weight:700;box-shadow:0 6px 0 #3b261e}
+#startBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #3b261e}
+.howto{margin:18px auto 0;font-size:14px;color:#6a4434;line-height:1.7;max-width:440px}
+.howto b{color:#4a2e24}
+
+/* واجهة اللعب */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#topbar{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#compass{display:block;width:min(46vw,300px);height:30px;border-radius:10px;background:var(--paper);margin:0 auto}
+.chipset{display:flex;gap:6px;pointer-events:auto}
+.chip{background:var(--paper);border-radius:12px;padding:5px 11px 3px;font-weight:700;font-size:15px;min-height:30px}
+#points{font-variant-numeric:tabular-nums}
+#toasts{position:absolute;top:calc(48px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.toast{background:var(--paper2);border-radius:12px;padding:6px 14px 4px;font-weight:700;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);animation:tin .25s ease-out;max-width:88vw;text-align:center}
+.toast.bad{background:#b8402e;color:#fff}
+.toast.good{background:#5f8a45;color:#fff}
+@keyframes tin{from{transform:translateY(-6px);opacity:0}}
+#reticle{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(40,24,20,.6)}
+#tgt{position:absolute;left:50%;top:calc(50% + 18px);transform:translateX(-50%);background:var(--shade);color:#fff;border-radius:10px;padding:3px 10px 1px;font-size:14px;font-weight:600;white-space:nowrap}
+#tgt.prot{background:rgba(184,64,46,.85)}
+body.scoped #tgt{top:calc(50% + min(14vw,14vh))}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0,transparent min(38vw,38vh),#0b0807 calc(min(38vw,38vh) + 2px))}
+#scope svg{position:absolute;left:50%;top:50%;width:min(76vw,76vh);height:min(76vw,76vh);transform:translate(-50%,-50%)}
+#bino{position:absolute;inset:0}
+#bino svg{position:absolute;inset:0;width:100%;height:100%}
+#range{position:absolute;left:50%;top:calc(50% - min(38vw,38vh) + 14px);transform:translateX(-50%);color:#fff3e4;background:rgba(20,12,10,.6);border-radius:10px;padding:2px 10px 0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#breath{position:absolute;left:50%;top:calc(50% - min(38vw,38vh) + 46px);transform:translateX(-50%);width:120px;height:6px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+#breath i{display:block;height:100%;background:#9fd0ff}
+#stam{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:110px;height:5px;border-radius:9px;background:rgba(60,40,30,.25);overflow:hidden}
+#stam i{display:block;height:100%;background:#f3e2c8}
+#hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:min(30vw,300px);font-size:12px;background:var(--paper);border-radius:10px;padding:4px 10px 2px;line-height:1.6}
+
+/* تحكم اللمس */
+#touch{position:fixed;inset:0;z-index:11;pointer-events:none}
+#joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,242,224,.22);box-shadow:inset 0 0 0 2px rgba(255,242,224,.55);display:none}
+#joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,242,224,.8)}
+.tbtn{position:absolute;pointer-events:auto;border-radius:50%;background:var(--paper);font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 rgba(60,36,28,.35);touch-action:none}
+.tbtn:active,.tbtn.on{background:#5a3a2e;color:#fff1e2}
+#bFire{width:84px;height:84px;font-size:20px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 0px);bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+#bScope{width:62px;height:62px;font-size:16px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 96px);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+#bCrouch{width:54px;height:54px;font-size:14px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 14px);bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+#bCall{width:54px;height:54px;font-size:15px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 82px);bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+#bBreath{width:62px;height:62px;font-size:15px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 168px);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+#weapons{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;pointer-events:auto;background:var(--paper);padding:5px;border-radius:16px}
+#weapons button{padding:6px 12px 4px;border-radius:12px;font-weight:700;font-size:15px;background:transparent}
+#weapons button[aria-pressed="true"]{background:#5a3a2e;color:#fff1e2}
+#bCar{width:70px;height:70px;font-size:18px;background:#2f5d7a;color:#fff;right:calc(max(14px,env(safe-area-inset-right,0px)) + 8px);bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+#bCam{width:62px;height:62px;font-size:13px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 104px);bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+body.driving #bFire,body.driving #bScope,body.driving #bCrouch,body.driving #bCall,body.driving #bBreath,body.driving #weapons,body.driving #reticle,body.driving #tgt,body.driving #stam{display:none!important}
+body.driving #bCar{bottom:calc(196px + env(safe-area-inset-bottom,0px));right:calc(max(14px,env(safe-area-inset-right,0px)) + 16px);width:64px;height:64px;font-size:17px}
+/* أزرار السواقة (نفس ترتيب كساب): دركسون يسار، بنزين وفرامل وهاند ودبل يمين */
+.drv{display:none}
+body.driving.touchUI .drv{display:grid}
+body.driving.touchUI #joy{display:none!important}
+#sKnobBase{position:absolute;left:calc(max(16px,env(safe-area-inset-left,0px)) + 10px);bottom:calc(26px + env(safe-area-inset-bottom,0px));width:150px;height:64px;border-radius:32px;background:rgba(42,33,24,.38);box-shadow:inset 0 0 0 1.5px rgba(255,240,215,.55);pointer-events:none}
+#sKnob{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,245,228,.88);box-shadow:0 2px 10px rgba(50,30,10,.35)}
+#sKnobBase::before,#sKnobBase::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+#sKnobBase::before{left:10px;border-right-color:rgba(255,240,215,.75)}
+#sKnobBase::after{right:10px;border-left-color:rgba(255,240,215,.75)}
+.pbtn{position:absolute;pointer-events:auto;border-radius:50%;border:1.5px solid rgba(255,240,215,.6);background:rgba(42,33,24,.4);color:#fff;font-weight:800;place-items:center;touch-action:none;padding:0}
+.pbtn.on{background:rgba(42,33,24,.68);border-color:#f2a33a;color:#f2a33a}
+#pGas{width:96px;height:96px;font-size:17px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 4px);bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#pBrake{width:66px;height:66px;font-size:14px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 112px);bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#pHand{width:62px;height:62px;font-size:14px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 114px);bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+#pAwd{width:52px;height:52px;font-size:14px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 26px);bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+body.driving #bCam{right:calc(max(14px,env(safe-area-inset-right,0px)) + 118px);bottom:calc(172px + env(safe-area-inset-bottom,0px));width:54px;height:54px;font-size:12px}
+#pReset{width:44px;height:44px;font-size:22px;left:calc(max(14px,env(safe-area-inset-left,0px)));right:auto;top:calc(86px + env(safe-area-inset-top,0px));border-radius:12px}
+#spdBox{position:absolute;left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top,0px));display:none;background:var(--paper);border-radius:14px;padding:3px 12px 1px;font-weight:800;font-variant-numeric:tabular-nums;pointer-events:none;align-items:baseline;gap:4px}
+#spdBox b{font-size:24px}#spdBox span{font-size:12px;opacity:.7}
+body.driving #spdBox{display:flex}
+.desk #pReset{display:none}
+@media (max-height:440px){#pAwd{bottom:calc(122px + env(safe-area-inset-bottom,0px))}body.driving #bCar{bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(max(14px,env(safe-area-inset-right,0px)) + 192px)}body.driving #bCam{right:calc(max(14px,env(safe-area-inset-right,0px)) + 192px);bottom:calc(96px + env(safe-area-inset-bottom,0px))}#spdBox{top:calc(56px + env(safe-area-inset-top,0px))}}
+.desk #bCar{pointer-events:none;width:auto!important;height:auto!important;border-radius:12px!important;padding:6px 12px 4px;font-size:15px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.desk #bCar::after{content:" (E)"}
+.desk #bCam{display:none!important}
+.desk #bFire,.desk #bScope,.desk #bCrouch,.desk #bCall,.desk #bBreath{display:none}
+.touchUI #hint{display:none}
+.touchUI #weapons{bottom:auto;top:calc(46px + env(safe-area-inset-top,0px))}
+.touchUI #toasts{top:calc(96px + env(safe-area-inset-top,0px))}
+@media (max-width:560px){
+  #topbar{flex-wrap:wrap;row-gap:6px}
+  #compass{order:3;flex-basis:100%;width:100%;height:26px}
+  .chip{font-size:13px;padding:4px 9px 2px;min-height:26px}
+  .touchUI #weapons{top:calc(78px + env(safe-area-inset-top,0px))}
+  .touchUI #toasts{top:calc(126px + env(safe-area-inset-top,0px))}
+}
+
+/* اللوحات */
+.panel{position:fixed;z-index:30;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,560px);max-height:86vh;overflow:auto;background:#fbf0e2;border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px rgba(40,24,20,.35);pointer-events:auto}
+.panel h3{margin:0 0 10px;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 button{background:#ead6bf;border-radius:10px;padding:2px 12px 0;font-size:18px}
+#mapPanel{width:auto;padding:10px}
+#mapCv{display:block;width:min(88vw,80vh);height:min(88vw,80vh);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:6px 4px;border-bottom:1px solid #ead6bf;text-align:right}
+th{font-size:13px;color:#7a5a4a;font-weight:600}
+td.n{font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ead6bf;font-size:16px}
+.seg{display:flex;gap:4px;background:#ead6bf;border-radius:12px;padding:3px}
+.seg button{padding:4px 10px 2px;border-radius:9px;background:transparent;font-weight:700}
+.seg button[aria-pressed="true"]{background:#5a3a2e;color:#fff1e2}
+.note{font-size:13px;color:#7a5a4a;line-height:1.6;margin:8px 0 0}
+input[type=range]{width:150px;accent-color:#5a3a2e}
+</style>
+
+
+<div id="app"></div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="chipset"><button class="chip" id="bMap" type="button">خريطة</button><button class="chip" id="bLog" type="button">السجل</button><button class="chip" id="bSet" type="button">إعدادات</button></div>
+    <canvas id="compass" width="600" height="60" aria-label="البوصلة"></canvas>
+    <div class="chip" id="points">٠ نقطة</div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="reticle"></div>
+  <div id="tgt" class="hidden"></div>
+  <div id="scope" class="hidden"><svg viewBox="-100 -100 200 200" aria-hidden="true">
+    <g stroke="#120c0a" stroke-width="0.7" fill="none"><line x1="-100" y1="0" x2="-6" y2="0"/><line x1="6" y1="0" x2="100" y2="0"/><line x1="0" y1="-100" x2="0" y2="-6"/><line x1="0" y1="6" x2="0" y2="100"/></g>
+    <g stroke="#120c0a" stroke-width="2.4"><line x1="-100" y1="0" x2="-55" y2="0"/><line x1="55" y1="0" x2="100" y2="0"/><line x1="0" y1="55" x2="0" y2="100"/></g>
+    <g fill="#120c0a"><circle cx="0" cy="12" r="0.9"/><circle cx="0" cy="24" r="0.9"/><circle cx="0" cy="36" r="0.9"/><circle cx="-12" cy="0" r="0.9"/><circle cx="12" cy="0" r="0.9"/><circle cx="-24" cy="0" r="0.9"/><circle cx="24" cy="0" r="0.9"/></g>
+    <circle cx="0" cy="0" r="0.8" fill="#c0402e"/></svg></div>
+  <div id="bino" class="hidden"></div>
+  <div id="range" class="hidden"></div>
+  <div id="breath" class="hidden"><i></i></div>
+  <div id="stam"><i></i></div>
+  <div id="hint">WASD مشي · Shift ركض · C جاثي · زر الفأرة الأيمن منظار · الأيسر أطلق · 1/2/3 السلاح · مسافة نفَس · F نادِ · M خريطة · E اركب/انزل · V الكاميرا</div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="joy"><i></i></div>
+  <div id="weapons" role="group" aria-label="طريقة القنص">
+    <button type="button" data-w="rifle" aria-pressed="true">بندقية</button>
+    <button type="button" data-w="falcon" aria-pressed="false">صقر</button>
+    <button type="button" data-w="dogs" aria-pressed="false">سلق</button>
+  </div>
+  <button class="tbtn" id="bFire" type="button">أطلق</button>
+  <button class="tbtn" id="bScope" type="button">نشّن</button>
+  <button class="tbtn hidden" id="bBreath" type="button">نفَس</button>
+  <button class="tbtn" id="bCrouch" type="button">جاثي</button>
+  <button class="tbtn" id="bCall" type="button">نادِ</button>
+  <button class="tbtn hidden" id="bCar" type="button">اركب</button>
+  <button class="tbtn hidden" id="bCam" type="button">الكاميرا</button>
+  <div class="drv" id="sKnobBase" aria-hidden="true"><div id="sKnob"></div></div>
+  <button class="pbtn drv" id="pBrake" type="button" aria-label="فرامل">فرامل</button>
+  <button class="pbtn drv" id="pGas" type="button" aria-label="بنزين">بنزين</button>
+  <button class="pbtn drv" id="pHand" type="button" aria-label="هاند">هاند</button>
+  <button class="pbtn drv" id="pAwd" type="button" aria-label="دبل (دفع رباعي)" aria-pressed="false">دبل</button>
+  <button class="pbtn tbtn drv" id="pReset" type="button" aria-label="عدّل السيارة">↺</button>
+  <div id="spdBox"><b id="spd">٠</b><span>كم/س</span></div>
+</div>
+
+<div id="mapPanel" class="panel hidden" role="dialog" aria-label="الخريطة"><h3>الخريطة <button type="button" data-close="mapPanel">إغلاق</button></h3><canvas id="mapCv" width="720" height="720"></canvas></div>
+<div id="logPanel" class="panel hidden" role="dialog" aria-label="سجل القنص"><h3>سجل القنص <button type="button" data-close="logPanel">إغلاق</button></h3><div id="logBody"></div></div>
+<div id="setPanel" class="panel hidden" role="dialog" aria-label="الإعدادات"><h3>الإعدادات <button type="button" data-close="setPanel">إغلاق</button></h3>
+  <div class="row"><span>الجودة</span><div class="seg" id="sQuality"><button type="button" data-v="low">منخفضة</button><button type="button" data-v="med">متوسطة</button><button type="button" data-v="high">عالية</button></div></div>
+  <div class="row"><span>قوانين الصيد</span><div class="seg" id="sRules"><button type="button" data-v="on">مفعّلة</button><button type="button" data-v="off">موقفة</button></div></div>
+  <div class="row"><span>الصوت</span><div class="seg" id="sSound"><button type="button" data-v="on">شغّال</button><button type="button" data-v="off">مكتوم</button></div></div>
+  <div class="row"><span>عكس النظر للأعلى والأسفل</span><div class="seg" id="sInvert"><button type="button" data-v="off">لا</button><button type="button" data-v="on">نعم</button></div></div>
+  <div class="row"><label for="sSens">حساسية النظر</label><input id="sSens" type="range" min="0.4" max="2" step="0.05"></div>
+  <p class="note">قوانين الصيد: المها العربي وكل حيوانات الأدغال محمية، وصيدها مخالفة تخصم نقاط. والحلال (الإبل والدجاج) ممنوع دائماً. تغيير الجودة يعيد تحميل العالم.</p>
+</div>
+
+<div id="title">
+  <div class="card">
+    <h1>رملة ومرج</h1>
+    <h2>عالم القنص</h2>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p id="loadTxt">نجهّز العالم…</p>
+    <button id="startBtn" type="button" class="hidden">ابدأ القنص</button>
+    <div class="howto" id="howto"></div>
+  </div>
+</div>
+<div id="splash"><img src="aboden-games-white.svg" alt="عبودين قيمز"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core/math.js"></script>
+<script src="core/builder.js"></script>
+<script src="core/tree.js"></script>
+<script src="core/texture.js"></script>
+<script src="core/mud.js"></script>
+<script src="core/skeleton.js"></script>
+<script src="lowpoly/lp-schemas.js"></script>
+<script src="lowpoly/lp-core.js"></script>
+<script src="lowpoly/lp-architecture.js"></script>
+<script src="lowpoly/lp-terrain.js"></script>
+<script src="lowpoly/lp-souq.js"></script>
+<script src="lowpoly/lp-characters.js"></script>
+<script src="lowpoly/lp-majlis.js"></script>
+<script src="lowpoly/lp-badia.js"></script>
+<script src="lowpoly/lp-vehicles.js"></script>
+<script src="ramla/rm-core.js"></script>
+<script src="ramla/rm-land.js"></script>
+<script src="ramla/rm-jungle-plants.js"></script>
+<script src="ramla/rm-desert-animals.js"></script>
+<script src="ramla/rm-jungle-animals.js"></script>
+<script src="ramla/rm-jungle-animals2.js"></script>
+<script src="ramla/rm-arabia-animals.js" onerror="this.remove()"></script>
+<script src="ramla/rm-arabia-land.js" onerror="this.remove()"></script>
+<script src="core/viewer-three.js"></script>
+<script src="world-terrain.js"></script>
+<script src="world.js"></script>
+</body></html>

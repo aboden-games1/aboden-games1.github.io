@@ -1,0 +1,1486 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سيارات قتالية بكسل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+/* Layout: one full-screen pixel canvas; HUD hugs the corners (thumb zones bottom-left / bottom-right). */
+:root{
+  --ink:#1a1418;      /* outline / deepest shade, shared with the pixel art */
+  --panel:#231c1f;    /* HUD panels */
+  --panel-2:#2f2629;
+  --sand:#e2ba80;     /* accent: desert sand */
+  --ember:#e2582b;    /* danger / fire */
+  --heal:#7fbf5a;     /* hull ok */
+  --text:#f3e9d8;
+  --muted:#b7a58c;
+  --display:"Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;background:var(--ink);color:var(--text);overflow:hidden;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--display)}
+#screen{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:var(--ink)}
+.hud{position:fixed;pointer-events:none;z-index:5}
+[hidden]{display:none!important}
+button{font-family:var(--display);-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+
+/* top-right: hull + weapons */
+#stats{top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px);
+  display:grid;gap:5px;width:min(220px,38vw);direction:rtl}
+.bar{position:relative;height:16px;background:var(--panel);border:2px solid var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.bar>i{position:absolute;inset:0 auto 0 0;display:block;background:var(--heal);transition:width .12s linear}
+.bar>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6px;
+  font-size:12px;line-height:1;font-weight:700;text-shadow:0 1px 0 var(--ink)}
+#hullBar>i{background:var(--heal)}
+#mgBar>i{background:var(--sand)}
+#cnBar>i{background:var(--ember)}
+
+/* top-left: minimap + score */
+#mapWrap{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);display:grid;gap:4px;justify-items:start}
+#mini{width:min(104px,22vw);aspect-ratio:1;image-rendering:pixelated;border:2px solid var(--ink);background:var(--panel);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+#score{font-size:13px;font-weight:700;background:var(--panel);border:2px solid var(--ink);padding:1px 8px;direction:rtl}
+
+#zone{top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);font-size:clamp(15px,4.2vmin,22px);
+  font-weight:800;color:var(--text);text-shadow:0 2px 0 var(--ink),0 0 10px rgba(0,0,0,.6);opacity:0;transition:opacity .4s;white-space:nowrap}
+#zone.show{opacity:1}
+#feed{top:calc(env(safe-area-inset-top,0px) + 46px);left:50%;transform:translateX(-50%);display:grid;gap:3px;justify-items:center;direction:rtl}
+#feed div{font-size:12px;font-weight:700;background:rgba(35,28,31,.85);border:2px solid var(--ink);padding:0 8px}
+#speed{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;
+  background:var(--panel);border:2px solid var(--ink);padding:0 10px;direction:rtl;font-variant-numeric:tabular-nums}
+#speed b{font-size:20px;margin-inline-start:4px}
+
+/* small top buttons */
+#tools{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + min(104px,22vw) + 26px);display:flex;gap:6px;pointer-events:auto;direction:rtl}
+.tbtn{font-size:12px;font-weight:700;color:var(--text);background:var(--panel-2);border:2px solid var(--ink);padding:2px 8px;box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.tbtn:active{transform:translateY(2px);box-shadow:none}
+
+/* right thumb: weapons + drift */
+#pad{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px);pointer-events:auto;
+  display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:10px;align-items:end;direction:ltr}
+.act{border:3px solid var(--ink);color:var(--text);font-weight:800;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 4px 0 var(--ink);touch-action:none;line-height:1.05;text-shadow:0 1px 0 var(--ink)}
+.act.on{transform:translateY(3px);box-shadow:0 1px 0 var(--ink);filter:brightness(1.25)}
+#bMg{grid-column:2;grid-row:2;width:min(96px,21vmin);height:min(96px,21vmin);background:#8c6a3c;font-size:clamp(14px,4vmin,19px)}
+#bCn{grid-column:1;grid-row:2;width:min(72px,16vmin);height:min(72px,16vmin);background:#a2402a;font-size:clamp(12px,3.4vmin,16px)}
+#bDr{grid-column:2;grid-row:1;justify-self:center;width:min(64px,14vmin);height:min(64px,14vmin);background:#3f4f5f;font-size:clamp(11px,3vmin,14px)}
+#cnRing{position:absolute;inset:-3px;border-radius:50%;pointer-events:none}
+
+/* left thumb: joystick (appears where you touch) */
+#stick{position:fixed;z-index:4;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid rgba(243,233,216,.35);
+  background:rgba(26,20,24,.25);pointer-events:none;display:none}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(243,233,216,.55);border:3px solid var(--ink)}
+#stickHint{bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:calc(env(safe-area-inset-left,0px) + 26px);width:96px;height:96px;border-radius:50%;
+  border:3px dashed rgba(243,233,216,.28);display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;line-height:1.2}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(26,20,24,.82);
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(16px,env(safe-area-inset-left,0px));direction:rtl}
+#garage .card{width:min(760px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,3vw,28px);align-items:center}
+@media (max-aspect-ratio:1/1){#garage .card{grid-template-columns:1fr}}
+.brand{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:700}
+#garage h1{margin:0;font-size:clamp(26px,7vmin,44px);line-height:1;font-weight:800;color:var(--sand);text-shadow:0 3px 0 var(--ink)}
+.viewer{display:grid;justify-items:center;gap:6px}
+body.in-garage .hud:not(#rotate){display:none}
+#preview{width:min(240px,46vmin);aspect-ratio:1;image-rendering:pixelated;background:
+  repeating-linear-gradient(0deg,#2a2124 0 8px,#2e2528 8px 16px);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.pick{display:flex;align-items:center;gap:10px}
+.arrow{width:42px;height:42px;font-size:22px;font-weight:800;color:var(--text);background:var(--panel-2);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.arrow:active{transform:translateY(2px);box-shadow:none}
+#carName{min-width:120px;text-align:center;font-size:clamp(20px,5vmin,28px);font-weight:800}
+.side{display:grid;gap:10px;align-content:center}
+.stat{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.stat .meter{height:10px;background:var(--panel);border:2px solid var(--ink);position:relative}
+.stat .meter i{position:absolute;inset:0 auto 0 0;background:var(--sand)}
+#swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:30px;height:30px;border:3px solid var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.sw[aria-pressed="true"]{outline:3px solid var(--text);outline-offset:1px}
+#go{font-size:clamp(20px,5vmin,26px);font-weight:800;color:var(--ink);background:var(--sand);border:3px solid var(--ink);padding:6px 18px;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+#go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.howto{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+#dead .box{text-align:center;display:grid;gap:10px;justify-items:center}
+#dead h2{margin:0;font-size:clamp(30px,9vmin,54px);color:var(--ember);text-shadow:0 3px 0 var(--ink)}
+#dead p{margin:0;color:var(--muted);font-weight:700}
+#rotate{bottom:calc(env(safe-area-inset-bottom,0px) + 132px);left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);background:var(--panel);border:2px solid var(--ink);padding:1px 8px;display:none}
+@media (orientation:portrait){#rotate{display:block}
+  #tools{top:calc(env(safe-area-inset-top,0px) + min(104px,22vw) + 48px);left:calc(env(safe-area-inset-left,0px) + 12px)}
+  #zone{top:calc(env(safe-area-inset-top,0px) + 130px)}#feed{top:calc(env(safe-area-inset-top,0px) + 164px)}
+  #stats{width:min(200px,46vw)}}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}#zone{transition:none}}
+</style>
+
+<canvas id="screen"></canvas>
+<div id="stick"><div id="knob"></div></div>
+
+<div class="hud" id="mapWrap"><canvas id="mini" width="160" height="160"></canvas><div id="score">تدمير: 0</div></div>
+<div class="hud" id="tools"><button class="tbtn" id="tGarage">الكراج</button><button class="tbtn" id="tSound">الصوت: يعمل</button><button class="tbtn" id="tFull">ملء الشاشة</button></div>
+<div class="hud" id="stats">
+  <div class="bar" id="hullBar"><i></i><span><b>الهيكل</b><em id="hullTxt">0</em></span></div>
+  <div class="bar" id="mgBar"><i></i><span><b>الرشاش</b><em id="mgTxt">جاهز</em></span></div>
+  <div class="bar" id="cnBar"><i></i><span><b>المدفع</b><em id="cnTxt">جاهز</em></span></div>
+</div>
+<div class="hud" id="zone"></div>
+<div class="hud" id="feed"></div>
+<div class="hud" id="speed"><span>كم/س</span><b id="kmh">0</b></div>
+<div class="hud" id="stickHint">المس هنا<br>واسحب للقيادة</div>
+<div class="hud" id="rotate">أفضل والجوال بالعرض</div>
+<div class="hud" id="pad">
+  <button class="act" id="bDr" aria-label="تفحيط">تفحيط</button>
+  <button class="act" id="bCn" aria-label="مدفع">مدفع</button>
+  <button class="act" id="bMg" aria-label="رشاش">رشاش</button>
+</div>
+
+<div class="overlay" id="garage">
+  <div class="card">
+    <div class="viewer">
+      <div class="brand">عبودين قيمز · ABODEN GAMES</div>
+      <h1>الكراج</h1>
+      <canvas id="preview" width="40" height="40"></canvas>
+      <div class="pick"><button class="arrow" id="next" aria-label="السيارة التالية">‹</button><div id="carName">—</div><button class="arrow" id="prev" aria-label="السيارة السابقة">›</button></div>
+    </div>
+    <div class="side">
+      <div class="stat"><span>السرعة</span><div class="meter"><i id="sSpd"></i></div></div>
+      <div class="stat"><span>الدروع</span><div class="meter"><i id="sArm"></i></div></div>
+      <div class="stat"><span>التحكم</span><div class="meter"><i id="sHan"></i></div></div>
+      <div class="stat"><span>البر</span><div class="meter"><i id="sOff"></i></div></div>
+      <div id="swatches" role="group" aria-label="لون السيارة"></div>
+      <button id="go">انطلق</button>
+      <p class="howto">اسحب بإصبعك في يسار الشاشة والسيارة تتجه لنفس الاتجاه. الرشاش والمدفع يصوّبون تلقائيًا على أقرب عدو. الكراج منطقة آمنة: ما أحد يقدر يضربك فيها. كل شي في الماب ينفجر.</p>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="dead" hidden><div class="box"><h2>تحطّمت!</h2><p id="deadBy"></p><button id="toGarage" class="tbtn" style="font-size:18px;padding:4px 16px">ارجع للكراج</button></div></div>
+
+<script>
+"use strict";
+// =====================================================================================
+// ABODEN GAMES — car combat, pixel-art mobile edition.
+// One low-resolution canvas scaled up by a whole number (crisp pixels), a tile world baked
+// into 256px chunks, sprite objects sorted by their base line, fixed 60 Hz simulation.
+// =====================================================================================
+const T = 8, WT = 320, WH = 320, WW = WT * T, WHPX = WH * T, CH = 256;
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, k) => a + (b - a) * k;
+const wrapA = a => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
+function mulberry(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let rnd = mulberry(20261103);
+const R = (a, b) => a + (b - a) * rnd();
+const RI = (a, b) => Math.floor(R(a, b + 1));
+const pick = arr => arr[Math.floor(rnd() * arr.length)];
+function hash2(x, y) { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }
+function vnoise(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1);
+  return lerp(lerp(a, b, u), lerp(c, d, u), v);
+}
+const fbm = (x, y) => vnoise(x, y) * 0.6 + vnoise(x * 2.1 + 7, y * 2.1 + 3) * 0.3 + vnoise(x * 4.3 + 1, y * 4.3 + 9) * 0.1;
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
+const bayer = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+const mul = (c, k) => [clamp(c[0] * k, 0, 255), clamp(c[1] * k, 0, 255), clamp(c[2] * k, 0, 255)];
+const mix = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const INK = hex("#1a1418");
+
+// ---------- palette ----------------------------------------------------------------------
+const P = {
+  sand: [[138, 90, 58], [176, 122, 76], [205, 156, 100], [226, 186, 128], [240, 210, 158]],
+  asph: [[46, 44, 52], [56, 54, 62], [68, 65, 74]],
+  walk: [[128, 122, 116], [152, 146, 138], [170, 164, 154]],
+  conc: [[110, 106, 102], [130, 126, 120], [148, 144, 136]],
+  dirt: [[104, 78, 58], [124, 94, 68], [142, 110, 80]],
+  grass: [[52, 82, 42], [68, 102, 50], [86, 122, 60], [104, 140, 70]],
+  water: [[18, 44, 74], [26, 66, 102], [40, 98, 130], [64, 132, 156]],
+  foam: [176, 218, 222],
+  yard: [[200, 180, 150], [214, 196, 166]],
+  apron: [[78, 76, 84], [90, 88, 96]],
+  yellow: [232, 178, 48], white: [232, 226, 210], shadow: [0.6, 0.62, 0.74],
+};
+const PAINTS = ["#ecebe6", "#a9b0b8", "#6f7448", "#d2bb92", "#d93a2b", "#26282e", "#d9822b", "#2c4a7a", "#3d7a4a"];
+
+// ---------- tile map ---------------------------------------------------------------------
+const G = { SAND: 0, ROAD: 1, WALK: 2, CONC: 3, DIRT: 4, GRASS: 5, WATER: 6, QUAY: 7, YARD: 8, APRON: 9, BEACH: 10, TRACK: 11 };
+const tiles = new Uint8Array(WT * WH);
+const roadCount = new Uint8Array(WT * WH);
+const tAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= WT || ty >= WH) ? -1 : tiles[ty * WT + tx];
+const tileAtPx = (x, y) => tAt(Math.floor(x / T), Math.floor(y / T));
+function fillT(x0, y0, x1, y1, t) { for (let y = Math.max(0, y0); y < Math.min(WH, y1); y++) for (let x = Math.max(0, x0); x < Math.min(WT, x1); x++) tiles[y * WT + x] = t; }
+const solidTile = t => t === G.WATER || t === -1;
+
+const roads = [];   // {x,y,w,h (tiles), dir:'h'|'v', kind:'hw'|'city'|'sub'|'track'}
+const buildings = [], props = [], nodes = [];
+let nextId = 1;
+
+// ---------- world generation -------------------------------------------------------------
+const GAR = { x: 172 * T, y: 200 * T, r: 20 * T };        // garage safe zone
+const OASIS = { x: 116 * T, y: 266 * T };
+
+function genWorld() {
+  fillT(0, 0, WT, WH, G.SAND);
+  // sea + islands
+  fillT(0, 0, WT, 56, G.WATER);
+  for (const [cx, cy, r] of [[40, 22, 10], [122, 12, 6], [228, 26, 12], [292, 9, 5]]) {
+    for (let y = cy - r - 1; y <= cy + r + 1; y++) for (let x = cx - r - 1; x <= cx + r + 1; x++) {
+      const d = Math.hypot(x - cx, y - cy) + (hash2(x, y) - 0.5) * 1.4;
+      if (d < r * 0.62) tiles[y * WT + x] = G.GRASS; else if (d < r) tiles[y * WT + x] = G.BEACH;
+    }
+    for (let i = 0; i < r; i++) { const a = R(0, TAU), d = R(0, r * 0.55); addProp("palm", (cx + Math.cos(a) * d) * T, (cy + Math.sin(a) * d) * T); }
+  }
+  // harbour + industry
+  fillT(0, 56, WT, 60, G.QUAY);
+  fillT(0, 60, WT, 132, G.CONC);
+  for (let y = 84; y < 132; y++) for (let x = 0; x < WT; x++) if (fbm(x / 9, y / 9) > 0.62) tiles[y * WT + x] = G.DIRT;
+  // suburb + city ground
+  fillT(0, 132, 92, WH, G.DIRT);
+  fillT(230, 132, WT, WH, G.WALK);
+  // garage apron + oasis
+  fillT(164, 182, 192, 214, G.APRON);
+  for (let y = 254; y < 280; y++) for (let x = 104; x < 130; x++) {
+    const d = Math.hypot(x - 116, y - 266) + (hash2(x, y) - 0.5);
+    if (d < 4.2) tiles[y * WT + x] = G.WATER; else if (d < 8) tiles[y * WT + x] = G.GRASS;
+  }
+
+  // roads ------------------------------------------------------------
+  const road = (x, y, w, h, kind) => roads.push({ x, y, w, h, dir: w >= h ? "h" : "v", kind });
+  road(0, 80, WT, 4, "hw");            // quay road
+  road(0, 104, WT, 5, "hw");           // industrial avenue
+  road(158, 80, 5, 236, "hw");         // north–south trunk road (harbour → desert)
+  road(0, 214, WT, 5, "hw");           // east–west highway (suburb → garage → city)
+  road(40, 84, 4, 20, "hw"); road(272, 84, 4, 20, "hw");
+  for (const x of [236, 262, 288, 312]) road(x, x === 262 ? 109 : 132, 4, WH - (x === 262 ? 109 : 132) - 2, "city");
+  for (const y of [140, 166, 190, 240, 266, 292]) road(230, y, WT - 230, 4, "city");
+  for (const x of [10, 38, 66]) road(x, x === 66 ? 109 : 132, 4, WH - (x === 66 ? 109 : 132) - 2, "sub");
+  for (const y of [150, 178, 244, 272, 300]) road(0, y, 92, 4, "sub");
+  road(120, 262, 38, 3, "track");      // desert track to the oasis
+  for (const r of roads) for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+    if (x < 0 || y < 0 || x >= WT || y >= WH) continue;
+    tiles[y * WT + x] = r.kind === "track" ? G.TRACK : G.ROAD; roadCount[y * WT + x]++;
+  }
+  for (const r of roads) if (r.kind === "city" || r.kind === "sub") {
+    for (let y = r.y - 1; y <= r.y + r.h; y++) for (let x = r.x - 1; x <= r.x + r.w; x++) {
+      const t = tAt(x, y); if (t !== -1 && t !== G.ROAD) tiles[y * WT + x] = G.WALK;
+    }
+  }
+
+  // harbour ----------------------------------------------------------
+  addBuilding("ship", 118 * T, 42 * T, 74 * T, 11 * T, 10, { indestructible: true });
+  for (const cx of [44, 104, 204, 262]) addProp("crane", cx * T, 59 * T);
+  for (let x = 4; x < WT; x += 7) addProp("bollard", x * T + 4, 56 * T + 3);
+  const cCols = [[178, 67, 47], [47, 95, 143], [63, 127, 79], [217, 138, 43], [120, 124, 128], [200, 200, 196]];
+  for (let bx = 8; bx < 300; bx += 36) {
+    if (Math.abs(bx + 14 - 160) < 22) continue;
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 2; col++) {
+      if (rnd() < 0.12) continue;
+      addProp("container", (bx + col * 14) * T, (63 + row * 4) * T, { level: RI(1, 3), color: pick(cCols) });
+    }
+  }
+  // warehouses between quay road and avenue
+  for (let x = 2; x < WT - 20; x += 26) {
+    if (x < 46 && x + 22 > 38) continue; if (x < 165 && x + 22 > 156) continue; if (x < 278 && x + 22 > 270) continue;
+    addBuilding("warehouse", x * T, 87 * T, 22 * T, 14 * T, 20, { roof: pick([[138, 150, 160], [160, 150, 132], [118, 140, 150]]) });
+  }
+  // factory, chimneys, tank farm, pipe rack, workshops
+  addBuilding("factory", 14 * T, 113 * T, 34 * T, 14 * T, 24, {});
+  for (const x of [20, 28, 36]) addProp("chimney", x * T, 113 * T - 2);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) addProp("tank", (62 + i * 5) * T, (116 + j * 7) * T);
+  addBuilding("pipes", 86 * T, 120 * T, 60 * T, 3 * T, 7, {});
+  for (let x = 170; x < 300; x += 22) { if (x < 276 && x + 16 > 268) continue; addBuilding("workshop", x * T, 113 * T, 16 * T, 12 * T, 14, { roof: pick([[150, 140, 120], [130, 140, 146], [170, 160, 140]]) }); }
+  for (let i = 0; i < 30; i++) { const x = R(4, 150) * T, y = R(111, 130) * T; if (tileAtPx(x, y) !== G.ROAD) addProp(rnd() < 0.5 ? "barrel" : "crate", x, y); }
+
+  // desert -----------------------------------------------------------
+  addBuilding("garage", 166 * T, 185 * T, 22 * T, 10 * T, 18, { indestructible: true, safe: true });
+  addBuilding("canopy", 164 * T, 146 * T, 14 * T, 8 * T, 10, { noCollide: true });   // fuel station
+  addBuilding("shop", 180 * T, 146 * T, 10 * T, 7 * T, 10, { roof: [214, 196, 160] });
+  for (const [x, y] of [[167, 149], [171, 149], [167, 152], [171, 152]]) addProp("pump", x * T, y * T);
+  for (let i = 0; i < 90; i++) {
+    const x = R(94, 228) * T, y = R(134, 318) * T, t = tileAtPx(x, y);
+    if (t !== G.SAND || Math.hypot(x - GAR.x, y - GAR.y) < GAR.r + 20) continue;
+    addProp(rnd() < 0.62 ? "acacia" : "rock", x, y);
+  }
+  for (let i = 0; i < 10; i++) {
+    const x = R(96, 226) * T, y = R(140, 316) * T;
+    if (tileAtPx(x, y) === G.SAND && Math.hypot(x - GAR.x, y - GAR.y) > GAR.r + 40) addProp("wreck", x, y);
+  }
+  for (let i = 0; i < 14; i++) { const a = R(0, TAU), d = R(5.2, 7.5) * T; addProp("palm", OASIS.x + Math.cos(a) * d, OASIS.y + Math.sin(a) * d); }
+  for (let i = 0; i < 6; i++) { const x = R(150, 156) * T, y = R(190, 230) * T; addProp(pick(["barrel", "barrel", "crate"]), x, y); }
+  // lamps along the highways
+  for (const r of roads) if (r.kind === "hw") {
+    const n = (r.dir === "h" ? r.w : r.h);
+    for (let k = 6; k < n; k += 14) for (const side of [-1, 1]) {
+      const x = r.dir === "h" ? (r.x + k) * T : (side < 0 ? r.x * T - 3 : (r.x + r.w) * T + 3);
+      const y = r.dir === "h" ? (side < 0 ? r.y * T - 3 : (r.y + r.h) * T + 3) : (r.y + k) * T;
+      const t = tileAtPx(x, y);
+      if (t === G.ROAD || t === G.WATER || t === G.QUAY || t === -1) continue;
+      if (Math.hypot(x - GAR.x, y - GAR.y) < GAR.r) continue;
+      addProp("lamp", x, y);
+    }
+  }
+
+  // city -------------------------------------------------------------
+  const cxs = [[240, 262], [266, 288], [292, 312], [316, 320]], cys = [[132, 140], [144, 166], [170, 190], [194, 214], [219, 240], [244, 266], [270, 292], [296, 318]];
+  for (const [x0, x1] of cxs) for (const [y0, y1] of cys) cityBlock(x0 + 1, y0 + 1, x1 - 1, y1 - 1);
+  // suburb -----------------------------------------------------------
+  const sxs = [[0, 10], [14, 38], [42, 66], [70, 92]], sys = [[132, 150], [154, 178], [182, 214], [219, 244], [248, 272], [276, 300], [304, 318]];
+  let mosqueDone = false;
+  for (const [x0, x1] of sxs) for (const [y0, y1] of sys) {
+    const ix0 = x0 + 1, iy0 = y0 + 1, ix1 = x1 - 1, iy1 = y1 - 1;
+    if (ix1 - ix0 < 7 || iy1 - iy0 < 7) continue;
+    if (!mosqueDone && x0 === 42 && y0 === 182) { mosque(ix0, iy0, ix1, iy1); mosqueDone = true; continue; }
+    if (y0 === 182 && x0 === 70) { shops(ix0, iy0, ix1, iy1); continue; }
+    const nx = Math.max(1, Math.floor((ix1 - ix0) / 11)), ny = Math.max(1, Math.floor((iy1 - iy0) / 11));
+    const lw = (ix1 - ix0) / nx, lh = (iy1 - iy0) / ny;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) villa(Math.round(ix0 + i * lw), Math.round(iy0 + j * lh), Math.round(ix0 + (i + 1) * lw), Math.round(iy0 + (j + 1) * lh));
+  }
+  buildNodes();
+}
+
+function cityBlock(x0, y0, x1, y1) {
+  if (x1 - x0 < 4 || y1 - y0 < 4) return;
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const central = 1 - clamp(Math.hypot(mx - 276, my - 230) / 70, 0, 1);
+  if (rnd() < 0.13) {   // park
+    fillT(x0, y0, x1, y1, G.GRASS);
+    for (let i = 0; i < (x1 - x0) * (y1 - y0) / 14; i++) addProp("tree", R(x0 + 1, x1 - 1) * T, R(y0 + 1, y1 - 1) * T);
+    return;
+  }
+  // split into lots
+  const lots = [[x0, y0, x1, y1]];
+  for (let k = 0; k < 2; k++) {
+    const l = lots.shift(); const [a, b, c, d] = l;
+    if (c - a > d - b && c - a >= 12) { const s = Math.round(lerp(a, c, R(0.4, 0.6))); lots.push([a, b, s, d], [s + 1, b, c, d]); }
+    else if (d - b >= 12) { const s = Math.round(lerp(b, d, R(0.4, 0.6))); lots.push([a, b, c, s], [a, s + 1, c, d]); }
+    else lots.push(l);
+  }
+  for (const [a, b, c, d] of lots) {
+    if (c - a < 3 || d - b < 3) continue;
+    fillT(a, b, c, d, G.CONC);
+    const h = Math.round(16 + rnd() * 18 + central * 30);
+    const glass = pick([[86, 140, 160], [104, 128, 150], [140, 160, 150], [70, 110, 130]]);
+    addBuilding("tower", a * T + 2, b * T + 2, (c - a) * T - 4, (d - b) * T - 4, h, { glass, roof: pick([[150, 150, 156], [168, 160, 150], [128, 132, 140]]), wall: pick([[196, 188, 172], [170, 172, 176], [214, 204, 186], [120, 126, 136]]) });
+  }
+  for (let x = x0; x < x1; x += 6) for (const y of [y0 - 1, y1]) if (tAt(x, y) === G.WALK) addProp("tree", x * T + 4, y * T + 4);
+}
+function villa(x0, y0, x1, y1) {
+  if (x1 - x0 < 6 || y1 - y0 < 6) return;
+  fillT(x0, y0, x1, y1, G.YARD);
+  const wall = pick([[214, 196, 160], [200, 176, 140], [226, 214, 190], [190, 160, 120]]);
+  // compound wall (حوش) with a gate on the side that faces a street
+  let gate = "s";
+  if (tAt(x0, y1 + 1) === G.WALK || tAt(x0, y1 + 2) === G.ROAD) gate = "s"; else if (tAt(x0 - 2, y0) === G.ROAD || tAt(x0 - 1, y0) === G.WALK) gate = "w"; else if (tAt(x0, y0 - 2) === G.ROAD) gate = "n"; else gate = "e";
+  const X0 = x0 * T, Y0 = y0 * T, X1 = x1 * T, Y1 = y1 * T, wt = 3, gw = 14;
+  const seg = (x, y, w, h) => { if (w > 1 && h > 1) addBuilding("wall", x, y, w, h, 6, { wall, hp: 90 }); };
+  const mid = (a, b) => (a + b) / 2;
+  if (gate === "n") { seg(X0, Y0, mid(X0, X1) - gw / 2 - X0, wt); seg(mid(X0, X1) + gw / 2, Y0, X1 - mid(X0, X1) - gw / 2, wt); } else seg(X0, Y0, X1 - X0, wt);
+  if (gate === "s") { seg(X0, Y1 - wt, mid(X0, X1) - gw / 2 - X0, wt); seg(mid(X0, X1) + gw / 2, Y1 - wt, X1 - mid(X0, X1) - gw / 2, wt); } else seg(X0, Y1 - wt, X1 - X0, wt);
+  if (gate === "w") { seg(X0, Y0 + wt, wt, mid(Y0, Y1) - gw / 2 - Y0 - wt); seg(X0, mid(Y0, Y1) + gw / 2, wt, Y1 - wt - mid(Y0, Y1) - gw / 2); } else seg(X0, Y0 + wt, wt, Y1 - Y0 - 2 * wt);
+  if (gate === "e") { seg(X1 - wt, Y0 + wt, wt, mid(Y0, Y1) - gw / 2 - Y0 - wt); seg(X1 - wt, mid(Y0, Y1) + gw / 2, wt, Y1 - wt - mid(Y0, Y1) - gw / 2); } else seg(X1 - wt, Y0 + wt, wt, Y1 - Y0 - 2 * wt);
+  const mud = rnd() < 0.3;
+  const hw = Math.max(5, (x1 - x0) - 5), hh = Math.max(4, (y1 - y0) - 6);
+  addBuilding(mud ? "mud" : "house", (x0 + 2) * T + 2, (y0 + 2) * T, hw * T, hh * T, mud ? 10 : 12, { roof: mud ? [182, 132, 88] : pick([[226, 216, 196], [214, 200, 176], [236, 230, 216]]), wall: mud ? [168, 118, 76] : mul(wall, 0.95) });
+  if (rnd() < 0.7) addProp("palm", (x1 - 2) * T, (y1 - 2) * T - 4);
+}
+function mosque(x0, y0, x1, y1) {
+  fillT(x0, y0, x1, y1, G.YARD);
+  const w = Math.min(x1 - x0 - 4, 16), h = Math.min(y1 - y0 - 6, 16);
+  const bx = Math.round((x0 + x1 - w) / 2), by = y0 + 2;
+  addBuilding("mosque", bx * T, by * T, w * T, h * T, 14, { indestructible: true, roof: [236, 230, 216], wall: [206, 196, 176] });
+  addProp("minaret", (bx + w + 1) * T, (by + h - 1) * T);
+}
+function shops(x0, y0, x1, y1) {
+  fillT(x0, y0, x1, y1, G.CONC);
+  const n = Math.floor((x1 - x0) / 7);
+  for (let i = 0; i < n; i++) addBuilding("shop", (x0 + i * 7) * T + 2, (y1 - 9) * T, 6 * T, 7 * T, 10, { roof: pick([[214, 196, 160], [200, 190, 176]]), awning: pick([[178, 52, 42], [40, 110, 90], [40, 80, 150], [217, 138, 43]]) });
+}
+
+// ---------- road graph for the AI -------------------------------------------------------
+function buildNodes() {
+  for (const r of roads) {
+    if (r.kind === "track") continue;
+    const cx = (r.x + r.w / 2) * T, cy = (r.y + r.h / 2) * T;
+    const n = Math.floor((r.dir === "h" ? r.w : r.h) / 6);
+    let prev = null;
+    for (let i = 0; i <= n; i++) {
+      const k = i / n;
+      const x = r.dir === "h" ? lerp(r.x * T + 12, (r.x + r.w) * T - 12, k) : cx;
+      const y = r.dir === "v" ? lerp(r.y * T + 12, (r.y + r.h) * T - 12, k) : cy;
+      const node = { x, y, n: [] };
+      nodes.push(node);
+      if (prev) { prev.n.push(node); node.n.push(prev); }
+      prev = node;
+    }
+  }
+  // join crossings
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    if (Math.abs(a.x - b.x) < 30 && Math.abs(a.y - b.y) < 30 && !a.n.includes(b)) { a.n.push(b); b.n.push(a); }
+  }
+}
+const nearestNode = (x, y) => { let best = null, bd = 1e12; for (const n of nodes) { const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < bd) { bd = d; best = n; } } return best; };
+
+// ---------- objects ----------------------------------------------------------------------
+function addBuilding(kind, x, y, w, h, ht, o) {
+  const hpBy = { house: 260, mud: 220, villa: 260, wall: 90, warehouse: 900, factory: 1500, tower: 600, shop: 200, workshop: 380, pipes: 260, canopy: 160 };
+  const b = { id: nextId++, cls: "b", kind, x, y, w, h, ht, o, dead: false, sprite: null,
+    destructible: !o.indestructible, hp: 0, maxHp: 0, noCollide: !!o.noCollide, smokeT: 0 };
+  b.maxHp = b.hp = o.hp || (kind === "tower" ? 600 + w * h * 0.06 + ht * 12 : hpBy[kind] || 300);
+  b.col = { t: "r", x, y, w, h };
+  buildings.push(b);
+  if (!b.noCollide) gridAdd(b);
+  return b;
+}
+const PROPDEF = {
+  palm: { r: 2, hp: 30, ram: true }, acacia: { r: 2, hp: 25, ram: true }, tree: { r: 2, hp: 25, ram: true },
+  rock: { r: 5, hp: 140 }, barrel: { r: 3, hp: 14, ram: true, boom: [26, 70] }, crate: { r: 3, hp: 20, ram: true },
+  tank: { r: 13, hp: 260, boom: [62, 150] }, pump: { r: 3, hp: 30, ram: true, boom: [32, 80] },
+  container: { rect: [24, 10], hp: 130 }, wreck: { r: 7, hp: 70, boom: [32, 70] }, lamp: { r: 1.5, hp: 20, ram: true },
+  bollard: { r: 1.5, hp: 0 }, chimney: { r: 4, hp: 0 }, minaret: { r: 4, hp: 0 }, crane: { rect: [16, 8], hp: 0 },
+};
+function addProp(type, x, y, o = {}) {
+  const d = PROPDEF[type];
+  const p = { id: nextId++, cls: "p", type, x, y, o, dead: false, ram: !!d.ram, boom: d.boom || null, hp: 0, maxHp: 0,
+    destructible: d.hp > 0, sprite: null, ang: o.ang ?? R(0, TAU), level: o.level || 1, smokeT: R(0, 1) };
+  p.maxHp = p.hp = d.hp * (p.level || 1);
+  if (d.rect) p.col = { t: "r", x: x - d.rect[0] / 2, y: y - d.rect[1] / 2, w: d.rect[0], h: d.rect[1] };
+  else p.col = { t: "c", x, y, r: d.r };
+  props.push(p); gridAdd(p);
+  return p;
+}
+
+// ---------- static collision grid ----------------------------------------------------------
+const GC = 64, GWC = Math.ceil(WW / GC), grid = new Map();
+function gridAdd(o) {
+  const c = o.col, x0 = c.t === "r" ? c.x : c.x - c.r, y0 = c.t === "r" ? c.y : c.y - c.r, x1 = c.t === "r" ? c.x + c.w : c.x + c.r, y1 = c.t === "r" ? c.y + c.h : c.y + c.r;
+  for (let gy = Math.floor(y0 / GC); gy <= Math.floor(y1 / GC); gy++) for (let gx = Math.floor(x0 / GC); gx <= Math.floor(x1 / GC); gx++) {
+    const k = gy * GWC + gx; let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(o);
+  }
+}
+const qset = new Set();
+function gridQuery(x0, y0, x1, y1, out) {
+  out.length = 0; qset.clear();
+  for (let gy = Math.floor(y0 / GC); gy <= Math.floor(y1 / GC); gy++) for (let gx = Math.floor(x0 / GC); gx <= Math.floor(x1 / GC); gx++) {
+    const a = grid.get(gy * GWC + gx); if (!a) continue;
+    for (const o of a) if (!o.dead && !qset.has(o)) { qset.add(o); out.push(o); }
+  }
+  return out;
+}
+const tmpQ = [];
+function pointHit(x, y, pad = 0) {
+  gridQuery(x - pad, y - pad, x + pad, y + pad, tmpQ);
+  for (const o of tmpQ) {
+    const c = o.col;
+    if (c.t === "r") { if (x >= c.x - pad && x <= c.x + c.w + pad && y >= c.y - pad && y <= c.y + c.h + pad) return o; }
+    else if ((x - c.x) ** 2 + (y - c.y) ** 2 <= (c.r + pad) ** 2) return o;
+  }
+  return null;
+}
+function losClear(x0, y0, x1, y1) {
+  const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 10);
+  for (let i = 1; i < n; i++) { const k = i / n; const o = pointHit(lerp(x0, x1, k), lerp(y0, y1, k)); if (o && o.cls === "b") return false; }
+  return true;
+}
+const inSafe = (x, y) => Math.hypot(x - GAR.x, y - GAR.y) < GAR.r;
+
+// =====================================================================================
+// Sprites
+// =====================================================================================
+function cv(w, h) { const c = document.createElement("canvas"); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); const g = c.getContext("2d"); g.imageSmoothingEnabled = false; return [c, g]; }
+function outline(c, col = INK) {   // 1px outline around opaque pixels
+  const g = c.getContext("2d"), im = g.getImageData(0, 0, c.width, c.height), d = im.data, w = c.width, h = c.height;
+  const src = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) src[i] = d[i * 4 + 3] > 0 ? 1 : 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (src[i]) continue;
+    if ((x > 0 && src[i - 1]) || (x < w - 1 && src[i + 1]) || (y > 0 && src[i - w]) || (y < h - 1 && src[i + w])) { d[i * 4] = col[0]; d[i * 4 + 1] = col[1]; d[i * 4 + 2] = col[2]; d[i * 4 + 3] = 255; }
+  }
+  g.putImageData(im, 0, 0);
+}
+function disc(g, cx, cy, r, c) { g.fillStyle = css(c); for (let dy = -r; dy <= r; dy++) { const w = Math.floor(Math.sqrt(r * r - dy * dy + 0.25)); g.fillRect(Math.round(cx - w), Math.round(cy + dy), w * 2 + 1, 1); } }
+const rect = (g, x, y, w, h, c) => { g.fillStyle = css(c); g.fillRect(x, y, w, h); };
+
+// ---------- cars ------------------------------------------------------------------------
+const CARS = {
+  suv:    { name: "الضخمة", w: 12, l: 22, mount: 11, hp: 520, top: 196, acc: 150, turn: 2.7, off: 0.84, mass: 1.35, stats: [3, 5, 3, 3] },
+  gmc:    { name: "الحوض",  w: 12, l: 23, mount: 15, hp: 480, top: 200, acc: 155, turn: 2.75, off: 0.84, mass: 1.3, stats: [3, 4, 3, 3] },
+  jeep:   { name: "الصخرة", w: 12, l: 18, mount: 10, hp: 430, top: 190, acc: 165, turn: 3.0, off: 0.98, mass: 1.1, stats: [3, 4, 4, 5] },
+  pickup: { name: "الشاص",  w: 11, l: 22, mount: 14, hp: 460, top: 206, acc: 160, turn: 2.85, off: 0.92, mass: 1.2, stats: [4, 4, 3, 4] },
+  datsun: { name: "ددسن",   w: 10, l: 19, mount: 12, hp: 340, top: 214, acc: 175, turn: 3.15, off: 0.86, mass: 0.95, stats: [4, 2, 4, 3] },
+  hatch:  { name: "الحبّة",  w: 10, l: 16, mount: 8,  hp: 300, top: 224, acc: 185, turn: 3.35, off: 0.78, mass: 0.85, stats: [5, 2, 5, 2] },
+};
+const CAR_ORDER = ["suv", "gmc", "jeep", "pickup", "datsun", "hatch"];
+const DEF_PAINT = { suv: "#ecebe6", gmc: "#a9b0b8", jeep: "#6f7448", pickup: "#d2bb92", datsun: "#f1eee6", hatch: "#d93a2b" };
+const STRIPE = { suv: "#2b2e34", gmc: "#2b2e34", jeep: "#8a7e60", pickup: "#7a2620", datsun: "#c0302a", hatch: "#f1ece2" };
+
+function drawCarBase(model, paintHex) {
+  const m = CARS[model], paint = hex(paintHex), stripe = hex(STRIPE[model]);
+  const W = 16, L = 26, [c, g] = cv(W, L);
+  const ox = Math.floor((W - m.w) / 2), oy = Math.floor((L - m.l) / 2);
+  const lit = mul(paint, 1.14), dark = mul(paint, 0.72), glass = [70, 98, 116], glassHi = [128, 168, 186], tyre = [24, 22, 26];
+  const bw = m.w, bl = m.l;
+  // wheels first (they peek out at the sides)
+  const fy = oy + 3, ry = oy + bl - 7;
+  for (const y of [fy, ry]) { rect(g, ox - 1, y, 2, 4, tyre); rect(g, ox + bw - 1, y, 2, 4, tyre); }
+  // body
+  rect(g, ox, oy, bw, bl, paint);
+  rect(g, ox, oy, 1, bl, lit); rect(g, ox + bw - 1, oy, 1, bl, dark);
+  // round the front corners on the small cars
+  if (model === "hatch" || model === "datsun") { g.clearRect(ox, oy, 1, 1); g.clearRect(ox + bw - 1, oy, 1, 1); g.clearRect(ox, oy + bl - 1, 1, 1); g.clearRect(ox + bw - 1, oy + bl - 1, 1, 1); }
+  rect(g, ox + 1, oy, 2, 1, [250, 236, 170]); rect(g, ox + bw - 3, oy, 2, 1, [250, 236, 170]);   // headlights
+  rect(g, ox + 1, oy + bl - 1, 2, 1, [200, 40, 32]); rect(g, ox + bw - 3, oy + bl - 1, 2, 1, [200, 40, 32]);  // tail
+  const cab = (y0, y1) => {   // windshield, roof, rear glass
+    rect(g, ox + 1, y0, bw - 2, 2, glass); rect(g, ox + 2, y0, 2, 1, glassHi);
+    rect(g, ox + 1, y0 + 2, bw - 2, Math.max(1, y1 - y0 - 3), lit);
+    rect(g, ox + 1, y1 - 1, bw - 2, 1, glass);
+  };
+  const bed = (y0, y1) => { rect(g, ox + 1, y0, bw - 2, y1 - y0, mul(paint, 0.5)); rect(g, ox + 1, y0, bw - 2, 1, dark); for (let y = y0 + 2; y < y1; y += 2) rect(g, ox + 2, y, bw - 4, 1, mul(paint, 0.42)); };
+  if (model === "suv") { cab(oy + 5, oy + bl - 2); rect(g, ox + 3, oy + 9, 1, 9, stripe); rect(g, ox + bw - 4, oy + 9, 1, 9, stripe); }
+  else if (model === "gmc") { cab(oy + 5, oy + 11); bed(oy + 12, oy + bl - 1); rect(g, ox + 1, oy + 2, bw - 2, 1, stripe); }
+  else if (model === "jeep") {
+    rect(g, ox + 1, oy + 5, bw - 2, 1, glass);
+    rect(g, ox + 1, oy + 6, bw - 2, bl - 8, [52, 46, 42]); rect(g, ox + 2, oy + 8, 3, 3, [96, 74, 56]); rect(g, ox + bw - 5, oy + 8, 3, 3, [96, 74, 56]);
+    rect(g, ox + 1, oy + 11, bw - 2, 1, mul(stripe, 0.9));
+    rect(g, ox + 4, oy + bl - 1, 4, 2, tyre); rect(g, ox + 2, oy + 1, bw - 4, 1, stripe);
+  }
+  else if (model === "pickup") { cab(oy + 5, oy + 11); bed(oy + 12, oy + bl - 1); rect(g, ox + 1, oy + 13, 1, 7, stripe); rect(g, ox + bw - 2, oy + 13, 1, 7, stripe); }
+  else if (model === "datsun") { cab(oy + 4, oy + 9); bed(oy + 10, oy + bl - 1); rect(g, ox + 1, oy + 1, bw - 2, 1, stripe); }
+  else if (model === "hatch") { cab(oy + 4, oy + bl - 1); rect(g, ox + Math.floor(bw / 2) - 1, oy + 1, 2, bl - 3, stripe); rect(g, ox + 1, oy + 4, bw - 2, 2, glass); }
+  outline(c);
+  return c;
+}
+const carCache = new Map();
+const NANG = 32;
+function carSprites(model, paint) {
+  const key = model + paint; let s = carCache.get(key); if (s) return s;
+  const base = drawCarBase(model, paint);
+  const S = 30, K = 4, [big, bg] = cv(S * K, S * K);
+  s = { img: [], sh: [] };
+  for (let i = 0; i < NANG; i++) {
+    bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, S * K, S * K);
+    bg.translate(S * K / 2, S * K / 2); bg.rotate(i / NANG * TAU);
+    bg.drawImage(base, -base.width * K / 2, -base.height * K / 2, base.width * K, base.height * K);
+    bg.setTransform(1, 0, 0, 1, 0, 0);
+    const [c, g] = cv(S, S); g.drawImage(big, K / 2, K / 2, S * K, S * K, 0, 0, S, S);
+    const [sc, sg] = cv(S, S); sg.drawImage(c, 0, 0); sg.globalCompositeOperation = "source-in"; sg.fillStyle = "#000"; sg.fillRect(0, 0, S, S);
+    s.img.push(c); s.sh.push(sc);
+  }
+  carCache.set(key, s);
+  return s;
+}
+
+// ---------- buildings ------------------------------------------------------------------
+function buildingSprite(b) {
+  const w = Math.round(b.w), h = Math.round(b.h), ht = b.ht, [c, g] = cv(w, h + ht), o = b.o, k = b.kind;
+  const roof = o.roof || [200, 190, 170], wall = o.wall || mul(roof, 0.78);
+  const r2 = (x, y, ww, hh, col) => rect(g, Math.round(x), Math.round(y), Math.round(ww), Math.round(hh), col);
+  const tankAt = (x, y) => { disc(g, x, y, 2, [236, 236, 230]); r2(x - 1, y - 1, 1, 1, [255, 255, 255]); r2(x - 2, y + 2, 5, 1, [150, 150, 150]); };
+  const acAt = (x, y) => { r2(x, y, 4, 3, [170, 174, 178]); r2(x + 1, y + 1, 2, 1, [80, 84, 90]); };
+  // wall face
+  if (k !== "canopy") {
+    r2(0, h, w, ht, wall); r2(0, h + ht - 1, w, 1, mul(wall, 0.6)); r2(0, h, w, 1, mul(wall, 0.85));
+    if (k === "tower") {
+      const gl = o.glass;
+      for (let y = h + 2; y < h + ht - 2; y += 4) for (let x = 2; x < w - 2; x += 4) {
+        const lit = hash2(b.id * 7 + x, y) < 0.12; r2(x, y, 2, 2, lit ? [246, 214, 140] : (hash2(x, y + b.id) < 0.5 ? gl : mul(gl, 0.8)));
+      }
+    } else if (k === "warehouse" || k === "workshop") {
+      for (let x = 2; x < w - 2; x += 2) r2(x, h + 1, 1, ht - 2, mul(wall, 0.88));
+      const n = Math.max(1, Math.floor(w / 46));
+      for (let i = 0; i < n; i++) { const dx = (i + 0.5) * w / n - 8; r2(dx, h + ht - 13, 16, 12, [80, 84, 90]); for (let y = h + ht - 12; y < h + ht - 1; y += 2) r2(dx + 1, y, 14, 1, [100, 104, 110]); }
+    } else if (k === "factory") {
+      for (let y = h + 1; y < h + ht - 1; y += 2) for (let x = (y >> 1) % 2 ? 0 : 2; x < w; x += 4) r2(x, y, 3, 1, mul(wall, 0.86));
+      for (let x = 6; x < w - 6; x += 10) r2(x, h + 4, 5, 4, [60, 70, 80]);
+    } else if (k === "shop") {
+      const aw = o.awning || [178, 52, 42];
+      for (let x = 0; x < w; x += 4) { r2(x, h, 2, 3, aw); r2(x + 2, h, 2, 3, [236, 230, 216]); }
+      r2(2, h + 4, w - 4, ht - 5, [86, 120, 140]); r2(Math.floor(w / 2) - 2, h + 4, 4, ht - 5, [60, 50, 46]);
+    } else if (k === "ship") {
+      r2(0, h, w, ht, [120, 34, 30]); r2(0, h + ht - 3, w, 3, [26, 24, 30]);
+    } else if (k === "mud") {
+      for (let x = 4; x < w - 3; x += 9) { r2(x, h + 3, 1, 1, INK); r2(x + 1, h + 2, 1, 1, INK); r2(x + 2, h + 3, 1, 1, INK); }
+      r2(Math.floor(w / 2) - 2, h + ht - 6, 4, 5, [92, 60, 40]);
+    } else if (k === "house" || k === "mosque") {
+      for (let x = 4; x < w - 4; x += 7) r2(x, h + 3, 3, 3, [60, 76, 90]);
+      r2(Math.floor(w / 2) - 2, h + ht - 6, 4, 5, [120, 84, 56]);
+    } else if (k === "garage") {
+      for (let i = 0; i < 3; i++) { const dx = 10 + i * (w - 20) / 3; r2(dx, h + 4, (w - 20) / 3 - 6, ht - 5, [64, 66, 72]); for (let y = h + 5; y < h + ht - 1; y += 2) r2(dx + 1, y, (w - 20) / 3 - 8, 1, [84, 86, 92]); }
+    } else if (k === "pipes") {
+      for (let x = 0; x < w; x += 12) r2(x, h, 2, ht, [90, 94, 100]);
+      g.clearRect(0, h + 2, w, ht - 2); for (let x = 0; x < w; x += 12) r2(x, h, 2, ht, [90, 94, 100]);
+    }
+  } else {
+    r2(0, h, w, 2, [178, 40, 34]); r2(1, h + 2, 2, ht - 2, [150, 150, 156]); r2(w - 3, h + 2, 2, ht - 2, [150, 150, 156]);
+  }
+  // roof
+  r2(0, 0, w, h, roof);
+  r2(0, 0, w, 1, mul(roof, 1.12)); r2(0, 0, 1, h, mul(roof, 1.08)); r2(w - 1, 0, 1, h, mul(roof, 0.8)); r2(0, h - 1, w, 1, mul(roof, 0.82));
+  const rs = (x, y) => hash2(b.id * 13 + x, y * 3 + b.id);
+  if (k === "house" || k === "mud") {
+    if (k === "mud") for (let x = 1; x < w - 1; x += 2) { r2(x, 1, 1, 1, mul(roof, 1.25)); r2(x, h - 2, 1, 1, mul(roof, 1.2)); }
+    else { r2(1, 1, w - 2, 1, mul(roof, 0.9)); }
+    const sx = Math.round(rs(1, 1) * (w - 12)) + 3, sy = Math.round(rs(2, 2) * (h - 12)) + 3;   // stair room
+    r2(sx, sy, 8, 6, mul(roof, 1.06)); r2(sx, sy + 6, 8, 3, mul(wall, 0.85)); r2(sx + 7, sy, 1, 9, mul(roof, 0.7));
+    const nt = 1 + Math.floor(rs(3, 3) * 3);
+    for (let i = 0; i < nt; i++) tankAt(Math.round(4 + rs(i, 5) * (w - 8)), Math.round(4 + rs(5, i) * (h - 8)));
+    if (k === "house") for (let i = 0; i < 2; i++) acAt(Math.round(2 + rs(i, 9) * (w - 8)), Math.round(2 + rs(9, i) * (h - 6)));
+  } else if (k === "tower") {
+    r2(2, 2, w - 4, h - 4, mul(roof, 0.9)); r2(3, 3, w - 6, h - 6, roof);
+    for (let y = 8; y < h - 4; y += 8) r2(3, y, w - 6, 1, mul(roof, 0.95));
+    for (let x = 8; x < w - 4; x += 8) r2(x, 3, 1, h - 6, mul(roof, 0.95));
+    if (w >= 46 && h >= 46 && rs(1, 7) < 0.5) {
+      const cx = Math.floor(w / 2), cy = Math.floor(h / 2); disc(g, cx, cy, 9, [70, 74, 80]); disc(g, cx, cy, 8, [96, 100, 106]);
+      r2(cx - 3, cy - 4, 1, 9, [232, 178, 48]); r2(cx + 3, cy - 4, 1, 9, [232, 178, 48]); r2(cx - 3, cy, 7, 1, [232, 178, 48]);
+    } else {
+      for (let i = 0; i < Math.max(2, Math.floor(w * h / 400)); i++) acAt(Math.round(4 + rs(i, 4) * (w - 10)), Math.round(4 + rs(4, i) * (h - 8)));
+      r2(Math.round(w * 0.6), Math.round(h * 0.25), 9, 7, mul(roof, 0.8)); r2(Math.round(w * 0.6), Math.round(h * 0.25) + 7, 9, 2, mul(wall, 0.7));
+    }
+  } else if (k === "warehouse" || k === "workshop") {
+    for (let y = 2; y < h - 1; y += 3) r2(1, y, w - 2, 1, mul(roof, 0.86));
+    for (let x = 12; x < w - 12; x += 24) r2(x, Math.floor(h / 2) - 3, 8, 6, [150, 200, 220]);
+  } else if (k === "factory") {
+    for (let x = 0; x < w; x += 10) { r2(x, 0, 5, h, mul(roof, 0.9)); r2(x + 4, 0, 1, h, mul(roof, 0.75)); }
+    for (let x = 14; x < w - 8; x += 30) acAt(x, h - 8);
+  } else if (k === "garage") {
+    for (let x = -h; x < w; x += 8) for (let y = 0; y < 5; y++) r2(x + y, h - 5 + y, 4, 1, [232, 150, 40]);
+    r2(0, h - 6, w, 1, INK);
+    for (let x = 10; x < w - 10; x += 22) acAt(x, 6);
+  } else if (k === "mosque") {
+    const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+    const dr = Math.floor(Math.min(w, h) * 0.2);
+    r2(cx - dr - 3, cy - dr - 3, dr * 2 + 7, dr * 2 + 7, mul(roof, 0.9));
+    disc(g, cx, cy, dr + 1, mul([62, 128, 96], 0.7)); disc(g, cx, cy, dr, [62, 128, 96]); disc(g, cx - 2, cy - 2, Math.max(1, dr >> 2), [110, 176, 140]);
+    for (let x = 3; x < w - 3; x += 4) { r2(x, 1, 2, 1, mul(roof, 0.85)); r2(x, h - 2, 2, 1, mul(roof, 0.85)); }
+  } else if (k === "shop") {
+    r2(2, 2, w - 4, 3, o.awning || [178, 52, 42]); tankAt(w - 6, h - 6);
+  } else if (k === "ship") {
+    r2(0, 0, w, h, [92, 30, 28]); r2(2, 2, w - 4, h - 4, [140, 58, 44]);
+    const cols = [[178, 67, 47], [47, 95, 143], [63, 127, 79], [217, 138, 43], [200, 200, 196]];
+    for (let x = 30; x < w - 20; x += 13) for (let y = 4; y < h - 4; y += 6) if (hash2(x, y) < 0.8) { r2(x, y, 12, 5, cols[Math.floor(hash2(y, x) * 5)]); r2(x, y + 4, 12, 1, mul(cols[0], 0.5)); }
+    r2(6, 6, 20, h - 12, [236, 232, 222]); r2(6, h - 8, 20, 2, [70, 98, 116]); r2(18, 10, 4, 4, [200, 40, 32]);
+  } else if (k === "canopy") {
+    r2(0, 0, w, h, [236, 232, 224]); r2(0, 0, w, 2, [178, 40, 34]); r2(0, h - 2, w, 2, [178, 40, 34]);
+  } else if (k === "pipes") {
+    g.clearRect(0, 0, w, h);
+    const pc = [[170, 90, 50], [130, 134, 140], [232, 178, 48], [90, 120, 150]];
+    for (let i = 0; i < 4; i++) { r2(0, 3 + i * 5, w, 3, pc[i]); r2(0, 3 + i * 5, w, 1, mul(pc[i], 1.25)); }
+    for (let x = 0; x < w; x += 12) r2(x, 0, 2, h, [90, 94, 100]);
+  } else if (k === "wall") {
+    r2(0, 0, w, h, mul(wall, 1.12));
+  }
+  if (k !== "pipes" && k !== "canopy") outline2(g, w, h + ht);
+  return c;
+}
+function outline2(g, w, h) { rect(g, 0, 0, w, 1, INK); rect(g, 0, h - 1, w, 1, INK); rect(g, 0, 0, 1, h, INK); rect(g, w - 1, 0, 1, h, INK); }
+
+// ---------- props ------------------------------------------------------------------------
+function propSprite(p) {
+  const t = p.type; let c, g, ax, ay;
+  const r2 = (x, y, w, h, col) => rect(g, Math.round(x), Math.round(y), Math.round(w), Math.round(h), col);
+  if (t === "palm") {
+    [c, g] = cv(17, 26); ax = 8; ay = 25;
+    for (let y = 9; y < 26; y++) r2(7 + (y % 4 === 0 ? 1 : 0), y, 2, 1, y % 3 ? [120, 86, 56] : [96, 66, 44]);
+    const fr = [[70, 116, 52], [92, 140, 62], [56, 92, 42]];
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + p.ang; for (let d = 1; d < 8; d++) r2(8 + Math.cos(a) * d, 8 + Math.sin(a) * d * 0.7 + (d > 4 ? (d - 4) * 0.6 : 0), 2, 1, fr[(i + d) % 3]); }
+    r2(7, 7, 3, 2, [92, 70, 40]);
+  } else if (t === "acacia") {
+    [c, g] = cv(18, 14); ax = 9; ay = 13;
+    r2(8, 6, 2, 8, [92, 66, 46]); r2(6, 8, 2, 1, [92, 66, 46]);
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 18; x++) { const e = ((x - 9) / 9) ** 2 + ((y - 3) / 3.2) ** 2; if (e < 1) r2(x, y, 1, 1, e < 0.4 && hash2(x, y + p.id) < 0.6 ? [104, 112, 58] : (hash2(x + p.id, y) < 0.5 ? [80, 90, 46] : [66, 76, 40])); }
+  } else if (t === "tree") {
+    [c, g] = cv(13, 15); ax = 6; ay = 14;
+    r2(5, 9, 2, 6, [96, 70, 48]); disc(g, 6, 6, 5, [60, 100, 52]); disc(g, 5, 5, 3, [86, 128, 64]); r2(4, 3, 2, 1, [118, 160, 82]);
+  } else if (t === "rock") {
+    [c, g] = cv(14, 10); ax = 7; ay = 8;
+    for (let y = 0; y < 9; y++) for (let x = 0; x < 14; x++) { const e = ((x - 7) / 6.5) ** 2 + ((y - 5) / 4.2) ** 2 + (hash2(x + p.id, y) - 0.5) * 0.35; if (e < 1) r2(x, y, 1, 1, y < 4 && x < 8 ? [168, 146, 122] : e > 0.7 ? [104, 88, 74] : [138, 118, 98]); }
+  } else if (t === "barrel") {
+    [c, g] = cv(6, 8); ax = 3; ay = 5; r2(0, 1, 6, 7, [178, 52, 36]); r2(0, 4, 6, 1, [232, 178, 48]); disc(g, 3, 1, 1, [210, 80, 52]); r2(0, 1, 1, 7, [210, 80, 52]);
+  } else if (t === "crate") {
+    [c, g] = cv(7, 8); ax = 3; ay = 7; r2(0, 0, 7, 8, [168, 120, 70]); r2(0, 0, 7, 3, [196, 150, 96]); r2(1, 4, 5, 1, [120, 84, 50]); r2(3, 3, 1, 5, [120, 84, 50]);
+  } else if (t === "tank") {
+    [c, g] = cv(28, 42); ax = 14; ay = 28;
+    r2(1, 14, 26, 27, [214, 214, 208]); r2(1, 14, 3, 27, [236, 236, 232]); r2(22, 14, 5, 27, [176, 176, 172]); r2(1, 26, 26, 2, [178, 52, 42]);
+    disc(g, 14, 13, 13, [230, 230, 226]); disc(g, 14, 13, 10, [204, 204, 198]); disc(g, 14, 13, 3, [150, 150, 146]);
+  } else if (t === "pump") {
+    [c, g] = cv(5, 10); ax = 2; ay = 9; r2(0, 0, 5, 10, [236, 232, 224]); r2(0, 0, 5, 3, [178, 40, 34]); r2(1, 4, 3, 2, [40, 40, 44]);
+  } else if (t === "container") {
+    const lv = p.level, col = p.o.color, hh = 9 * lv;
+    [c, g] = cv(24, 10 + hh); ax = 12; ay = hh + 5;
+    for (let l = 0; l < lv; l++) {
+      const y = hh - (l + 1) * 9 + 10, cc = mul(col, 1 - l * 0.04);
+      r2(0, y, 24, 9, mul(cc, 0.78)); for (let x = 1; x < 24; x += 2) r2(x, y + 1, 1, 7, mul(cc, 0.68));
+    }
+    r2(0, 0, 24, 10, col); for (let x = 1; x < 24; x += 3) r2(x, 1, 1, 8, mul(col, 0.88)); r2(0, 0, 24, 1, mul(col, 1.18));
+  } else if (t === "wreck") {
+    const base = drawCarBase(pick(CAR_ORDER), "#8a5a3c");
+    [c, g] = cv(30, 30); ax = 15; ay = 15;
+    g.translate(15, 15); g.rotate(p.ang); g.drawImage(base, -8, -13); g.setTransform(1, 0, 0, 1, 0, 0);
+    const im = g.getImageData(0, 0, 30, 30); for (let i = 0; i < im.data.length; i += 4) if (im.data[i + 3]) { const n = hash2(i, p.id); im.data[i] *= 0.7 + n * 0.3; im.data[i + 1] *= 0.55 + n * 0.2; im.data[i + 2] *= 0.45; }
+    g.putImageData(im, 0, 0);
+  } else if (t === "lamp") {
+    [c, g] = cv(6, 22); ax = 1; ay = 21; r2(1, 2, 1, 20, [70, 72, 78]); r2(1, 2, 4, 1, [70, 72, 78]); r2(3, 3, 3, 1, [250, 236, 170]);
+  } else if (t === "bollard") {
+    [c, g] = cv(3, 4); ax = 1; ay = 3; r2(0, 0, 3, 4, [40, 42, 48]); r2(0, 0, 3, 1, [80, 84, 92]);
+  } else if (t === "chimney") {
+    [c, g] = cv(9, 50); ax = 4; ay = 49;
+    for (let y = 2; y < 50; y++) r2(1, y, 7, 1, Math.floor(y / 8) % 2 ? [226, 222, 214] : [178, 52, 42]);
+    for (let y = 2; y < 50; y++) { const lt = Math.floor(y / 8) % 2 ? [244, 242, 236] : [206, 82, 62]; r2(1, y, 1, 1, lt); r2(7, y, 1, 1, mul(lt, 0.75)); }
+    r2(0, 0, 9, 3, [60, 58, 62]);
+  } else if (t === "minaret") {
+    [c, g] = cv(9, 58); ax = 4; ay = 57;
+    r2(2, 8, 5, 50, [226, 214, 190]); r2(2, 8, 1, 50, [240, 232, 214]); r2(6, 8, 1, 50, [196, 182, 156]);
+    r2(0, 22, 9, 3, [210, 196, 170]); r2(1, 4, 7, 4, [62, 128, 96]); r2(3, 1, 3, 3, [62, 128, 96]); r2(4, 0, 1, 1, [232, 178, 48]);
+  } else if (t === "crane") {
+    [c, g] = cv(20, 92); ax = 10; ay = 91;
+    const Y = [232, 178, 42], D = [190, 140, 30];
+    r2(1, 40, 3, 52, Y); r2(16, 40, 3, 52, Y); for (let y = 44; y < 90; y += 8) { r2(4, y, 12, 1, D); }
+    r2(0, 38, 20, 5, Y); r2(6, 0, 8, 40, Y); for (let y = 2; y < 40; y += 4) r2(7, y, 6, 1, D);
+    r2(5, 30, 10, 8, [236, 232, 222]); r2(6, 32, 8, 3, [70, 98, 116]);
+  }
+  if (t !== "lamp" && t !== "crane" && t !== "pipes") outline(c);
+  return { c, ax, ay };
+}
+
+// =====================================================================================
+// Ground chunks (baked pixel art) + decals
+// =====================================================================================
+const chunks = new Map(), chunkDecals = new Map();
+const NCX = WW / CH, NCY = WHPX / CH;
+function bakeChunk(cx, cy) {
+  const [c, g] = cv(CH, CH), im = g.createImageData(CH, CH), d = im.data;
+  const X0 = cx * CH, Y0 = cy * CH;
+  // shadows of standing buildings that reach this chunk
+  const sh = new Uint8Array(CH * CH);
+  for (const b of buildings) {
+    if (b.dead || b.kind === "pipes") continue;
+    const sx = b.ht * 0.75, sy = -b.ht * 0.25;
+    if (b.x + b.w + sx < X0 || b.x > X0 + CH || b.y + b.h < Y0 || b.y + sy > Y0 + CH) continue;
+    const steps = Math.ceil(Math.abs(sx));
+    for (let s = 0; s <= steps; s++) {
+      const k = steps ? s / steps : 0, ox = Math.round(b.x + sx * k) - X0, oy = Math.round(b.y + sy * k) - Y0;
+      const x0 = Math.max(0, ox), y0 = Math.max(0, oy), x1 = Math.min(CH, ox + Math.round(b.w)), y1 = Math.min(CH, oy + Math.round(b.h));
+      for (let y = y0; y < y1; y++) sh.fill(1, y * CH + x0, y * CH + Math.max(x0, x1));
+    }
+  }
+  // road markings lookup
+  const rs = roads.filter(r => r.x * T < X0 + CH && (r.x + r.w) * T > X0 && r.y * T < Y0 + CH && (r.y + r.h) * T > Y0);
+  for (let py = 0; py < CH; py++) for (let px = 0; px < CH; px++) {
+    const wx = X0 + px, wy = Y0 + py, tx = wx >> 3, ty = wy >> 3, t = tAt(tx, ty), bz = bayer(wx, wy);
+    let col;
+    switch (t) {
+      case G.SAND: case G.BEACH: {
+        const n = fbm(wx / 120, wy / 80), n2 = fbm((wx - 6) / 120, (wy - 6) / 80);
+        const ripple = Math.sin(wx * 0.11 + wy * 0.3 + n * 26) * 0.32;
+        let s = 2.3 + (n - n2) * 34 + ripple * 0.8 + (n - 0.5) * 0.9 + (t === G.BEACH ? 1 : 0);
+        col = P.sand[clamp(Math.floor(s + bz - 0.5), 0, 4)];
+        if (hash2(wx, wy) < 0.006) col = P.sand[0];
+        break;
+      }
+      case G.ROAD: col = P.asph[hash2(wx, wy) < 0.08 ? 2 : hash2(wx + 1, wy) < 0.1 ? 0 : 1]; break;
+      case G.TRACK: col = P.dirt[clamp(Math.floor(1 + (fbm(wx / 10, wy / 10) - 0.5) * 3 + bz - 0.5), 0, 2)]; break;
+      case G.WALK: col = (wx % 8 === 0 || wy % 8 === 0) ? P.walk[0] : P.walk[hash2(tx, ty) < 0.5 ? 1 : 2]; break;
+      case G.CONC: col = (wx % 32 === 0 || wy % 32 === 0) ? P.conc[0] : P.conc[clamp(Math.floor(1.4 + (fbm(wx / 30, wy / 30) - 0.5) * 2 + bz - 0.5), 0, 2)]; break;
+      case G.DIRT: col = P.dirt[clamp(Math.floor(1.5 + (fbm(wx / 18, wy / 18) - 0.5) * 3 + bz - 0.5), 0, 2)]; if (hash2(wx, wy) < 0.01) col = P.dirt[0]; break;
+      case G.GRASS: col = P.grass[clamp(Math.floor(1.6 + (fbm(wx / 14, wy / 14) - 0.5) * 4 + bz - 0.5), 0, 3)]; break;
+      case G.WATER: {
+        let near = 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const tt = tAt(tx + dx, ty + dy); if (tt !== G.WATER && tt !== -1) near = 1; }
+        const depth = ty < 56 ? clamp(Math.floor((56 - ty) / 10), 0, 3) : 1;
+        col = P.water[clamp(3 - depth + Math.floor((fbm(wx / 40, wy / 20) - 0.5) * 2 + bz), 0, 3)];
+        if (near && hash2(wx, wy) < 0.35 + 0.3 * bz) col = P.foam;
+        break;
+      }
+      case G.QUAY: col = (ty === 56 && (wy & 7) < 2) ? P.yellow : P.conc[(wy & 7) === 7 ? 0 : 2]; break;
+      case G.YARD: col = P.yard[((wx >> 2) + (wy >> 2)) & 1]; break;
+      case G.APRON: {
+        col = P.apron[hash2(wx, wy) < 0.5 ? 0 : 1];
+        const dd = Math.hypot(wx - GAR.x, wy - GAR.y);
+        if (Math.abs(dd - GAR.r + 6) < 1 && (Math.floor(Math.atan2(wy - GAR.y, wx - GAR.x) * 14) & 1)) col = [110, 190, 120];
+        if (wy > 198 * T && wy < 210 * T && (wx - 166 * T) % 32 < 2 && wx > 166 * T && wx < 190 * T) col = P.white;
+        break;
+      }
+      default: col = P.sand[2];
+    }
+    // markings
+    if (t === G.ROAD && roadCount[ty * WT + tx] === 1) {
+      for (const r of rs) {
+        const rx0 = r.x * T, ry0 = r.y * T, rx1 = (r.x + r.w) * T, ry1 = (r.y + r.h) * T;
+        if (wx < rx0 || wx >= rx1 || wy < ry0 || wy >= ry1) continue;
+        const along = r.dir === "h" ? wx : wy, across = r.dir === "h" ? wy - ry0 : wx - rx0, width = r.dir === "h" ? ry1 - ry0 : rx1 - rx0;
+        const mid = Math.floor(width / 2);
+        if (r.kind === "hw") {
+          if ((across === mid - 1 || across === mid) && (along % 24) < 14) col = P.yellow;
+          if (across === 2 || across === width - 3) col = P.white;
+        } else if ((across === mid) && (along % 16) < 8) col = P.white;
+        break;
+      }
+    }
+    if (sh[py * CH + px]) col = [col[0] * P.shadow[0], col[1] * P.shadow[1], col[2] * P.shadow[2]];
+    const i = (py * CH + px) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+  }
+  // rubble of destroyed buildings
+  for (const b of buildings) {
+    if (!b.dead || b.x > X0 + CH || b.x + b.w < X0 || b.y > Y0 + CH || b.y + b.h < Y0) continue;
+    for (let y = Math.max(0, Math.round(b.y) - Y0); y < Math.min(CH, Math.round(b.y + b.h) - Y0); y++) for (let x = Math.max(0, Math.round(b.x) - X0); x < Math.min(CH, Math.round(b.x + b.w) - X0); x++) {
+      const n = hash2(x + X0 >> 1, y + Y0 >> 1), i = (y * CH + x) * 4;
+      const col = n < 0.25 ? [44, 40, 42] : n < 0.6 ? mul(b.o.roof || [150, 140, 130], 0.55 + n * 0.3) : [96, 88, 84];
+      d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
+    }
+  }
+  g.putImageData(im, 0, 0);
+  const list = chunkDecals.get(cy * NCX + cx); if (list) for (const dc of list) drawDecal(g, dc, X0, Y0);
+  chunks.set(cy * NCX + cx, c);
+  return c;
+}
+function getChunk(cx, cy) { return chunks.get(cy * NCX + cx) || bakeChunk(cx, cy); }
+function drawDecal(g, dc, X0, Y0) {
+  if (dc.k === "skid") { g.fillStyle = dc.c; g.fillRect(Math.round(dc.x - X0), Math.round(dc.y - Y0), 1, 1); }
+  else if (dc.k === "scorch") {
+    for (let y = -dc.r; y <= dc.r; y++) for (let x = -dc.r; x <= dc.r; x++) {
+      const e = (x * x + y * y) / (dc.r * dc.r); if (e > 1 || hash2(x + dc.x, y + dc.y) > 1.15 - e) continue;
+      g.fillStyle = e < 0.3 ? "rgba(20,16,18,.6)" : "rgba(30,24,22,.3)"; g.fillRect(Math.round(dc.x + x - X0), Math.round(dc.y + y - Y0), 1, 1);
+    }
+  }
+}
+function addDecal(dc) {
+  const r = dc.r || 1;
+  for (let cy = Math.floor((dc.y - r) / CH); cy <= Math.floor((dc.y + r) / CH); cy++) for (let cx = Math.floor((dc.x - r) / CH); cx <= Math.floor((dc.x + r) / CH); cx++) {
+    if (cx < 0 || cy < 0 || cx >= NCX || cy >= NCY) continue;
+    const k = cy * NCX + cx; let l = chunkDecals.get(k); if (!l) chunkDecals.set(k, l = []);
+    l.push(dc); if (l.length > 2400) l.splice(0, 400);
+    const ch = chunks.get(k); if (ch) drawDecal(ch.getContext("2d"), dc, cx * CH, cy * CH);
+  }
+}
+function invalidate(x, y, w, h, ht) {
+  for (let cy = Math.floor((y - ht) / CH); cy <= Math.floor((y + h) / CH); cy++) for (let cx = Math.floor(x / CH); cx <= Math.floor((x + w + ht) / CH); cx++) chunks.delete(cy * NCX + cx);
+}
+
+// =====================================================================================
+// Cars, physics, weapons
+// =====================================================================================
+const cars = [];
+const BOT_NAMES = ["فهد", "ذيب", "صقر", "نمر", "شاهين", "عقاب", "برق", "رعد", "سهم", "زلزال", "جمر", "ليث"];
+function makeCar(model, paint, x, y, a, isPlayer, name) {
+  const m = CARS[model];
+  const car = { model, paint, m, spr: carSprites(model, paint), x, y, a, vx: 0, vy: 0, hp: m.hp, maxHp: m.hp, alive: true, isPlayer, name,
+    r: m.l > 20 ? 8 : 7, steer: 0, throttle: 0, drift: false, turretA: a, mgCd: 0, mgHeat: 0, mgLock: false, cnCd: 0, wantMg: false, wantCn: false,
+    target: null, lastHit: -9, lastAttacker: null, deadT: 0, ai: isPlayer ? null : { node: null, prev: null, stuck: 0, rev: 0, burst: 0, aimErr: 0, aimT: 0, think: 0, mode: "patrol" }, speed: 0, kills: 0, smokeT: 0, ramCd: 0 };
+  cars.push(car);
+  return car;
+}
+const fwdOf = a => [Math.sin(a), -Math.cos(a)];
+
+function stepCar(c, dt) {
+  const m = c.m, [fx, fy] = fwdOf(c.a), rx = -fy, ry = fx;
+  let vf = c.vx * fx + c.vy * fy, vl = c.vx * rx + c.vy * ry;
+  const t = tileAtPx(c.x, c.y), paved = t === G.ROAD || t === G.WALK || t === G.CONC || t === G.QUAY || t === G.APRON || t === G.YARD;
+  const surf = paved ? 1 : m.off, top = m.top * surf;
+  if (c.throttle > 0.05) { if (vf < 0) vf += 340 * c.throttle * dt; else if (vf < top * c.throttle) vf += m.acc * c.throttle * dt; }
+  else if (c.throttle < -0.05) { if (vf > 4) vf -= 340 * -c.throttle * dt; else if (vf > -top * 0.42) vf -= m.acc * 0.7 * -c.throttle * dt; }
+  else vf -= Math.sign(vf) * Math.min(Math.abs(vf), 70 * dt);
+  vf -= vf * (paved ? 0.12 : 0.45) * dt;
+  if (vf > top) vf = lerp(vf, top, 2 * dt);
+  const grip = c.drift ? 1.5 : (paved ? 9 : 5.5);
+  vl *= Math.exp(-grip * dt);
+  if (c.drift) vf -= vf * 0.25 * dt;
+  const sp = Math.abs(vf), steerF = clamp(sp / 60, 0, 1) * (1 - clamp((sp - 150) / 300, 0, 0.3));
+  c.a = wrapA(c.a + c.steer * m.turn * steerF * Math.sign(vf || 1) * (c.drift ? 1.35 : 1) * dt);
+  c.vx = fx * vf + rx * vl; c.vy = fy * vf + ry * vl;
+  c.x += c.vx * dt; c.y += c.vy * dt;
+  c.speed = vf;
+  // skid marks + dust
+  const slip = Math.abs(vl);
+  if ((slip > 45 || (c.drift && sp > 40)) && onScreenish(c.x, c.y)) {
+    const [bx, by] = [c.x - fx * (m.l / 2 - 3), c.y - fy * (m.l / 2 - 3)];
+    for (const s of [-1, 1]) addDecal({ k: "skid", x: bx + rx * s * (m.w / 2 - 1), y: by + ry * s * (m.w / 2 - 1), c: paved ? "rgba(18,16,20,.45)" : "rgba(120,80,50,.45)" });
+    if (!paved && rnd() < 0.6) dust(bx, by, c.vx * 0.1, c.vy * 0.1);
+  } else if (!paved && sp > 90 && rnd() < 0.25 && onScreenish(c.x, c.y)) dust(c.x - fx * m.l / 2, c.y - fy * m.l / 2, 0, 0);
+  collideStatic(c);
+}
+const near = [];
+function collideStatic(c) {
+  const r = c.r;
+  gridQuery(c.x - r - 2, c.y - r - 2, c.x + r + 2, c.y + r + 2, near);
+  for (const o of near) {
+    const col = o.col; let nx, ny, pen;
+    if (col.t === "r") {
+      const qx = clamp(c.x, col.x, col.x + col.w), qy = clamp(c.y, col.y, col.y + col.h);
+      let dx = c.x - qx, dy = c.y - qy, d = Math.hypot(dx, dy);
+      if (d >= r) continue;
+      if (d < 0.001) { // centre inside: push out the shortest way
+        const l = c.x - col.x, rr = col.x + col.w - c.x, tt = c.y - col.y, bb = col.y + col.h - c.y, m = Math.min(l, rr, tt, bb);
+        if (m === l) { nx = -1; ny = 0; pen = l + r; } else if (m === rr) { nx = 1; ny = 0; pen = rr + r; } else if (m === tt) { nx = 0; ny = -1; pen = tt + r; } else { nx = 0; ny = 1; pen = bb + r; }
+      } else { nx = dx / d; ny = dy / d; pen = r - d; }
+    } else {
+      const dx = c.x - col.x, dy = c.y - col.y, d = Math.hypot(dx, dy); if (d >= r + col.r) continue;
+      nx = d ? dx / d : 1; ny = d ? dy / d : 0; pen = r + col.r - d;
+    }
+    const vn = c.vx * nx + c.vy * ny;
+    // small props snap off when rammed
+    if (o.cls === "p" && o.ram && Math.hypot(c.vx, c.vy) > 38) { damageObj(o, 999, c, c.x, c.y); c.vx *= 0.86; c.vy *= 0.86; continue; }
+    c.x += nx * pen; c.y += ny * pen;
+    if (vn < 0) {
+      c.vx -= 1.25 * vn * nx; c.vy -= 1.25 * vn * ny;
+      c.vx *= 0.9; c.vy *= 0.9;
+      if (-vn > 110 && c.ramCd <= 0) { damageCar(c, (-vn - 110) * 0.18, null); c.ramCd = 0.3; if (onScreenish(c.x, c.y)) { sparks(c.x - nx * r, c.y - ny * r, 6); sfx("thud", Math.min(1, -vn / 250)); } }
+    }
+  }
+  // water and the world's edge
+  const tx0 = Math.floor((c.x - r) / T), tx1 = Math.floor((c.x + r) / T), ty0 = Math.floor((c.y - r) / T), ty1 = Math.floor((c.y + r) / T);
+  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+    if (!solidTile(tAt(tx, ty))) continue;
+    const qx = clamp(c.x, tx * T, tx * T + T), qy = clamp(c.y, ty * T, ty * T + T), dx = c.x - qx, dy = c.y - qy, d = Math.hypot(dx, dy);
+    if (d >= r || d < 0.001) continue;
+    const nx = dx / d, ny = dy / d; c.x += nx * (r - d); c.y += ny * (r - d);
+    const vn = c.vx * nx + c.vy * ny; if (vn < 0) { c.vx -= 1.2 * vn * nx; c.vy -= 1.2 * vn * ny; }
+  }
+  c.x = clamp(c.x, r, WW - r); c.y = clamp(c.y, r, WHPX - r);
+}
+function collideCars() {
+  for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) {
+    const a = cars[i], b = cars[j]; if (!a.alive || !b.alive) continue;
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r;
+    if (d >= min || d < 0.001) continue;
+    const nx = dx / d, ny = dy / d, pen = min - d, ma = a.m.mass, mb = b.m.mass;
+    a.x -= nx * pen * mb / (ma + mb); a.y -= ny * pen * mb / (ma + mb); b.x += nx * pen * ma / (ma + mb); b.y += ny * pen * ma / (ma + mb);
+    const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (rel < 0) {
+      const j2 = -(1.3) * rel / (1 / ma + 1 / mb);
+      a.vx -= j2 / ma * nx; a.vy -= j2 / ma * ny; b.vx += j2 / mb * nx; b.vy += j2 / mb * ny;
+      if (-rel > 70) { damageCar(a, (-rel - 70) * 0.22 * mb / ma, b); damageCar(b, (-rel - 70) * 0.22 * ma / mb, a); if (onScreenish(a.x, a.y)) { sparks(a.x + nx * a.r, a.y + ny * a.r, 8); sfx("thud", 1); shake(3); } }
+    }
+  }
+}
+
+// ---------- weapons ---------------------------------------------------------------------
+const shots = [];
+const MG = { cd: 0.085, speed: 560, dmg: 7, heat: 0.052, life: 0.48 }, CN = { cd: 1.6, speed: 310, dmg: 45, splash: 30, sdmg: 75, life: 0.78 };
+function muzzle(c, len) { const [fx, fy] = fwdOf(c.a), m = c.m, mo = m.l / 2 - m.mount - 1; const bx = c.x + fx * mo, by = c.y + fy * mo, [tx, ty] = fwdOf(c.turretA); return [bx + tx * len, by + ty * len, bx, by]; }
+function fireMg(c) {
+  if (c.mgCd > 0 || c.mgLock || inSafe(c.x, c.y)) return;
+  c.mgCd = MG.cd; c.mgHeat += MG.heat; if (c.mgHeat >= 1) { c.mgHeat = 1; c.mgLock = true; }
+  const [mx, my] = muzzle(c, 8), a = c.turretA + R(-0.035, 0.035), [dx, dy] = fwdOf(a);
+  shots.push({ k: "mg", x: mx, y: my, vx: dx * MG.speed + c.vx, vy: dy * MG.speed + c.vy, life: MG.life, owner: c, dmg: c.isPlayer ? MG.dmg : MG.dmg * 0.7 });
+  if (onScreenish(mx, my)) { flash(mx, my, 1); if (c.isPlayer || rnd() < 0.4) sfx("mg"); }
+}
+function fireCannon(c) {
+  if (c.cnCd > 0 || inSafe(c.x, c.y)) return;
+  c.cnCd = CN.cd;
+  const [mx, my] = muzzle(c, 9), [dx, dy] = fwdOf(c.turretA);
+  shots.push({ k: "cn", x: mx, y: my, vx: dx * CN.speed + c.vx * 0.5, vy: dy * CN.speed + c.vy * 0.5, life: CN.life, owner: c, dmg: c.isPlayer ? CN.dmg : CN.dmg * 0.75 });
+  c.vx -= dx * 22; c.vy -= dy * 22;
+  if (onScreenish(mx, my)) { flash(mx, my, 2.5); sfx("cannon"); if (c.isPlayer) shake(2.5); }
+}
+function stepShots(dt) {
+  for (let i = shots.length - 1; i >= 0; i--) {
+    const s = shots[i]; s.life -= dt;
+    const n = Math.ceil(Math.hypot(s.vx, s.vy) * dt / 4); let hit = false;
+    for (let k = 0; k < n && !hit; k++) {
+      s.x += s.vx * dt / n; s.y += s.vy * dt / n;
+      for (const c of cars) if (c.alive && c !== s.owner && (s.x - c.x) ** 2 + (s.y - c.y) ** 2 < (c.r + 1) ** 2) { hit = true; if (s.k === "mg") { damageCar(c, s.dmg, s.owner); sparks(s.x, s.y, 3); } break; }
+      if (!hit) { const o = pointHit(s.x, s.y, 0.5); if (o && !(o.cls === "p" && (o.type === "bollard" || o.type === "lamp") && s.k === "mg" && rnd() < 0.5)) { hit = true; if (s.k === "mg") { damageObj(o, s.dmg, s.owner, s.x, s.y); sparks(s.x, s.y, 2); } } }
+    }
+    if (hit || s.life <= 0) {
+      if (s.k === "cn") explode(s.x, s.y, CN.splash, CN.sdmg, s.owner, s.dmg);
+      shots.splice(i, 1);
+    }
+  }
+}
+function explode(x, y, radius, dmg, owner, direct = 0) {
+  boomFx(x, y, radius);
+  addDecal({ k: "scorch", x: Math.round(x), y: Math.round(y), r: Math.round(clamp(radius * 0.28, 3, 12)) });
+  for (const c of cars) if (c.alive) {
+    const d = Math.hypot(c.x - x, c.y - y) - c.r; if (d > radius) continue;
+    const k = 1 - clamp(d / radius, 0, 1); damageCar(c, dmg * (0.3 + 0.7 * k) + (d < 2 ? direct : 0), owner);
+    const nx = (c.x - x) / (d + c.r + 0.1), ny = (c.y - y) / (d + c.r + 0.1); c.vx += nx * 90 * k / c.m.mass; c.vy += ny * 90 * k / c.m.mass;
+  }
+  const hitList = gridQuery(x - radius, y - radius, x + radius, y + radius, []);
+  for (const o of hitList) {
+    const col = o.col; let d;
+    if (col.t === "r") d = Math.hypot(x - clamp(x, col.x, col.x + col.w), y - clamp(y, col.y, col.y + col.h)); else d = Math.max(0, Math.hypot(x - col.x, y - col.y) - col.r);
+    if (d > radius) continue;
+    const k = 1 - d / radius; damageObj(o, dmg * (0.35 + 0.65 * k) + (d < 2 ? direct : 0), owner, x, y);
+  }
+  const dd = cam ? Math.hypot(x - cam.x, y - cam.y) : 999;
+  if (dd < 260) { shake(clamp(radius / 6, 2, 9) * (1 - dd / 300)); sfx("boom", clamp(radius / 60, 0.4, 1) * (1 - dd / 320)); }
+}
+function damageCar(c, dmg, attacker) {
+  if (!c.alive || dmg <= 0 || inSafe(c.x, c.y)) return;
+  c.hp -= dmg; c.lastHit = now;
+  if (attacker && attacker !== c) c.lastAttacker = attacker;
+  if (c.isPlayer && dmg > 4) shake(1.2);
+  if (c.hp <= 0) wreckCar(c, attacker && attacker !== c ? attacker : c.lastAttacker);
+}
+function wreckCar(c, by) {
+  c.alive = false; c.hp = 0; c.deadT = 0;
+  explode(c.x, c.y, 34, 40, by);
+  for (let i = 0; i < 18; i++) debris(c.x, c.y, hex(c.paint));
+  props.push(Object.assign(addPropWreck(c), {}));
+  if (by && by.alive !== undefined) { by.kills++; feed(by === player ? `دمّرت ${c.name}` : c === player ? `${by.name} دمّرك` : `${by.name} دمّر ${c.name}`); }
+  if (c === player) setTimeout(() => showDead(by), 900);
+}
+function addPropWreck(c) {   // the burnt shell stays a while
+  const p = { id: nextId++, cls: "p", type: "shell", x: c.x, y: c.y, o: {}, dead: false, ram: false, boom: null, hp: 60, maxHp: 60, destructible: true, ang: c.a, level: 1, smokeT: 0,
+    col: { t: "c", x: c.x, y: c.y, r: c.r - 1 }, born: now, model: c.model };
+  const base = drawCarBase(c.model, "#3a2e2a"), [cc, g] = cv(30, 30); g.translate(15, 15); g.rotate(c.a); g.drawImage(base, -8, -13);
+  p.sprite = { c: cc, ax: 15, ay: 15 };
+  gridAdd(p); props.splice(props.length, 0); return p;
+}
+function damageObj(o, dmg, attacker, x, y) {
+  if (o.dead || !o.destructible || dmg <= 0) return;
+  if (o.cls === "b" && o.o.safe) return;
+  o.hp -= dmg;
+  if (o.cls === "b" && onScreenish(x, y) && rnd() < 0.5) chips(x, y, o.o.roof || [150, 140, 130]);
+  if (o.hp <= 0) destroyObj(o, attacker);
+}
+function destroyObj(o, by) {
+  o.dead = true; o.deadAt = now;
+  if (o.cls === "p") {
+    const big = o.type === "container" || o.type === "tank" || o.type === "rock";
+    const n = big ? 16 : 7, base = o.type === "container" ? o.o.color : o.type === "rock" ? [138, 118, 98] : o.type === "palm" || o.type === "acacia" || o.type === "tree" ? [80, 110, 52] : o.type === "barrel" ? [178, 52, 36] : [160, 130, 90];
+    for (let i = 0; i < n; i++) debris(o.x, o.y, base);
+    if (o.boom) setTimeout(() => explode(o.x, o.y - 2, o.boom[0], o.boom[1], by), 60 + rnd() * 120);
+    else if (onScreenish(o.x, o.y)) { smokePuff(o.x, o.y, 4); sfx("crack"); }
+    if (o.type === "shell") o.gone = true;
+  } else {
+    const n = Math.max(2, Math.min(7, Math.round(o.w * o.h / 2400)));
+    for (let i = 0; i < n; i++) setTimeout(() => explode(o.x + R(0.15, 0.85) * o.w, o.y + R(0.15, 0.85) * o.h, 22 + rnd() * 16, 25, by), i * 110);
+    for (let i = 0; i < 30; i++) debris(o.x + R(0, o.w), o.y + R(0, o.h), o.o.roof || [150, 140, 130]);
+    invalidate(o.x, o.y, o.w, o.h, o.ht);
+    if (by === player) feed("هدمت مبنى");
+  }
+}
+function respawnWorld(dt) {
+  // broken things come back after a while, when nobody is looking
+  for (const o of props) if (o.dead && !o.gone && o.destructible && now - o.deadAt > 120 && !onScreenish(o.x, o.y, 60)) { o.dead = false; o.hp = o.maxHp; }
+  for (const b of buildings) if (b.dead && now - b.deadAt > 150 && !onScreenish(b.x + b.w / 2, b.y + b.h / 2, 160)) {
+    let blocked = false; for (const c of cars) if (c.alive && c.x > b.x - 10 && c.x < b.x + b.w + 10 && c.y > b.y - 10 && c.y < b.y + b.h + 10) blocked = true;
+    if (!blocked) { b.dead = false; b.hp = b.maxHp; invalidate(b.x, b.y, b.w, b.h, b.ht); }
+  }
+  for (let i = props.length - 1; i >= 0; i--) { const p = props[i]; if (p.type === "shell" && (p.gone || now - p.born > 45)) { p.dead = true; props.splice(i, 1); } }
+}
+
+// =====================================================================================
+// AI
+// =====================================================================================
+function blockedAt(x, y) { if (solidTile(tileAtPx(x, y))) return true; const o = pointHit(x, y, 2); return !!(o && !(o.cls === "p" && o.ram)); }
+function steerToward(c, tx, ty) {
+  const want = Math.atan2(tx - c.x, -(ty - c.y)), diff = wrapA(want - c.a);
+  return [clamp(diff * 2.4, -1, 1), diff];
+}
+function pickTarget(c, range) {
+  let best = null, bs = 1e9;
+  for (const o of cars) {
+    if (o === c || !o.alive || inSafe(o.x, o.y)) continue;
+    const d = Math.hypot(o.x - c.x, o.y - c.y); if (d > range) continue;
+    const ang = Math.abs(wrapA(Math.atan2(o.x - c.x, -(o.y - c.y)) - c.a));
+    const s = d * (1 + 0.5 * ang / Math.PI) * (o.isPlayer && !c.isPlayer ? 0.85 : 1);
+    if (s < bs && losClear(c.x, c.y, o.x, o.y)) { bs = s; best = o; }
+  }
+  return best;
+}
+function aiThink(c, dt) {
+  const ai = c.ai;
+  ai.think -= dt;
+  if (ai.think <= 0) { ai.think = 0.35 + rnd() * 0.2; c.target = c.hp < c.maxHp * 0.22 && rnd() < 0.5 ? null : pickTarget(c, 300); }
+  let steer = 0, thr = 0.75, tgt = c.target;
+  if (tgt && (!tgt.alive || inSafe(tgt.x, tgt.y))) tgt = c.target = null;
+  if (tgt) {
+    const d = Math.hypot(tgt.x - c.x, tgt.y - c.y);
+    if (d > 130) { [steer] = steerToward(c, tgt.x + tgt.vx * 0.5, tgt.y + tgt.vy * 0.5); thr = 1; }
+    else { const a = Math.atan2(c.y - tgt.y, c.x - tgt.x) + 0.9; [steer] = steerToward(c, tgt.x + Math.cos(a) * 95, tgt.y + Math.sin(a) * 95); thr = 0.85; }
+    // turret
+    ai.aimT -= dt; if (ai.aimT <= 0) { ai.aimT = 0.5; ai.aimErr = R(-0.09, 0.09); }
+    const tt = d / MG.speed, want = Math.atan2(tgt.x + tgt.vx * tt - c.x, -(tgt.y + tgt.vy * tt - c.y)) + ai.aimErr;
+    c.turretA = wrapA(c.turretA + clamp(wrapA(want - c.turretA), -4 * dt, 4 * dt));
+    const aligned = Math.abs(wrapA(want - c.turretA)) < 0.16;
+    ai.burst -= dt; if (ai.burst < -0.55) ai.burst = R(0.5, 1.1);
+    c.wantMg = aligned && d < 230 && ai.burst > 0 && c.mgHeat < 0.85;
+    c.wantCn = aligned && d > 50 && d < 210 && rnd() < 0.04;
+    ai.mode = "fight";
+  } else {
+    c.wantMg = c.wantCn = false;
+    c.turretA = wrapA(c.turretA + clamp(wrapA(c.a - c.turretA), -3 * dt, 3 * dt));
+    if (!ai.node || Math.hypot(ai.node.x - c.x, ai.node.y - c.y) > 400) { ai.node = nearestNode(c.x, c.y); ai.prev = null; }
+    if (Math.hypot(ai.node.x - c.x, ai.node.y - c.y) < 22) {
+      const opts = ai.node.n.filter(n => n !== ai.prev && !inSafe(n.x, n.y)); const nx = opts.length ? pick(opts) : pick(ai.node.n);
+      ai.prev = ai.node; ai.node = nx;
+    }
+    [steer] = steerToward(c, ai.node.x, ai.node.y); thr = 0.7; ai.mode = "patrol";
+  }
+  // keep out of the garage zone
+  const gd = Math.hypot(c.x - GAR.x, c.y - GAR.y);
+  if (gd < GAR.r + 30) { [steer] = steerToward(c, c.x + (c.x - GAR.x), c.y + (c.y - GAR.y)); thr = 1; }
+  // feelers
+  const look = 22 + Math.abs(c.speed) * 0.3, [fx, fy] = fwdOf(c.a);
+  const fl = fwdOf(c.a - 0.5), fr = fwdOf(c.a + 0.5);
+  const bC = blockedAt(c.x + fx * look, c.y + fy * look), bL = blockedAt(c.x + fl[0] * look * 0.8, c.y + fl[1] * look * 0.8), bR = blockedAt(c.x + fr[0] * look * 0.8, c.y + fr[1] * look * 0.8);
+  if (bC || bL || bR) { if (bL && !bR) steer = 1; else if (bR && !bL) steer = -1; else if (bC) steer = steer >= 0 ? 1 : -1; if (bC) thr = Math.min(thr, 0.45); }
+  // stuck → back up
+  if (ai.rev > 0) { ai.rev -= dt; c.throttle = -0.8; c.steer = -ai.revSteer; c.drift = false; return; }
+  if (Math.abs(c.speed) < 14 && thr > 0.3) { ai.stuck += dt; if (ai.stuck > 1.1) { ai.stuck = 0; ai.rev = 0.9; ai.revSteer = steer || 1; } } else ai.stuck = 0;
+  c.steer = steer; c.throttle = thr; c.drift = !!tgt && Math.abs(steer) > 0.95 && Math.abs(c.speed) > 120 && rnd() < 0.3;
+}
+function spawnBot() {
+  let n = null;
+  for (let tries = 0; tries < 40; tries++) {
+    const cand = pick(nodes);
+    if (inSafe(cand.x, cand.y) || Math.hypot(cand.x - GAR.x, cand.y - GAR.y) < GAR.r + 60) continue;
+    if (player && player.alive && Math.hypot(cand.x - player.x, cand.y - player.y) < 420) continue;
+    n = cand; break;
+  }
+  if (!n) n = pick(nodes);
+  const used = new Set(cars.filter(c => c.alive).map(c => c.name));
+  const name = pick(BOT_NAMES.filter(x => !used.has(x))) || "بوت";
+  const b = makeCar(pick(CAR_ORDER), pick(PAINTS), n.x, n.y, R(0, TAU), false, name);
+  b.ai.node = n;
+  return b;
+}
+
+// =====================================================================================
+// Particles & effects
+// =====================================================================================
+const parts = [];
+function part(x, y, vx, vy, life, col, size = 1, kind = "d", z = 0, vz = 0) { if (parts.length > 700) parts.shift(); parts.push({ x, y, vx, vy, life, max: life, col, size, kind, z, vz }); }
+function sparks(x, y, n) { for (let i = 0; i < n; i++) { const a = R(0, TAU), s = R(40, 140); part(x, y, Math.cos(a) * s, Math.sin(a) * s, R(0.1, 0.25), pick([[255, 230, 140], [255, 180, 80], [255, 255, 220]])); } }
+function chips(x, y, col) { for (let i = 0; i < 3; i++) { const a = R(0, TAU), s = R(20, 60); part(x, y, Math.cos(a) * s, Math.sin(a) * s, R(0.3, 0.6), mul(col, R(0.6, 1)), 1, "deb", 2, R(20, 50)); } }
+function debris(x, y, col) { const a = R(0, TAU), s = R(30, 120); part(x, y, Math.cos(a) * s, Math.sin(a) * s, R(0.6, 1.4), mul(col, R(0.55, 1.05)), rnd() < 0.3 ? 2 : 1, "deb", R(2, 8), R(40, 110)); }
+function dust(x, y, vx, vy) { part(x + R(-2, 2), y + R(-2, 2), vx + R(-10, 10), vy + R(-10, 10), R(0.4, 0.8), pick(P.sand.slice(2)), 2, "dust"); }
+function smokePuff(x, y, n, dark) { for (let i = 0; i < n; i++) part(x + R(-3, 3), y + R(-3, 3), R(-8, 8), R(-8, 8), R(0.8, 1.6), dark ? [46, 40, 42] : [110, 104, 104], 2, "smoke", R(0, 6), R(10, 22)); }
+function flash(x, y, s) { part(x, y, 0, 0, 0.05 * s, [255, 240, 180], Math.round(2 * s), "flash"); }
+const booms = [];
+function boomFx(x, y, r) { if (!onScreenish(x, y, 60)) return; booms.push({ x, y, r, t: 0, life: 0.42 + r / 160 }); for (let i = 0; i < r / 2; i++) debris(x, y, pick([[60, 50, 46], [120, 96, 70], [200, 120, 60]])); smokePuff(x, y, Math.round(r / 5), true); }
+function stepParts(dt) {
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.kind === "deb") { p.vz -= 260 * dt; p.z += p.vz * dt; if (p.z < 0) { p.z = 0; p.vz *= -0.3; p.vx *= 0.6; p.vy *= 0.6; } }
+    else if (p.kind === "smoke") { p.z += p.vz * dt; p.vx *= 0.98; p.vy *= 0.98; }
+    else { p.vx *= 0.92; p.vy *= 0.92; }
+  }
+  for (let i = booms.length - 1; i >= 0; i--) { booms[i].t += dt; if (booms[i].t > booms[i].life) booms.splice(i, 1); }
+}
+let shakeA = 0; const shake = a => { shakeA = Math.min(10, Math.max(shakeA, a)); };
+
+// =====================================================================================
+// Rendering
+// =====================================================================================
+const screen = document.getElementById("screen"), sctx = screen.getContext("2d");
+let low, lctx, VW = 320, VH = 180, SCALE = 3, cam = { x: GAR.x, y: GAR.y }, now = 0;
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  screen.width = w; screen.height = h;
+  SCALE = Math.max(2, Math.round(Math.min(w, h) / 200));
+  VW = Math.ceil(w / SCALE); VH = Math.ceil(h / SCALE);
+  [low, lctx] = cv(VW, VH);
+  sctx.imageSmoothingEnabled = false;
+}
+const onScreenish = (x, y, pad = 30) => Math.abs(x - cam.x) < VW / 2 + pad && Math.abs(y - cam.y) < VH / 2 + pad;
+const drawList = [];
+function render() {
+  const g = lctx;
+  const sx = Math.round(cam.x - VW / 2 + (shakeA ? R(-shakeA, shakeA) : 0)), sy = Math.round(cam.y - VH / 2 + (shakeA ? R(-shakeA, shakeA) : 0));
+  g.fillStyle = css(P.water[0]); g.fillRect(0, 0, VW, VH);
+  for (let cy = Math.floor(sy / CH); cy <= Math.floor((sy + VH) / CH); cy++) for (let cx = Math.floor(sx / CH); cx <= Math.floor((sx + VW) / CH); cx++) {
+    if (cx < 0 || cy < 0 || cx >= NCX || cy >= NCY) continue;
+    g.drawImage(getChunk(cx, cy), cx * CH - sx, cy * CH - sy);
+  }
+  // water glints
+  for (let i = 0; i < 70; i++) {
+    const gx = sx + Math.floor(hash2(i, Math.floor(now * 1.5)) * VW), gy = sy + Math.floor(hash2(i + 99, Math.floor(now * 1.5)) * VH);
+    if (tileAtPx(gx, gy) === G.WATER) { g.fillStyle = "rgba(200,232,236,.8)"; g.fillRect(gx - sx, gy - sy, 2, 1); }
+  }
+  // gather visible objects
+  drawList.length = 0;
+  for (const b of buildings) if (!b.dead && b.x - sx < VW && b.x + b.w - sx > 0 && b.y - b.ht - sy < VH && b.y + b.h - sy > -4) drawList.push(b);
+  for (const p of props) if (!p.dead && Math.abs(p.x - cam.x) < VW / 2 + 40 && p.y - sy > -10 && p.y - sy < VH + 100) drawList.push(p);
+  for (const c of cars) if (c.alive && onScreenish(c.x, c.y)) drawList.push(c);
+  // soft shadows of props and cars
+  g.fillStyle = "rgba(10,6,20,.28)";
+  for (const o of drawList) {
+    if (o.cls === "p") { const r = o.col.t === "c" ? Math.max(2, o.col.r) : 0; if (o.col.t === "r") g.fillRect(Math.round(o.col.x - sx + 3), Math.round(o.col.y - sy - 2), o.col.w, o.col.h); else if (o.type === "palm" || o.type === "acacia" || o.type === "tree") g.fillRect(Math.round(o.x - sx + 2), Math.round(o.y - sy - 5), 9, 4); else g.fillRect(Math.round(o.x - sx - r + 2), Math.round(o.y - sy - r / 2), r * 2, r); }
+  }
+  for (const o of drawList) if (o.cls === undefined) { const i = angIndex(o.a); g.globalAlpha = 0.32; g.drawImage(o.spr.sh[i], Math.round(o.x - sx - 15 + 3), Math.round(o.y - sy - 15 + 2)); g.globalAlpha = 1; }
+  drawList.sort((a, b) => baseY(a) - baseY(b));
+  for (const o of drawList) {
+    if (o.cls === "b") { if (!o.sprite) o.sprite = buildingSprite(o); g.drawImage(o.sprite, Math.round(o.x - sx), Math.round(o.y - o.ht - sy)); if (o.hp < o.maxHp * 0.5) { g.fillStyle = "rgba(30,20,20,.25)"; g.fillRect(Math.round(o.x - sx), Math.round(o.y - o.ht - sy), Math.round(o.w), Math.round(o.h)); } }
+    else if (o.cls === "p") { if (!o.sprite) o.sprite = propSprite(o); g.drawImage(o.sprite.c, Math.round(o.x - sx - o.sprite.ax), Math.round(o.y - sy - o.sprite.ay)); }
+    else drawCar(g, o, sx, sy);
+  }
+  // shots
+  for (const s of shots) {
+    const x = Math.round(s.x - sx), y = Math.round(s.y - sy);
+    if (s.k === "mg") { const k = 0.012; g.strokeStyle = "rgba(255,226,140,.95)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 0.5, y + 0.5); g.lineTo(Math.round(x - s.vx * k) + 0.5, Math.round(y - s.vy * k) + 0.5); g.stroke(); }
+    else { g.fillStyle = "#ffb04a"; g.fillRect(x - 1, y - 1, 3, 3); g.fillStyle = "#fff4c8"; g.fillRect(x, y, 1, 1); }
+  }
+  // explosions
+  for (const b of booms) {
+    const k = b.t / b.life, r = Math.round(b.r * (0.35 + 0.65 * Math.min(1, k * 2.2))), x = Math.round(b.x - sx), y = Math.round(b.y - sy);
+    if (k < 0.75) {
+      const rings = [[255, 250, 220], [255, 214, 110], [240, 130, 50], [180, 60, 36]];
+      for (let i = 3; i >= 0; i--) { const rr = Math.round(r * (1 - i * 0.2) * (1 - k * 0.5)); if (rr > 0) ditherDisc(g, x, y, rr, rings[3 - i], k + i * 0.1); }
+    } else ditherDisc(g, x, y, Math.round(r * 0.9), [60, 50, 50], (k - 0.75) * 4);
+  }
+  // particles
+  for (const p of parts) {
+    const x = Math.round(p.x - sx), y = Math.round(p.y - sy - p.z); if (x < -4 || y < -4 || x > VW + 4 || y > VH + 4) continue;
+    const a = p.life / p.max;
+    if (p.kind === "smoke") { g.globalAlpha = 0.55 * a; g.fillStyle = css(p.col); const s = Math.round(2 + (1 - a) * 4); g.fillRect(x - (s >> 1), y - (s >> 1), s, s); g.globalAlpha = 1; }
+    else if (p.kind === "flash") { disc(g, x, y, p.size, [255, 236, 170]); }
+    else { g.fillStyle = css(p.col); g.fillRect(x, y, p.size, p.size); }
+  }
+  // target brackets
+  if (player && player.alive && player.target) { const t = player.target, x = Math.round(t.x - sx), y = Math.round(t.y - sy), s = 11 + (Math.floor(now * 6) & 1); g.fillStyle = "#ff5a3a"; for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.fillRect(x + dx * s - (dx > 0 ? 2 : 0), y + dy * s, 3, 1); g.fillRect(x + dx * s, y + dy * s - (dy > 0 ? 2 : 0), 1, 3); } }
+  // direction arrow toward the garage when far
+  sctx.drawImage(low, 0, 0, VW * SCALE, VH * SCALE);
+}
+function ditherDisc(g, cx, cy, r, col, fade) {
+  g.fillStyle = css(col);
+  for (let dy = -r; dy <= r; dy++) { const w = Math.floor(Math.sqrt(r * r - dy * dy)); for (let dx = -w; dx <= w; dx++) { if (fade > 0 && bayer(cx + dx, cy + dy) < fade) continue; g.fillRect(cx + dx, cy + dy, 1, 1); } }
+}
+const angIndex = a => ((Math.round(a / TAU * NANG) % NANG) + NANG) % NANG;
+const baseY = o => o.cls === "b" ? o.y + o.h : o.cls === "p" ? o.y : o.y + 6;
+function drawCar(g, c, sx, sy) {
+  const i = angIndex(c.a), x = Math.round(c.x - sx), y = Math.round(c.y - sy);
+  g.drawImage(c.spr.img[i], x - 15, y - 15);
+  // turret: base + cannon + machine gun
+  const [fx, fy] = fwdOf(c.a), mo = c.m.l / 2 - c.m.mount - 1, bx = c.x + fx * mo - sx, by = c.y + fy * mo - sy, [tx, ty] = fwdOf(c.turretA), [px, py] = [-ty, tx];
+  g.fillStyle = "#1a1418"; g.fillRect(Math.round(bx) - 2, Math.round(by) - 2, 5, 5);
+  g.fillStyle = "#4a4650"; g.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 3);
+  for (let k = 2; k <= 8; k++) { g.fillStyle = k > 7 ? "#1a1418" : "#2c2a30"; g.fillRect(Math.round(bx + tx * k + px * 0.8), Math.round(by + ty * k + py * 0.8), 1, 1); g.fillRect(Math.round(bx + tx * k + px * 0.8 + 0.5), Math.round(by + ty * k + py * 0.8), 1, 1); }
+  for (let k = 2; k <= 7; k++) { g.fillStyle = "#6a6670"; g.fillRect(Math.round(bx + tx * k - px * 1.6), Math.round(by + ty * k - py * 1.6), 1, 1); }
+  // damage smoke / fire, hp bar for others
+  if (c.hp < c.maxHp * 0.4) { c.smokeT -= 1 / 60; if (c.smokeT <= 0) { c.smokeT = c.hp < c.maxHp * 0.18 ? 0.05 : 0.14; smokePuff(c.x, c.y, 1, true); if (c.hp < c.maxHp * 0.18) part(c.x + R(-2, 2), c.y + R(-2, 2), 0, 0, 0.25, pick([[255, 160, 60], [255, 220, 120]]), 2, "d", 4); } }
+  if (!c.isPlayer && now - c.lastHit < 3) { g.fillStyle = "#1a1418"; g.fillRect(x - 8, y - 16, 16, 3); g.fillStyle = c.hp / c.maxHp > 0.4 ? "#7fbf5a" : "#e2582b"; g.fillRect(x - 7, y - 15, Math.max(1, Math.round(14 * c.hp / c.maxHp)), 1); }
+}
+
+// ---------- minimap ---------------------------------------------------------------------
+const mini = document.getElementById("mini"), mctx = mini.getContext("2d"); let miniBase = null;
+function buildMini() {
+  const [c, g] = cv(160, 160), im = g.createImageData(160, 160);
+  const colOf = t => t === G.WATER ? [32, 70, 104] : t === G.ROAD ? [70, 66, 74] : t === G.GRASS ? [70, 104, 52] : t === G.WALK || t === G.CONC || t === G.QUAY ? [128, 122, 116] : t === G.DIRT || t === G.TRACK ? [124, 94, 68] : t === G.YARD ? [196, 176, 146] : t === G.APRON ? [90, 150, 96] : [206, 160, 104];
+  for (let y = 0; y < 160; y++) for (let x = 0; x < 160; x++) { const col = colOf(tAt(x * 2, y * 2)), i = (y * 160 + x) * 4; im.data[i] = col[0]; im.data[i + 1] = col[1]; im.data[i + 2] = col[2]; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  g.fillStyle = "rgba(26,20,24,.55)"; for (const b of buildings) if (b.kind !== "wall") g.fillRect(Math.round(b.x / 16), Math.round(b.y / 16), Math.max(1, Math.round(b.w / 16)), Math.max(1, Math.round(b.h / 16)));
+  miniBase = c;
+}
+function drawMini() {
+  mctx.drawImage(miniBase, 0, 0);
+  mctx.fillStyle = "#7fe08a"; mctx.fillRect(Math.round(GAR.x / 16) - 2, Math.round(GAR.y / 16) - 2, 4, 4);
+  for (const c of cars) if (c.alive && !c.isPlayer) { mctx.fillStyle = "#ff4a2a"; mctx.fillRect(Math.round(c.x / 16) - 1, Math.round(c.y / 16) - 1, 3, 3); }
+  if (player && player.alive) { const x = player.x / 16, y = player.y / 16, [fx, fy] = fwdOf(player.a); mctx.fillStyle = "#ffffff"; mctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 3, 3); mctx.fillStyle = "#1a1418"; mctx.fillRect(Math.round(x + fx * 3), Math.round(y + fy * 3), 1, 1); }
+}
+
+// =====================================================================================
+// Audio (synthesised, starts on the first tap)
+// =====================================================================================
+let AC = null, master = null, engine = null, muted = false, lastMg = 0;
+function audioInit() {
+  if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  master = AC.createGain(); master.gain.value = 0.55; master.connect(AC.destination);
+  const o = AC.createOscillator(), f = AC.createBiquadFilter(), gn = AC.createGain();
+  o.type = "sawtooth"; o.frequency.value = 40; f.type = "lowpass"; f.frequency.value = 380; gn.gain.value = 0;
+  o.connect(f); f.connect(gn); gn.connect(master); o.start(); engine = { o, gn, f };
+}
+function noiseBuf(len) { const b = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+let nbuf = null;
+function sfx(type, vol = 1) {
+  if (!AC || muted) return;
+  const t = AC.currentTime;
+  if (type === "mg") { if (t - lastMg < 0.06) return; lastMg = t; }
+  if (!nbuf) nbuf = noiseBuf(1);
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = nbuf;
+  src.connect(f); f.connect(g); g.connect(master);
+  const spec = { mg: [1800, 0.16, 0.06], cannon: [500, 0.5, 0.35], boom: [260, 0.9 * vol, 0.9], thud: [200, 0.35 * vol, 0.18], crack: [900, 0.25, 0.15] }[type];
+  f.type = "lowpass"; f.frequency.setValueAtTime(spec[0], t); f.frequency.exponentialRampToValueAtTime(60, t + spec[2]);
+  g.gain.setValueAtTime(spec[1], t); g.gain.exponentialRampToValueAtTime(0.001, t + spec[2]);
+  src.start(t, Math.random() * 0.5, spec[2] + 0.05);
+}
+function engineUpdate() {
+  if (!engine) return;
+  const on = player && player.alive && !muted && game.state === "play";
+  const sp = on ? Math.abs(player.speed) : 0;
+  engine.gn.gain.setTargetAtTime(on ? 0.06 + Math.min(0.08, sp / 2200) : 0, AC.currentTime, 0.1);
+  engine.o.frequency.setTargetAtTime(38 + sp * 0.42 + (player && player.throttle > 0 ? 8 : 0), AC.currentTime, 0.08);
+}
+
+// =====================================================================================
+// Input
+// =====================================================================================
+const input = { sx: 0, sy: 0, active: false, mg: false, cn: false, dr: false, keys: new Set() };
+const stickEl = document.getElementById("stick"), knob = document.getElementById("knob");
+let stickId = null, sOx = 0, sOy = 0;
+screen.addEventListener("pointerdown", e => {
+  if (game.state !== "play" || stickId !== null || e.clientX > innerWidth * 0.55) return;
+  stickId = e.pointerId; sOx = e.clientX; sOy = e.clientY; screen.setPointerCapture(e.pointerId);
+  stickEl.style.left = sOx + "px"; stickEl.style.top = sOy + "px"; stickEl.style.display = "block"; knob.style.transform = "";
+  input.active = true; input.sx = input.sy = 0; document.getElementById("stickHint").hidden = true;
+});
+screen.addEventListener("pointermove", e => {
+  if (e.pointerId !== stickId) return;
+  let dx = e.clientX - sOx, dy = e.clientY - sOy; const d = Math.hypot(dx, dy), mx = 56;
+  if (d > mx) { dx *= mx / d; dy *= mx / d; }
+  input.sx = dx / mx; input.sy = dy / mx; knob.style.transform = `translate(${dx}px,${dy}px)`;
+});
+const endStick = e => { if (e.pointerId !== stickId) return; stickId = null; input.active = false; input.sx = input.sy = 0; stickEl.style.display = "none"; };
+screen.addEventListener("pointerup", endStick); screen.addEventListener("pointercancel", endStick);
+function holdButton(id, key) {
+  const el = document.getElementById(id);
+  const on = e => { e.preventDefault(); input[key] = true; el.classList.add("on"); try { el.setPointerCapture(e.pointerId); } catch (_) { } };
+  const off = e => { input[key] = false; el.classList.remove("on"); };
+  el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off); el.addEventListener("pointercancel", off); el.addEventListener("lostpointercapture", off);
+  el.addEventListener("contextmenu", e => e.preventDefault());
+}
+holdButton("bMg", "mg"); holdButton("bCn", "cn"); holdButton("bDr", "dr");
+addEventListener("keydown", e => { input.keys.add(e.code); if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault(); });
+addEventListener("keyup", e => input.keys.delete(e.code));
+addEventListener("blur", () => { input.keys.clear(); input.mg = input.cn = input.dr = false; });
+
+function playerControl(c, dt) {
+  const k = input.keys;
+  const kUp = k.has("ArrowUp") || k.has("KeyW"), kDn = k.has("ArrowDown") || k.has("KeyS"), kL = k.has("ArrowLeft") || k.has("KeyA"), kR = k.has("ArrowRight") || k.has("KeyD");
+  c.drift = input.dr || k.has("ShiftLeft") || k.has("ShiftRight");
+  c.wantMg = input.mg || k.has("Space") || k.has("KeyJ");
+  c.wantCn = input.cn || k.has("KeyK");
+  if (kUp || kDn || kL || kR) { c.throttle = kUp ? 1 : kDn ? -1 : 0; c.steer = (kR ? 1 : 0) - (kL ? 1 : 0); }
+  else if (input.active) {
+    const mag = Math.min(1, Math.hypot(input.sx, input.sy));
+    if (mag < 0.18) { c.throttle = 0; c.steer = 0; }
+    else {
+      const want = Math.atan2(input.sx, -input.sy), diff = wrapA(want - c.a);
+      if (Math.abs(diff) > 2.55 && Math.abs(c.speed) < 45) { c.throttle = -mag; c.steer = clamp(-wrapA(want + Math.PI - c.a) * 2.2, -1, 1); }   // pull back to reverse
+      else { c.steer = clamp(diff * 2.2, -1, 1); c.throttle = mag * (Math.abs(diff) > 2.2 && c.speed > 60 ? 0.2 : 1); }
+    }
+  } else { c.throttle = 0; c.steer = 0; }
+  // auto-aim turret
+  c.target = pickTarget(c, 250);
+  const want = c.target ? Math.atan2(c.target.x + c.target.vx * 0.12 - c.x, -(c.target.y + c.target.vy * 0.12 - c.y)) : c.a;
+  c.turretA = wrapA(c.turretA + clamp(wrapA(want - c.turretA), -8 * dt, 8 * dt));
+}
+
+// =====================================================================================
+// Game state, HUD, loop
+// =====================================================================================
+const game = { state: "garage", kills: 0 };
+let player = null, selModel = "pickup", selPaint = DEF_PAINT.pickup;
+try { const s = JSON.parse(localStorage.getItem("aboden-pixel-car") || "null"); if (s && CARS[s.m]) { selModel = s.m; selPaint = s.p; } } catch (e) { }
+const $ = id => document.getElementById(id);
+const hud = { hull: $("hullBar").firstElementChild, mg: $("mgBar").firstElementChild, cn: $("cnBar").firstElementChild, hullTxt: $("hullTxt"), mgTxt: $("mgTxt"), cnTxt: $("cnTxt"), kmh: $("kmh"), score: $("score"), zone: $("zone"), feed: $("feed") };
+function feed(text) { const d = document.createElement("div"); d.textContent = text; hud.feed.prepend(d); while (hud.feed.children.length > 3) hud.feed.lastChild.remove(); setTimeout(() => d.remove(), 3500); }
+let zoneName = "", zoneT = 0;
+function zoneOf(x, y) {
+  if (inSafe(x, y)) return "الكراج · منطقة آمنة";
+  const tx = x / T, ty = y / T;
+  if (ty < 60) return "الميناء"; if (ty < 84) return "الميناء"; if (ty < 132) return "المنطقة الصناعية";
+  if (Math.hypot(x - OASIS.x, y - OASIS.y) < 14 * T) return "الواحة";
+  if (tx >= 230) return "المدينة"; if (tx < 92) return "الحي"; return "الصحراء";
+}
+function updateHud() {
+  if (!player) return;
+  const p = player;
+  hud.hull.style.width = (100 * Math.max(0, p.hp) / p.maxHp) + "%"; hud.hull.style.background = p.hp / p.maxHp > 0.4 ? "var(--heal)" : "var(--ember)";
+  hud.hullTxt.textContent = Math.max(0, Math.ceil(p.hp));
+  hud.mg.style.width = (100 * (1 - p.mgHeat)) + "%"; hud.mgTxt.textContent = p.mgLock ? "سخن!" : "جاهز";
+  hud.cn.style.width = (100 * (1 - p.cnCd / CN.cd)) + "%"; hud.cnTxt.textContent = p.cnCd > 0 ? p.cnCd.toFixed(1) : "جاهز";
+  hud.kmh.textContent = Math.round(Math.abs(p.speed) * 0.8);
+  hud.score.textContent = "تدمير: " + p.kills;
+  const z = zoneOf(p.x, p.y);
+  if (z !== zoneName) { zoneName = z; hud.zone.textContent = z; hud.zone.classList.add("show"); zoneT = 2.6; }
+  if (zoneT > 0) { zoneT -= 1 / 20; if (zoneT <= 0) hud.zone.classList.remove("show"); }
+}
+
+function spawnPlayer() {
+  if (player) { player.alive = false; const i = cars.indexOf(player); if (i >= 0) cars.splice(i, 1); }
+  player = makeCar(selModel, selPaint, 178 * T, 205 * T, Math.PI, true, "أنت");
+  player.kills = game.kills;
+  cam.x = player.x; cam.y = player.y;
+}
+let acc = 0, last = performance.now(), hudT = 0;
+const DT = 1 / 60;
+function tick(t) {
+  requestAnimationFrame(tick);
+  let el = (t - last) / 1000; last = t; if (el > 0.25) el = 0.25;
+  if (game.state === "play" || game.state === "dead") {
+    acc += el;
+    while (acc >= DT) { step(DT); acc -= DT; }
+    render(); hudT += el; if (hudT > 0.05) { hudT = 0; updateHud(); drawMini(); }
+    engineUpdate();
+  } else if (game.state === "garage") { drawPreview(t / 1000); now += el; render(); }
+}
+function step(dt) {
+  now += dt;
+  if (player && player.alive) playerControl(player, dt);
+  for (const c of cars) if (c.alive && c.ai) aiThink(c, dt);
+  for (const c of cars) {
+    if (!c.alive) continue;
+    c.mgCd -= dt; c.cnCd = Math.max(0, c.cnCd - dt); c.ramCd -= dt;
+    c.mgHeat = Math.max(0, c.mgHeat - 0.42 * dt); if (c.mgLock && c.mgHeat < 0.35) c.mgLock = false;
+    stepCar(c, dt);
+    if (c.wantMg) fireMg(c); if (c.wantCn) fireCannon(c);
+  }
+  collideCars(); stepShots(dt); stepParts(dt);
+  // chimney smoke + burning buildings
+  for (const p of props) if (p.type === "chimney" && onScreenish(p.x, p.y, 80)) { p.smokeT -= dt; if (p.smokeT <= 0) { p.smokeT = 0.12; part(p.x + R(-1, 1), p.y - 48, R(4, 12), R(-6, -2), R(1.5, 2.6), [150, 146, 146], 2, "smoke", 0, 6); } }
+  for (const b of buildings) if (!b.dead && b.hp < b.maxHp * 0.5 && onScreenish(b.x + b.w / 2, b.y, 40)) { b.smokeT -= dt; if (b.smokeT <= 0) { b.smokeT = 0.25; smokePuff(b.x + R(0, b.w), b.y - b.ht + R(0, b.h), 1, true); } }
+  // dead cars: bots respawn, wreck list cleanup
+  for (let i = cars.length - 1; i >= 0; i--) { const c = cars[i]; if (!c.alive && !c.isPlayer) { c.deadT += dt; if (c.deadT > 4) { cars.splice(i, 1); } } }
+  if (game.state === "play" && cars.filter(c => c.alive && !c.isPlayer).length < BOTS) spawnBot();
+  respawnWorld(dt);
+  // camera
+  if (player) {
+    const tx = player.x + clamp(player.vx * 0.32, -70, 70), ty = player.y + clamp(player.vy * 0.32, -45, 45);
+    cam.x = lerp(cam.x, tx, 1 - Math.exp(-5 * dt)); cam.y = lerp(cam.y, ty, 1 - Math.exp(-5 * dt));
+    cam.x = clamp(cam.x, VW / 2, WW - VW / 2); cam.y = clamp(cam.y, VH / 2, WHPX - VH / 2);
+  }
+  shakeA = Math.max(0, shakeA - 22 * dt);
+}
+const BOTS = 7;
+
+// ---------- garage screen ----------------------------------------------------------------
+const prev = $("preview"), pctx = prev.getContext("2d"); pctx.imageSmoothingEnabled = false;
+function drawPreview(t) {
+  pctx.clearRect(0, 0, 40, 40);
+  const s = carSprites(selModel, selPaint), i = Math.floor(t * 5) % NANG;
+  pctx.globalAlpha = 0.3; pctx.drawImage(s.sh[i], 5 + 2, 5 + 2); pctx.globalAlpha = 1;
+  pctx.drawImage(s.img[i], 5, 5);
+}
+function refreshGarage() {
+  const m = CARS[selModel];
+  $("carName").textContent = m.name;
+  ["sSpd", "sArm", "sHan", "sOff"].forEach((id, i) => $(id).style.width = (m.stats[i] * 20) + "%");
+  const sw = $("swatches"); sw.innerHTML = "";
+  const list = [DEF_PAINT[selModel], ...PAINTS.filter(p => p !== DEF_PAINT[selModel])];
+  for (const p of list) { const b = document.createElement("button"); b.className = "sw"; b.style.background = p; b.setAttribute("aria-label", "لون " + p); b.setAttribute("aria-pressed", String(p === selPaint)); b.onclick = () => { selPaint = p; refreshGarage(); }; sw.appendChild(b); }
+}
+function cycle(d) { const i = CAR_ORDER.indexOf(selModel); selModel = CAR_ORDER[(i + d + CAR_ORDER.length) % CAR_ORDER.length]; selPaint = DEF_PAINT[selModel]; refreshGarage(); }
+$("next").onclick = () => cycle(1); $("prev").onclick = () => cycle(-1);
+$("go").onclick = () => {
+  audioInit(); if (AC && AC.state === "suspended") AC.resume();
+  try { localStorage.setItem("aboden-pixel-car", JSON.stringify({ m: selModel, p: selPaint })); } catch (e) { }
+  spawnPlayer(); document.body.classList.remove("in-garage"); $("garage").hidden = true; $("dead").hidden = true; game.state = "play";
+  if (!cars.some(c => !c.isPlayer)) for (let i = 0; i < BOTS; i++) spawnBot();
+  zoneName = "";
+};
+function openGarage() { game.state = "garage"; document.body.classList.add("in-garage"); $("garage").hidden = false; $("dead").hidden = true; refreshGarage(); input.mg = input.cn = input.dr = false; }
+function showDead(by) { if (game.state !== "play") return; game.state = "dead"; game.kills = player.kills; $("deadBy").textContent = by ? `دمّرك ${by.name}` : "اصطدام قوي"; $("dead").hidden = false; }
+$("toGarage").onclick = openGarage;
+$("tGarage").onclick = () => { if (player && player.alive && inSafe(player.x, player.y)) { game.kills = player.kills; openGarage(); } else feed("ارجع للكراج عشان تغيّر سيارتك"); };
+$("tSound").onclick = () => { muted = !muted; $("tSound").textContent = muted ? "الصوت: مطفأ" : "الصوت: يعمل"; };
+$("tFull").onclick = () => { const el = document.documentElement; const p = el.requestFullscreen ? el.requestFullscreen() : null; if (p && p.then) p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => { })).catch(() => { }); };
+addEventListener("resize", resize);
+
+// ---------- boot -------------------------------------------------------------------------
+function start(saved) {
+  if (saved && saved.m && CARS[saved.m]) { selModel = saved.m; selPaint = saved.p || DEF_PAINT[saved.m]; }
+  document.body.classList.add("in-garage");
+  genWorld(); buildMini(); resize(); refreshGarage();
+  // bake ground chunks in the background while the player is in the garage
+  let k = 0; const order = []; for (let cy = 0; cy < NCY; cy++) for (let cx = 0; cx < NCX; cx++) order.push([cx, cy, Math.hypot(cx * CH - GAR.x, cy * CH - GAR.y)]);
+  order.sort((a, b) => a[2] - b[2]);
+  const bake = () => { const t0 = performance.now(); while (k < order.length && performance.now() - t0 < 12) { const [cx, cy] = order[k++]; if (!chunks.has(cy * NCX + cx)) bakeChunk(cx, cy); } if (k < order.length) setTimeout(bake, 16); };
+  bake();
+  requestAnimationFrame(tick);
+}
+window.claude?.hot?.snapshot?.(() => ({ m: selModel, p: selPaint }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+
+</body></html>

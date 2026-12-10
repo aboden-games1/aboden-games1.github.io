@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>دولة عبودين</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap">
+<style>
+/* طبقات: المشهد بملء الشاشة، فوقه واجهة اللعب، وفوقها شاشة البداية واللوحات. ثيم واحد دافئ مقصود (ورق صحراوي). */
+:root{
+  --ink:#33241f; --paper:rgba(255,246,232,.88); --paper2:rgba(255,242,224,.96); --accent:#c8693a; --deep:#5a3a2e; --good:#4f7a3a;
+  --font:"Baloo Bhaijaan 2","Tahoma","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%;margin:0}
+body{background:#d9b892;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#app{position:fixed;inset:0}
+#app canvas{display:block;width:100%;height:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+/* الشعار مرة واحدة عند البداية */
+#splash{position:fixed;inset:0;background:#1b1412;display:grid;place-items:center;z-index:60;transition:opacity .7s}
+#splash img{width:min(46vw,280px);height:auto}
+#splash.out{opacity:0;pointer-events:none}
+/* شاشة العنوان والتحميل */
+#title{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(120% 90% at 50% 25%,#f6dcbc 0%,#e2b285 52%,#a8735a 100%)}
+#title .card{max-width:560px;width:100%;text-align:center}
+#title h1{margin:0;font-size:clamp(46px,12vw,84px);line-height:1;font-weight:800;color:var(--deep)}
+#title h2{margin:6px 0 4px;font-size:clamp(18px,4.6vw,26px);font-weight:600;color:#7a4e3a}
+#title .regions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 18px}
+#title .regions span{background:rgba(255,246,232,.6);border-radius:99px;padding:3px 12px 1px;font-size:14px;font-weight:600;color:#5a3a2e}
+.bar{height:10px;border-radius:99px;background:rgba(90,58,46,.18);overflow:hidden;margin:0 auto;max-width:380px}
+.bar i{display:block;height:100%;width:0;background:var(--deep);border-radius:99px;transition:width .2s}
+#loadTxt{margin:10px 0 0;font-size:15px;color:#6a4434;min-height:1.4em}
+#startBtn{margin-top:16px;padding:12px 38px 9px;border-radius:999px;background:var(--deep);color:#fff1e2;font-size:22px;font-weight:700;box-shadow:0 6px 0 #3b261e}
+#pick{margin:14px 0 0}
+#pick h3{margin:0 0 8px;font-size:17px;color:#5a3a2e;font-weight:700}
+.looks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.looks button{background:rgba(255,246,232,.72);border-radius:14px;padding:4px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;font-weight:700;color:#5a3a2e;border:2px solid transparent;transition:transform .12s,border-color .12s,background .12s}
+.looks button img,.looks button i{width:100%;max-width:84px;aspect-ratio:3/4;border-radius:10px;display:block;object-fit:cover}
+.looks button i{background:rgba(90,58,46,.08)}
+.looks button[aria-pressed=true]{border-color:var(--deep);background:#fff6e8;transform:translateY(-2px)}
+.set .looks{grid-template-columns:repeat(5,1fr);margin-top:6px}
+.set .looks button{background:#fff}
+@media (max-width:420px){.looks{grid-template-columns:repeat(5,1fr);gap:5px}.looks button{font-size:11px}}
+#startBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #3b261e}
+.howto{margin:16px auto 0;font-size:14px;color:#6a4434;line-height:1.75;max-width:470px}
+.howto b{color:#4a2e24}
+/* واجهة اللعب */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#top{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto}
+.chip{background:var(--paper);border-radius:12px;padding:5px 11px 2px;font-weight:700;font-size:15px;min-height:30px;box-sizing:border-box;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip.btn{cursor:pointer}
+#area{background:rgba(51,36,31,.62);color:#fff3e6}
+#mini{position:absolute;top:calc(48px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));border-radius:50%;box-shadow:0 0 0 3px rgba(255,246,232,.9),0 4px 14px rgba(0,0,0,.25);background:#c9a980}
+#status{position:absolute;top:calc(52px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:auto}
+#stars{font-size:22px;line-height:1;color:#ffd24a;text-shadow:0 2px 4px rgba(0,0,0,.45);letter-spacing:1px;min-height:0;transition:transform .2s}
+#stars s{text-decoration:none;color:rgba(255,255,255,.35)}
+#stars.on{animation:starPulse 1s infinite}
+@keyframes starPulse{50%{transform:scale(1.08)}}
+#hpBar{width:150px;height:12px;border-radius:7px;background:rgba(40,28,24,.55);box-shadow:0 2px 6px rgba(0,0,0,.25);overflow:hidden;border:2px solid rgba(255,246,232,.85)}
+#hpFill{height:100%;width:100%;background:#5bd17a;transition:width .15s,background .3s}
+#wepChip{display:flex;align-items:center;gap:6px;background:var(--paper);border-radius:14px;padding:5px 12px 3px;font-weight:800;color:#5a3a2e;box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:15px}
+#wepChip b{font-size:18px}#wepChip i{font-style:normal;font-size:13px;color:#8a6a5a;direction:ltr}
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(200,30,20,0) 45%,rgba(200,30,20,.75) 100%);transition:opacity .1s}
+#lock{position:absolute;left:0;top:0;width:32px;height:32px;display:none;pointer-events:none;border:3px solid #ff5a4a;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.25),inset 0 0 0 2px rgba(0,0,0,.2)}
+#lock::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff5a4a}
+#lock.melee{border-color:#ffd24a}#lock.melee::after{background:#ffd24a}
+.rb.big.atk{background:#e5533d;color:#fff}.rb.on{filter:brightness(.88);transform:scale(.95)}
+body.driving #status #wepChip{display:none}
+#toasts{position:absolute;top:calc(52px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.toast{background:var(--paper2);border-radius:12px;padding:6px 14px 3px;font-weight:700;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);animation:tin .25s ease-out;max-width:84vw;text-align:center}
+@keyframes tin{from{transform:translateY(-6px);opacity:0}}
+#carHint{position:absolute;bottom:calc(120px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:rgba(51,36,31,.7);color:#fff3e6;border-radius:12px;padding:5px 14px 2px;font-weight:700}
+#spdBox{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--paper);border-radius:16px;padding:4px 16px 0;text-align:center;line-height:1}
+#spd{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+#spdBox small{display:block;font-size:12px;margin:-2px 0 4px;color:#6a4434}
+/* أزرار */
+#acts{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:max(14px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}
+.rb{width:62px;height:62px;border-radius:50%;background:var(--paper);font-weight:800;font-size:16px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.rb.big{width:84px;height:84px;font-size:20px;background:var(--deep);color:#fff1e2}
+.rb.on{background:#ffd9a6}
+.row{display:flex;gap:10px}
+.drive{display:none}
+body.driving .drive{display:flex}
+body.driving .walk{display:none}
+#bGas{background:#5f8a45;color:#fff;width:76px;height:76px}
+#bBrake{background:#b8402e;color:#fff}
+@media (pointer:fine){ .touchOnly{display:none!important} }
+#joy{position:fixed;width:110px;height:110px;border-radius:50%;background:rgba(255,246,232,.25);box-shadow:inset 0 0 0 2px rgba(255,246,232,.6);display:none;z-index:9;pointer-events:none}
+#joyK{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,246,232,.85)}
+/* اللوحات */
+.panel{position:fixed;inset:0;z-index:30;background:rgba(30,20,16,.45);display:grid;place-items:center;padding:16px}
+.panel .box{background:var(--paper2);border-radius:18px;max-width:min(94vw,920px);max-height:92vh;overflow:auto;padding:14px 16px;box-sizing:border-box;width:100%}
+.panel h3{margin:0 0 8px;font-size:24px}
+.panel .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{background:var(--deep);color:#fff1e2;border-radius:10px;padding:5px 14px 2px;font-weight:700}
+.mapWrap{display:flex;gap:14px;flex-wrap:wrap}
+#bigMap{width:min(86vw,560px);height:auto;aspect-ratio:1;border-radius:12px;cursor:crosshair;flex:0 0 auto}
+#regionList{display:flex;flex-direction:column;gap:6px;flex:1 1 220px;min-width:200px}
+#regionList button{text-align:right;background:#fff;border-radius:12px;padding:8px 12px 5px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#regionList b{display:block;font-size:17px}#regionList small{color:#6a4434;font-size:13px}
+.set{display:grid;gap:12px}
+.set label{display:grid;gap:4px;font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:#fff;border-radius:10px;padding:5px 12px 2px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff1e2}
+input[type=range]{width:100%}
+.note{font-size:13px;color:#6a4434;margin:0}
+.chip.btn[aria-pressed=true]{background:var(--deep);color:#fff1e2}
+/* التصوير السينمائي: أشرطة سوداء واسم المكان، والواجهة تختفي */
+#cine{position:fixed;inset:0;pointer-events:none;z-index:20;display:none}
+body.cine #cine{display:block} body.cine #hud{display:none}
+.cbar{position:absolute;left:0;right:0;height:9vh;background:#000}
+.cbar.top{top:0}.cbar.bot{bottom:0;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;color:#f3e2c8;font-size:clamp(15px,2.4vw,22px);font-weight:700}
+#cineExit{pointer-events:auto;background:rgba(243,226,200,.14);color:#f3e2c8;border-radius:10px;padding:4px 12px 1px;font-weight:700}
+#cineBar{position:absolute;left:0;bottom:0;height:3px;background:#c8693a;width:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="splash"><img src="aboden-games-white.svg" alt="عبودين قيمز"></div>
+<div id="title">
+  <div class="card">
+    <h1>دولة عبودين</h1>
+    <h2>عالم مفتوح: تمشّى وسُق أي سيارة</h2>
+    <div class="regions"><span>العاصمة</span><span>الديرة</span><span>المدينة الصناعية</span><span>المعسكر</span><span>قرية النخيل</span><span>البادية</span></div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p id="loadTxt">نجهّز الدولة…</p>
+    <div id="pick" class="hidden"><h3>اختر شخصيتك</h3><div class="looks" id="looksTitle"></div></div>
+    <button id="startBtn" class="hidden">ابدأ</button>
+    <p class="howto" id="howto"></p>
+  </div>
+</div>
+<div id="hud" class="hidden">
+  <div id="top">
+    <div class="chips"><span class="chip" id="clock">٩:٠٠ ص</span><span class="chip" id="season">🌼 الربيع</span><span class="chip" id="temp">٢٧°</span><span class="chip" id="area">العاصمة</span></div>
+    <div class="chips"><button class="chip btn" data-mini aria-pressed="false" title="منظر مصغّر (T)">🔍 مصغّر</button><button class="chip btn" id="bCine" title="تصوير سينمائي (C)">🎬</button><button class="chip btn" id="bMap">🗺️ الخريطة</button><button class="chip btn" id="bSet">⚙️</button></div>
+  </div>
+  <canvas id="mini" width="150" height="150" aria-label="الخريطة المصغرة"></canvas>
+  <div id="hurt"></div>
+  <div id="lock"></div>
+  <div id="status"><div id="stars"></div><div id="hpBar"><div id="hpFill"></div></div><button id="wepChip" title="بدّل السلاح (Q)"></button></div>
+  <div id="toasts"></div>
+  <div id="carHint" class="hidden">اضغط E عشان تركب</div>
+  <div id="spdBox" class="hidden"><span id="spd">٠</span><small>كم/س</small></div>
+  <div id="acts">
+    <button class="rb big hidden" id="bAct">اركب</button>
+    <div class="row walk touchOnly"><button class="rb" id="bWep">سلاح</button><button class="rb big atk" id="bAtk">ضرب</button></div>
+    <div class="row walk touchOnly"><button class="rb" id="bRun">ركض</button><button class="rb" id="bJump">قفز</button></div>
+    <div class="row drive"><button class="rb" id="bHorn">بوري</button><button class="rb touchOnly" id="bHand">هاند</button></div>
+    <div class="row drive touchOnly"><button class="rb" id="bBrake">فرامل</button><button class="rb" id="bGas">بنزين</button></div>
+  </div>
+</div>
+<div id="cine"><div class="cbar top"></div><div class="cbar bot"><span id="cineName"></span><button id="cineExit">✕ رجوع</button><i id="cineBar"></i></div></div>
+<div id="joy"><div id="joyK"></div></div>
+<div class="panel hidden" id="mapPanel"><div class="box">
+  <div class="head"><h3>خريطة الدولة</h3><button class="x" data-close>إغلاق</button></div>
+  <div class="mapWrap"><canvas id="bigMap" width="600" height="600"></canvas>
+    <div id="regionList"><p class="note">اضغط أي مكان على الخريطة أو اختر مدينة عشان تنتقل لها.</p></div></div>
+</div></div>
+<div class="panel hidden" id="setPanel"><div class="box" style="max-width:520px">
+  <div class="head"><h3>الإعدادات</h3><button class="x" data-close>إغلاق</button></div>
+  <div class="set">
+    <label>شخصيتك<div class="looks" id="looksSet"></div></label>
+    <label>الجودة<div class="seg"><button data-q="low">خفيفة</button><button data-q="med">متوسطة</button><button data-q="high">عالية</button></div></label>
+    <label>الفصل<div class="seg"><button data-season="0">🌼 الربيع</button><button data-season="1">☀️ الصيف</button><button data-season="2">🍂 الخريف</button><button data-season="3">🌧️ الشتاء</button></div></label>
+    <label>الساعة الآن<input type="range" id="sTime" min="0" max="23" step="1"></label>
+    <label>طول اليوم: <span id="sDayV"></span><input type="range" id="sDay" min="4" max="60" step="2"></label>
+    <label>المنظر<div class="seg"><button data-mini aria-pressed="false">🔍 مصغّر مثل المجسّمات</button><button onclick="document.getElementById('bCine').click()">🎬 تصوير سينمائي</button></div></label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sBattle"> انفجارات عند نقطة التفتيش</label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sSound"> الصوت</label>
+    <p class="note">كل فصل ثلاثة أيام لعبة، والوقت يمشي حتى وأنت واقف. الجودة الخفيفة أنسب للجوال.</p>
+  </div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core/math.js"></script>
+<script src="core/builder.js"></script>
+<script src="core/tree.js"></script>
+<script src="core/texture.js"></script>
+<script src="core/mud.js"></script>
+<script src="core/skeleton.js"></script>
+<script src="plants/palm.js"></script>
+<script src="plants/trees.js"></script>
+<script src="plants/shrubs.js"></script>
+<script src="architecture/najdi.js"></script>
+<script src="architecture/house.js"></script>
+<script src="architecture/water.js"></script>
+<script src="architecture/fort.js"></script>
+<script src="animals/camel.js"></script>
+<script src="animals/sheep.js"></script>
+<script src="animals/equine.js"></script>
+<script src="characters/shaib.js"></script>
+<script src="characters/people.js"></script>
+<script src="souq/souq.js"></script>
+<script src="majlis/majlis.js"></script>
+<script src="terrain/rocks.js"></script>
+<script src="terrain/dunes.js"></script>
+<script src="vehicles/vehicles.js"></script>
+<script src="badia/badia.js"></script>
+<script src="lowpoly/lp-schemas.js"></script>
+<script src="lowpoly/lp-core.js"></script>
+<script src="lowpoly/lp-characters.js"></script>
+<script src="kit/kit-core.js"></script>
+<script src="kit/kit-build.js"></script>
+<script src="kit/kit-buildings.js"></script>
+<script src="kit/kit-fun.js"></script>
+<script src="kit/kit-mall.js"></script>
+<script src="kit/kit-nature.js"></script>
+<script src="kit/kit-park.js"></script>
+<script src="kit/kit-people.js"></script>
+<script src="kit/kit-props.js"></script>
+<script src="kit/kit-street.js"></script>
+<script src="kit/kit-vehicles.js"></script>
+<script src="military/mil-core.js"></script>
+<script src="military/mil-buildings.js"></script>
+<script src="military/mil-camp.js"></script>
+<script src="military/mil-gear.js"></script>
+<script src="military/mil-people.js"></script>
+<script src="military/mil-vehicles.js"></script>
+<script src="roblox/rbx-core.js"></script>
+<script src="roblox/rbx-people.js"></script>
+<script src="core/viewer-three.js"></script>
+<script src="country-foot.js"></script>
+<script src="country-map.js"></script>
+<script src="physics.js"></script>
+<script src="fx.js"></script>
+<script src="anim.js"></script>
+<script src="combat.js"></script>
+<script src="country.js"></script>
+</body>
+</html>
