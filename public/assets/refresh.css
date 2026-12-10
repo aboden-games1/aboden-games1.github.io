@@ -338,3 +338,19 @@ html[dir=ltr] .news-nav button{transform:scaleX(-1)}
 .family-points{margin:0 0 22px;padding-inline-start:20px;display:grid;gap:8px;font-size:var(--fs-small)}
 @media(max-width:900px){.family-steps{grid-template-columns:1fr}.family-game{grid-template-columns:1fr}}
 html[lang="en"] .family-copy h2 .muted{display:none}
+/* Studio gallery (/gallery/, owner pick 2026-12-10): scenes, characters, asset packs; each opens its viewer in a new tab. */
+.gallery-nav{margin-top:8px}
+.gallery-group{padding-block:72px 0}
+.gallery-group:last-child{padding-bottom:var(--section-space,90px)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+.gallery-card:hover{transform:translateY(-4px);border-color:#9cb6df55}
+.gallery-media{display:block;aspect-ratio:16/9;background:#081327}
+.gallery-media img{width:100%;height:100%;object-fit:cover}
+.gallery-copy{display:flex;flex-direction:column;flex:1;padding:18px 20px 16px}
+.gallery-copy h3{font-size:20px}
+.gallery-copy p{font-size:13px;line-height:1.95;margin:8px 0 14px;color:#b3bfd3}
+.gallery-copy .card-play{margin-top:auto;align-self:flex-start;color:var(--accent,#ff8a3d);font-weight:700;font-size:13px}
+@media(max-width:1000px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.gallery-grid{grid-template-columns:1fr}.gallery-nav{grid-template-columns:1fr}.gallery-nav>a{border-inline-start:0;border-top:1px solid var(--line)}.gallery-nav>a:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){.gallery-card,.gallery-card:hover{transition:none;transform:none}}

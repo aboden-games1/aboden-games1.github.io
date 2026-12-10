@@ -119,7 +119,7 @@ test('search: sitemap lists every indexable page in both languages, play pages s
  const {sitemapRoutes,renderSitemap,renderStudioPlay,renderStudioGame,studioGames}=await import('../src/lib/site.ts');
  const xml=renderSitemap('2026-10-21'),routes=sitemapRoutes();
  assert.equal((xml.match(/<url>/g)||[]).length,routes.length*2);
- for(const r of ['','games/','roblox/','family/',...studioGames().map(g=>`games/${g.slug}/`)]){assert.ok(xml.includes(`<loc>https://abodengames.com/${r}</loc>`));assert.ok(xml.includes(`<loc>https://abodengames.com/en/${r}</loc>`));}
+ for(const r of ['','games/','roblox/','family/','gallery/',...studioGames().map(g=>`games/${g.slug}/`)]){assert.ok(xml.includes(`<loc>https://abodengames.com/${r}</loc>`));assert.ok(xml.includes(`<loc>https://abodengames.com/en/${r}</loc>`));}
  assert.doesNotMatch(xml,/play\/|privacy|ar-lab|404/);
  for(const g of studioGames().filter(g=>g.webUrl))assert.match(renderStudioPlay(g.slug),/content="noindex, follow"/);
  const game=renderStudioGame(studioGames()[0].slug),ld=game.match(/<script type="application\/ld\+json">([^<]*)<\/script>/);

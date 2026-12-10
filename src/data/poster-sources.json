@@ -239,5 +239,110 @@
     "repository": "3wasfnjd/saqr",
     "sha256": "1b84f7677704040acaed273af87684dca8babd957f55950b71f71ef866a61f33",
     "note": "Capture of the published Saqr web build (stage 1 gameplay), taken 2026-11-08 by a GitHub Actions run in Chromium at 430x932 (device scale 2). No editing."
+  },
+  "gallery/althalool.webp": {
+    "source": "viewer-capture",
+    "sha256": "d48135e8396ccf3fb73d71657a76fc928b1e4635b3a5eb0d27d3eda7f2468374",
+    "note": "Capture of the studio gallery viewer public/lab/studio/althalool/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/asasiyat.webp": {
+    "source": "viewer-capture",
+    "sha256": "272947900f98d13128e938c201787f86976adecc1c8b73b009168c4458e835fc",
+    "note": "Capture of the studio gallery viewer public/lab/studio/asasiyat/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/asliha.webp": {
+    "source": "viewer-capture",
+    "sha256": "c54d810d923bc57072ae9bd4395b4df38d7312f1676aa56f8e52e6b967bc923e",
+    "note": "Capture of the studio gallery viewer public/lab/studio/asliha/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/character-studio.webp": {
+    "source": "viewer-capture",
+    "sha256": "4741477de710fc5d7e222ecfea97687c3ff9ad39b8a03d865846aa7df5a3e7b6",
+    "note": "Capture of the studio gallery viewer public/lab/studio/character-studio/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/daftar-alhibr.webp": {
+    "source": "viewer-capture",
+    "sha256": "f92826f7132d9ad69b089636b80568788c6b2db29253b2d060a4391662e5e608",
+    "note": "Capture of the studio gallery viewer public/lab/studio/daftar-alhibr/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/dahrooj.webp": {
+    "source": "viewer-capture",
+    "sha256": "b50e67bd9d826d9abaa02b0210f5ee4cd139669968ffe97f043dc3b33f9f37aa",
+    "note": "Capture of the studio gallery viewer public/lab/studio/dahrooj/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/fahras.webp": {
+    "source": "viewer-capture",
+    "sha256": "9294a12cd8973540e9a40429845643d9dcf4c0e4d33fa3f142496765f6dc7585",
+    "note": "Capture of the studio gallery viewer public/lab/studio/fahras/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/fanous.webp": {
+    "source": "viewer-capture",
+    "sha256": "2953ab9a1ca4465e239f58381c7b36d482e0a3115171ffdb9204a67ce2f87ef0",
+    "note": "Capture of the studio gallery viewer public/lab/studio/fanous/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/jazirat-sanabil.webp": {
+    "source": "viewer-capture",
+    "sha256": "3193f13e2ff50b4b08afa64bcdcb229ed76dddc981d1bc69ef57730840350aac",
+    "note": "Capture of the studio gallery viewer public/lab/studio/jazirat-sanabil/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/lowpoly.webp": {
+    "source": "viewer-capture",
+    "sha256": "84247b908290e5158a656578b9260958f50679e4eabe9ec443dd08d49d48ee59",
+    "note": "Capture of the studio gallery viewer public/lab/studio/lowpoly/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/muqtanayat.webp": {
+    "source": "viewer-capture",
+    "sha256": "b4b7f650d597f9ad5865408bd33367edcbcd4c295f85ae2cca7ab7a2df23960f",
+    "note": "Capture of the studio gallery viewer public/lab/studio/muqtanayat/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/mustawda.webp": {
+    "source": "viewer-capture",
+    "sha256": "262f56542a2ff4e349dceb69e9587932dfa3e87aaae9847a012852695f8218ec",
+    "note": "Capture of the studio gallery viewer public/lab/studio/mustawda/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/nakhla.webp": {
+    "source": "viewer-capture",
+    "sha256": "e71573e29053dc7fb36088f3e434725f681daf93950df8b4573be13f0f8a5c7f",
+    "note": "Capture of the studio gallery viewer public/lab/studio/nakhla/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/nuhasiyat.webp": {
+    "source": "viewer-capture",
+    "sha256": "eaeb1986ff87b777b822d355c0c147733e344b290db30250179a927dd173a367",
+    "note": "Capture of the studio gallery viewer public/lab/studio/nuhasiyat/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/ramla.webp": {
+    "source": "viewer-capture",
+    "sha256": "5ae36c43efe20c1418929b346f8f4aa8c8aaa526513912c4bb1c7c2ba022386f",
+    "note": "Capture of the studio gallery viewer public/lab/studio/ramla/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/roblox.webp": {
+    "source": "viewer-capture",
+    "sha256": "21799dfd72c5d2d17e494504dc297ff092336744e2ed8e9a208b4d6a88c4b4df",
+    "note": "Capture of the studio gallery viewer public/lab/studio/roblox/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/shakhbatat.webp": {
+    "source": "viewer-capture",
+    "sha256": "b8c4191f12d2564a7967c988d726293cd12c46ec81bfc2cc642ce2a57eae446e",
+    "note": "Capture of the studio gallery viewer public/lab/studio/shakhbatat/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/stickman.webp": {
+    "source": "viewer-capture",
+    "sha256": "e7bd5ea04fecb9e4d8bbcd5736a0af594a027194ac0494f39f8270528be54e6e",
+    "note": "Capture of the studio gallery viewer public/lab/studio/stickman/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/tamour.webp": {
+    "source": "viewer-capture",
+    "sha256": "8844dc4a10d075c947b9deb3220187601bfb853a55a85e5fe91992918cacbc9c",
+    "note": "Capture of the studio gallery viewer public/lab/studio/tamour/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/theeban.webp": {
+    "source": "viewer-capture",
+    "sha256": "e35c1894874b5a04c84aef205ec57a555a8738c64256f0b55ae3bab7af6018f5",
+    "note": "Capture of the studio gallery viewer public/lab/studio/theeban/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "gallery/wujooh.webp": {
+    "source": "viewer-capture",
+    "sha256": "e87cfd4c733c0eeae0d1fe8f6bd0a0027105f05077a840f14c0972f367250bcb",
+    "note": "Capture of the studio gallery viewer public/lab/studio/wujooh/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
   }
 }
