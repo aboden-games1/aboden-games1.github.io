@@ -18,7 +18,7 @@ jobs:
           node-version: '24'
       - name: Screenshots
         run: |
-          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null && npm i -s playwright@1.56.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -20; npx playwright install --with-deps chromium 2>&1 | tail -5
           cat > cap.mjs <<'JS'
           import {chromium} from 'playwright';
           const out=process.argv[2],base='https://3wasfnjd.github.io/Aboden-fun/games/';
