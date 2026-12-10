@@ -1,0 +1,68 @@
+name: Capture lab games (screenshots for their site pages)
+# Temporary helper on the working branch only: serves public/lab locally, plays each game in Chromium
+# and commits screenshots to this branch.
+on:
+  push:
+    branches: [claude/check-repo-add-website-synq0r]
+    paths: ['.github/workflows/capture-game.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Screenshots
+        run: |
+          (cd public && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -3; npx playwright install --with-deps chromium 2>&1 | tail -3
+          cat > cap.mjs <<'JS'
+          import {chromium} from 'playwright';
+          const out=process.argv[2],base='http://localhost:8765/lab/';
+          const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const starts={'zahmat-aldeera':'#go','tahadda-uyunak':'#h-play','hurras-almamar':'#go','sayarat-qitaliya':'#go','alam-alqans':'#startBtn','dawlat-aboden':'#startBtn','alam-alhulm':'#startBtn','nasma':'body','harat-allail':''};
+          async function hold(p,key,ms){await p.keyboard.down(key);await sleep(ms);await p.keyboard.up(key);}
+          for(const [g,sel] of Object.entries(starts)){
+            for(const [tag,vp] of [['wide',{width:1280,height:720}],['phone',{width:390,height:844}]]){
+              try{
+                const ctx=await b.newContext(tag==='phone'?{viewport:vp,deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:vp});
+                const p=await ctx.newPage();
+                p.on('pageerror',e=>console.log(g,tag,'ERR',e.message.slice(0,140)));
+                await p.goto(base+g+'/',{waitUntil:'load',timeout:90000});await sleep(9000);
+                await p.screenshot({path:`${out}/${g}-${tag}-0.png`});
+                if(sel){
+                  const btn=p.locator(sel).first();
+                  for(let i=0;i<20&&!(await btn.isVisible().catch(()=>false));i++)await sleep(1000);
+                  await btn.click({timeout:5000}).catch(e=>console.log(g,tag,'start',e.message.slice(0,80)));
+                }
+                // dream world shows a character picker before the button
+                if(g==='alam-alhulm'){await p.locator('#looksTitle button').first().click({timeout:3000}).catch(()=>{});await p.locator('#startBtn').click({timeout:3000}).catch(()=>{});}
+                await sleep(5000);
+                await p.screenshot({path:`${out}/${g}-${tag}-1.png`});
+                const w=vp.width,h=vp.height;
+                if(g==='zahmat-aldeera'){for(const [x,y] of [[.4,.8],[.5,.82],[.6,.8],[.45,.7],[.55,.75]]){await p.mouse.click(w*x,h*y);await sleep(900);}}
+                else if(g==='hurras-almamar'){await sleep(20000);}
+                else if(g==='sayarat-qitaliya'){await p.mouse.move(w*.2,h*.5);await p.mouse.down();await p.mouse.move(w*.25,h*.3,{steps:20});await sleep(4000);await p.mouse.up();}
+                else if(g==='nasma'){await p.mouse.move(w*.5,h*.5);await p.mouse.down();await sleep(5000);await p.mouse.up();await sleep(3000);}
+                else if(['alam-alqans','dawlat-aboden','alam-alhulm','harat-allail'].includes(g)){await p.mouse.click(w*.5,h*.5).catch(()=>{});await hold(p,'w',3500);await hold(p,'a',800);await hold(p,'w',2500);}
+                else{await sleep(4000);}
+                await p.screenshot({path:`${out}/${g}-${tag}-2.png`});
+                await sleep(6000);
+                await p.screenshot({path:`${out}/${g}-${tag}-3.png`});
+                await ctx.close();
+              }catch(e){console.log(g,tag,'ERROR',e.message);}
+            }
+          }
+          await b.close();
+          JS
+          mkdir -p "$GITHUB_WORKSPACE/capture" && node cap.mjs "$GITHUB_WORKSPACE/capture"
+      - name: Commit screenshots to this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capture && git commit -m 'Capture screenshots [skip ci]' && git push origin HEAD:${GITHUB_REF_NAME}
