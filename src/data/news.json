@@ -2,6 +2,12 @@
   "_note": "Owner request 2026-10-21: a «جديد» bar above the header on the home page only, showing the latest additions (newest first), no close button. To add one, put it first: {\"title\":\"\",\"line\":\"\",\"href\":\"<route>/\",\"image\":\"assets/...\"}. Add the English of title/line to i18n-en.json.",
   "items": [
     {
+      "title": "تحدّى عيونك على التلفزيون",
+      "line": "لعبة عائلية جديدة: عيونك ضد عيونهم… مين يلقطها أول؟",
+      "href": "family/",
+      "image": "assets/family/eyes-play.webp"
+    },
+    {
       "title": "معرض الاستديو",
       "line": "قسم جديد: مشاهد وشخصيات وحزم أصول من ورشة الاستديو",
       "href": "gallery/",
@@ -12,12 +18,6 @@
       "line": "دولة عبودين وعالم القنص وحارة الليل ونسمة وغيرها",
       "href": "games/#web",
       "image": "assets/posters/dawlat-aboden-keyart.webp"
-    },
-    {
-      "title": "ألعاب العائلة",
-      "line": "قسم جديد: العبوا سوا على التلفزيون والجوال",
-      "href": "family/",
-      "image": "assets/family/matbakh-play.webp"
     }
   ]
 }
