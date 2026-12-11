@@ -3,8 +3,8 @@
   "items": [
     {
       "slug": "matbakh",
-      "title": "مطبخ أم ناصر",
-      "titleEn": "Umm Nasser's Kitchen",
+      "title": "مطبخ جدتي",
+      "titleEn": "Grandma's Kitchen",
       "url": "https://3wasfnjd.github.io/Aboden-fun/games/matbakh/",
       "line": "لعبة طبخ جماعية: التلفزيون مطبخ، وجوالاتكم أركانه.",
       "points": [
@@ -14,15 +14,15 @@
       ],
       "play": {
         "src": "assets/family/matbakh-play.webp",
-        "alt": "مطبخ أم ناصر على التلفزيون: أم ناصر جنب القدر والطلبات فوق"
+        "alt": "مطبخ جدتي على التلفزيون: الجدة جنب القدر والطلبات فوق"
       },
       "lobby": {
         "src": "assets/family/matbakh-lobby.webp",
-        "alt": "شاشة دخول مطبخ أم ناصر على التلفزيون: رمز QR ورمز الغرفة وأسماء الطباخين"
+        "alt": "شاشة دخول مطبخ جدتي على التلفزيون: رمز QR ورمز الغرفة وأسماء الطباخين"
       },
       "phone": {
         "src": "assets/family/matbakh-phone.webp",
-        "alt": "جوال لاعب في مطبخ أم ناصر: أزرار المكونات"
+        "alt": "جوال لاعب في مطبخ جدتي: أزرار المكونات"
       },
       "players": "حتى 8 لاعبين"
     },
