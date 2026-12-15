@@ -1097,6 +1097,74 @@
     "title": "حارة الليل | عبودين قيمز"
    },
    "source": "Owner, 2026-12-10: inventory picks «أ) كلها باستثناء 10 نقطة و 12 صدى». Copied as-is from the owner's own Claude artifact into public/lab/harat-allail/; text from the game's own screens; images are captures of that build taken through a GitHub Actions run on 2026-12-10."
+  },
+  {
+   "slug": "zahmat-alalab",
+   "platform": "web",
+   "title": "زحمة الألعاب",
+   "titleEn": "Toy Jam",
+   "description": "رتّب السيارات… وفضّ الزحمة! لغز للجوال: السيارة تلف على الحلبة وتدخل العمود اللي بلونها، وكل ٤ بنفس اللون تختفي. ١٠٠ مرحلة في ١٠ عوالم.",
+   "released": "2026-12-15",
+   "webUrl": "https://3wasfnjd.github.io/Aboden-fun/games/parking/",
+   "genre": "ألغاز",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/zahmat-alalab-keyart.webp",
+    "alt": "شاشة بداية زحمة الألعاب: «رتّب السيارات… وفضّ الزحمة!» وسيارات ألعاب على حلبة، وزر «ابدأ اللعب»",
+    "w": 860,
+    "h": 1864
+   },
+   "page": {
+    "kicker": "TOY JAM / WEB",
+    "headline": "زحمة الألعاب.",
+    "tagline": "رتّب السيارات… وفضّ الزحمة!",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "١٠٠ مرحلة.",
+     "في ١٠ عوالم."
+    ],
+    "howTo": "اضغط على الطابور تحت: السيارة تلف وتدخل العمود اللي فوقه نفس لونها · كل ٤ بنفس اللون في عمود تختفي",
+    "body": [
+     "عشرة عوالم، ولكل عالم تحدي: صندوق الألعاب، وأرض الحلويات بسيارات مخفية، وشاطئ الرمل بحلبة ضيقة، والقطب الجليدي بأعمدة مجمّدة، ومحطة الفضاء بتحدي الوقت، والغابة بثلاث طوابير، والمدينة بالليل، والبركان."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال",
+     "انضافت للموقع: ١٥ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "زحمة الألعاب",
+    "supportLabel": "مساعدة بخصوص زحمة الألعاب",
+    "about": {
+     "title": [
+      "علقت الزحمة؟",
+      "عندك المطرقة."
+     ],
+     "paragraphs": [
+      "إذا ما قدرت ولا سيارة تدخل والحلبة امتلت، عندك المطرقة، ومكان زيادة بالحلبة، والتلميح، وإعادة المرحلة. ولكل مرحلة نجوم، والعملات تصرفها في المتجر."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/zahmat-alalab-shot-1.webp",
+      "alt": "خريطة العوالم: صندوق الألعاب وأرض الحلويات وشاطئ الرمل، وزر «العب مرحلة ١»"
+     },
+     {
+      "src": "assets/posters/zahmat-alalab-shot-2.webp",
+      "alt": "الحلبة حول الأعمدة: سيارات زرقاء وصفراء وحمراء، والطابور تحت"
+     },
+     {
+      "src": "assets/posters/zahmat-alalab-shot-3.webp",
+      "alt": "السيارات تلف على الحلبة وتدخل العمود اللي بلونها"
+     },
+     {
+      "src": "assets/posters/zahmat-alalab-shot-4.webp",
+      "alt": "«علقت الزحمة!» مع المطرقة ومكان زيادة بالحلبة وإعادة المرحلة"
+     }
+    ],
+    "tallShots": true,
+    "title": "زحمة الألعاب | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-15: «لعبة جديدة ابدا في رفعها وترتيبها https://3wasfnjd.github.io/Aboden-fun/games/parking/» (a phone-only game). Text from the game's own screens; images are captures of the published build taken through a GitHub Actions run on 2026-12-15."
   }
  ]
 }
