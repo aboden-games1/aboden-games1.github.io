@@ -28,17 +28,15 @@ jobs:
           const dump=async t=>{const d=await p.evaluate(()=>({title:document.title,text:document.body.innerText.slice(0,1800),btns:[...document.querySelectorAll('button,[role=button],a,[onclick]')].filter(e=>e.offsetParent).map(e=>`${e.tagName}#${e.id}.${(e.className+'').slice(0,40)}|${(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,30)}`).slice(0,40),canvas:[...document.querySelectorAll('canvas')].map(c=>c.width+'x'+c.height)})).catch(()=>({}));console.log('DUMP',t,JSON.stringify(d));};
           await p.goto(url,{waitUntil:'load',timeout:60000});await sleep(4000);
           await p.screenshot({path:`${out}/parking-home.png`});await dump('home');
-          await p.click('#pStart').catch(()=>{});await sleep(2500);
+          await p.mouse.click(214,818);await sleep(2500);
           await p.screenshot({path:`${out}/parking-map.png`});
           console.log('MAPTAIL',JSON.stringify(await p.evaluate(()=>document.body.innerText.slice(-900))));
-          const lv=p.locator('button:visible',{hasText:/^١$/});console.log('lvcount',await lv.count());
-          await lv.first().click({timeout:3000}).catch(e=>console.log('lv',e.message.slice(0,80)));await sleep(3000);
+          const xy=await p.evaluate(()=>{const e=[...document.querySelectorAll('body *')].find(e=>e.offsetParent&&e.innerText&&e.innerText.trim().startsWith('١')&&e.innerText.includes('☆')&&e.getBoundingClientRect().width<140);if(!e)return null;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,e.tagName+'.'+e.className];});
+          console.log('lvxy',JSON.stringify(xy));if(xy)await p.mouse.click(xy[0],xy[1]);await sleep(3500);
           await p.screenshot({path:`${out}/parking-l1-a.png`});await dump('level');
           console.log('ELEMS',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.offsetParent&&e.children.length===0&&e.getBoundingClientRect().width>20).slice(0,80).map(e=>{const r=e.getBoundingClientRect();return `${e.tagName}.${(e.className+'').slice(0,30)}@${r.x|0},${r.y|0},${r.width|0}x${r.height|0}|${(e.innerText||'').slice(0,15)}`}))));
           for(let step=0;step<36;step++){
-            const cars=p.locator('.car:visible, [data-car]:visible, .vehicle:visible');const c=await cars.count().catch(()=>0);
-            if(c){await cars.nth(Math.floor(Math.random()*c)).click({timeout:800,force:true}).catch(()=>{});}
-            else{await p.mouse.click(40+Math.random()*350,180+Math.random()*600).catch(()=>{});}
+            await p.mouse.click(40+Math.random()*350,200+Math.random()*560).catch(()=>{});
             await sleep(900);
             if(step%3===0){await p.screenshot({path:`${out}/parking-p${String(step).padStart(2,'0')}.png`});await dump('p'+step);}
           }
