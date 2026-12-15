@@ -1,0 +1,47 @@
+name: Capture parking game (temporary)
+# Temporary helper on the working branch only: opens the published phone game, explores it and commits screenshots.
+on:
+  push:
+    branches: [claude/check-repo-add-website-synq0r]
+    paths: ['.github/workflows/capture-game.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -1; npx playwright install --with-deps chromium 2>&1 | tail -1
+          cat > cap.mjs <<'JS'
+          import {chromium,devices} from 'playwright';
+          const out=process.argv[2],url='https://3wasfnjd.github.io/Aboden-fun/games/parking/';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+          const ctx=await b.newContext({...devices['iPhone 14 Pro Max'],viewport:{width:430,height:932},deviceScaleFactor:2});
+          const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,140)));
+          const dump=async t=>{const d=await p.evaluate(()=>({title:document.title,text:document.body.innerText.slice(0,1800),btns:[...document.querySelectorAll('button,[role=button],a,[onclick]')].filter(e=>e.offsetParent).map(e=>`${e.tagName}#${e.id}.${(e.className+'').slice(0,40)}|${(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,30)}`).slice(0,40),canvas:[...document.querySelectorAll('canvas')].map(c=>c.width+'x'+c.height)})).catch(()=>({}));console.log('DUMP',t,JSON.stringify(d));};
+          await p.goto(url,{waitUntil:'load',timeout:60000});await sleep(4000);
+          await p.screenshot({path:`${out}/parking-home.png`});await dump('home');
+          let n=0;
+          for(let step=0;step<40;step++){
+            const bt=p.locator('button:visible');const c=await bt.count().catch(()=>0);
+            const labels=c?await bt.allInnerTexts().catch(()=>[]):[];
+            const idx=labels.findIndex(t=>/ابدأ|العب|يلا|التالي|مرحلة|1|١|استمر|متابعة/.test(t));
+            if(step<3&&idx>=0){await bt.nth(idx).click({timeout:1000}).catch(()=>{});await sleep(1500);}
+            else{const vw=430,vh=932;await p.mouse.click(40+Math.random()*(vw-80),150+Math.random()*(vh-300)).catch(()=>{});await sleep(700);}
+            if(step%4===0){await p.screenshot({path:`${out}/parking-${String(step).padStart(2,'0')}.png`});await dump('s'+step);}
+          }
+          await b.close();
+          JS
+          mkdir -p "$GITHUB_WORKSPACE/capture" && node cap.mjs "$GITHUB_WORKSPACE/capture"
+      - name: Commit screenshots to this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capture && git commit -m 'Capture screenshots [skip ci]' && git push origin HEAD:${GITHUB_REF_NAME}
