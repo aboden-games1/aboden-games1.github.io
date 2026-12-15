@@ -334,5 +334,30 @@
     "source": "viewer-capture",
     "sha256": "e87cfd4c733c0eeae0d1fe8f6bd0a0027105f05077a840f14c0972f367250bcb",
     "note": "Capture of the studio gallery viewer public/lab/studio/wujooh/ (copied as-is from the owner's artifact), taken 2026-12-10 by a GitHub Actions run in Chromium at 1280x720, about 23 s after opening. No editing."
+  },
+  "zahmat-alalab-keyart.webp": {
+    "source": "game-capture",
+    "sha256": "7246ad7becca1c0c3d4c3cd2838907e6cdab5e7844b5d10a26029559ae9ea2eb",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
+  },
+  "zahmat-alalab-shot-1.webp": {
+    "source": "game-capture",
+    "sha256": "5702e3b65b743bc04286bae99b63aa11fee1744f74e95b076da6aa0d793ef961",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
+  },
+  "zahmat-alalab-shot-2.webp": {
+    "source": "game-capture",
+    "sha256": "8dfa1243106d3d2811cc2deb1afbc5824ae300de01c4569cd6f19fa31d771cc9",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
+  },
+  "zahmat-alalab-shot-3.webp": {
+    "source": "game-capture",
+    "sha256": "3a01d15eb875ae82aa4f26faf27bf5533db784daf23ffa3a2262596bd7f7741a",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
+  },
+  "zahmat-alalab-shot-4.webp": {
+    "source": "game-capture",
+    "sha256": "8a3248dd7484e1863caeca3d8f86f045b92e3cdf391d2efad8936b2a207e2400",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
   }
 }
