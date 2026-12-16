@@ -359,5 +359,10 @@
     "source": "game-capture",
     "sha256": "8a3248dd7484e1863caeca3d8f86f045b92e3cdf391d2efad8936b2a207e2400",
     "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/parking/ on a 430x932 phone viewport at 2x, taken 2026-12-15 by a GitHub Actions run. No editing."
+  },
+  "gallery/tatees.webp": {
+    "source": "viewer-capture",
+    "sha256": "ed24efdd995f3779d9875abb9f9ddbbe7dba37e56ef8afa38c0370eb824db3a2",
+    "note": "Capture of the published scene https://3wasfnjd.github.io/Aboden-fun/games/tatees/ in Chromium at 1280x720, taken 2026-12-16 by a GitHub Actions run after it loaded. No editing."
   }
 }
