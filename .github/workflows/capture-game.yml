@@ -1,0 +1,45 @@
+name: Capture tatees scene (temporary)
+# Temporary helper on the working branch only: opens the published scene, captures it and commits screenshots.
+on:
+  push:
+    branches: [claude/check-repo-add-website-synq0r]
+    paths: ['.github/workflows/capture-game.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -1; npx playwright install --with-deps chromium 2>&1 | tail -1
+          cat > cap.mjs <<'JS'
+          import {chromium,devices} from 'playwright';
+          const out=process.argv[2],url='https://3wasfnjd.github.io/Aboden-fun/games/tatees/';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const dump=async(p,t)=>{const d=await p.evaluate(()=>({title:document.title,desc:(document.querySelector('meta[name=description]')||{}).content,text:document.body.innerText.slice(0,2000),btns:[...document.querySelectorAll('button,[role=button],a')].filter(e=>e.offsetParent).map(e=>`${e.tagName}#${e.id}|${(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,30)}`).slice(0,40)})).catch(()=>({}));console.log('DUMP',t,JSON.stringify(d));};
+          for(const [tag,opt] of [['desk',{viewport:{width:1280,height:720}}],['phone',{...devices['iPhone 14 Pro Max'],viewport:{width:430,height:932},deviceScaleFactor:2}]]){
+            const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+            const p=await (await b.newContext(opt)).newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,140)));
+            try{
+              await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});await sleep(12000);
+              await p.screenshot({path:`${out}/tatees-${tag}-1.png`,timeout:90000});await dump(p,tag+'-1');
+              if(tag==='desk'){const bt=p.locator('button:visible');const n=await bt.count();const t=await bt.allInnerTexts();console.log('BTNS',JSON.stringify(t));
+                const i=t.findIndex(x=>/ابدأ|ابدا|يلا|ادخل|انطلق|شغّل|▶/.test(x));if(i>=0){await bt.nth(i).click({timeout:3000}).catch(()=>{});await sleep(6000);}
+                await p.screenshot({path:`${out}/tatees-${tag}-2.png`,timeout:90000});await dump(p,tag+'-2');
+                await sleep(8000);await p.screenshot({path:`${out}/tatees-${tag}-3.png`,timeout:90000});}
+            }catch(e){console.log('ERROR',e.message.slice(0,200));}
+            await b.close();
+          }
+          JS
+          mkdir -p "$GITHUB_WORKSPACE/capture" && node cap.mjs "$GITHUB_WORKSPACE/capture"
+      - name: Commit screenshots to this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capture && git commit -m 'Capture screenshots [skip ci]' && git push origin HEAD:${GITHUB_REF_NAME}
