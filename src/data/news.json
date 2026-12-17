@@ -2,6 +2,12 @@
   "_note": "Owner request 2026-10-21: a «جديد» bar above the header on the home page only, showing the latest additions (newest first), no close button. To add one, put it first: {\"title\":\"\",\"line\":\"\",\"href\":\"<route>/\",\"image\":\"assets/...\"}. Add the English of title/line to i18n-en.json.",
   "items": [
     {
+      "title": "حلبة التصادم",
+      "line": "لعبة عائلية جديدة: صدم… ارمِ… وخلك آخر سيارة في الحلبة",
+      "href": "family/",
+      "image": "assets/family/clash-play.webp"
+    },
+    {
       "title": "وش هذا؟",
       "line": "لعبة عائلية جديدة: حقق في الصورة من قريب… وأول محقق يعرفها يحل القضية",
       "href": "family/",
@@ -12,12 +18,6 @@
       "line": "لعبة جوال جديدة: رتّب السيارات… وفضّ الزحمة!",
       "href": "games/zahmat-alalab/",
       "image": "assets/posters/zahmat-alalab-keyart.webp"
-    },
-    {
-      "title": "تحدّى عيونك على التلفزيون",
-      "line": "لعبة عائلية جديدة: عيونك ضد عيونهم… مين يلقطها أول؟",
-      "href": "family/",
-      "image": "assets/family/eyes-play.webp"
     }
   ]
 }
