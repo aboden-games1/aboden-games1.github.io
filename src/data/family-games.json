@@ -125,6 +125,33 @@
         "src": "assets/family/eyes-phone.webp",
         "alt": "جوال لاعب في تحدّى عيونك: أرقام الجواب ورسالة «صح!»"
       }
+    },
+    {
+      "slug": "guess",
+      "title": "وش هذا؟",
+      "titleEn": "Wesh Hatha?",
+      "url": "https://3wasfnjd.github.io/Aboden-fun/games/guess/",
+      "players": "حتى 10 لاعبين",
+      "line": "حقق في الصورة من قريب… وأول محقق يعرفها يحل القضية",
+      "points": [
+        "تطلع صورة من قريب جداً داخل العدسة بالتلفزيون، وعشر قضايا في كل تحقيق.",
+        "اختر اسمها من الأوراق الأربع بجوالك: أول واحد يختار الصح ياخذ القضية، وكل ما أسرع نقاط أكثر.",
+        "اللي يغلط يتقفل لين القضية الجاية."
+      ],
+      "play": {
+        "src": "assets/family/guess-play.webp",
+        "alt": "وش هذا؟ على التلفزيون: العدسة على خطوط حمار وحشي والأوراق الأربع بالأسماء"
+      },
+      "lobby": {
+        "src": "assets/family/guess-lobby.webp",
+        "alt": "شاشة دخول وش هذا؟ على التلفزيون: رمز QR ورمز القضية وأسماء المحققين"
+      },
+      "phone": {
+        "src": "assets/family/guess-phone.webp",
+        "alt": "جوال محقق في وش هذا؟: الأوراق الأربع بالأسماء"
+      },
+      "credit": "الصورة اللي في العدسة مقصوصة من صورة «Equus zebra hartmannae - Etosha 2015» للمصوّر Yathin S Krishnappa، برخصة CC BY-SA 4.0. صور اللعبة كلها من ويكيميديا كومنز، كل صورة برخصتها.",
+      "creditUrl": "https://3wasfnjd.github.io/Aboden-fun/games/guess/credits.html"
     }
   ]
 }
