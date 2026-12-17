@@ -113,7 +113,7 @@ test('games open in their own tab (owner 2026-11-07); old play pages forward the
   const en=toEnglish(html);assert.match(en,/<html lang="en"/);
   assert.equal((en.replace(/<a class="lang-switch"[^>]*>عربي<\/a>/,'').replace(/<[^>]*>/g,' ').match(/[\u0600-\u06FF]/g)||[]).length,0);
  }
- for(const html of [renderHome(),renderGames(),renderFamily(),...games.map(p=>renderProject(p))]){assert.doesNotMatch(html,/href="https?:\/\/(?:www\.)?github\.com/);for(const m of html.matchAll(/href="(https:\/\/3wasfnjd\.github\.io\/[^"]*)"([^>]*)>/g))assert.match(m[2],/target="_blank" rel="noopener noreferrer" data-play=/);}
+ for(const html of [renderHome(),renderGames(),renderFamily(),...games.map(p=>renderProject(p))]){assert.doesNotMatch(html,/href="https?:\/\/(?:www\.)?github\.com/);for(const m of html.matchAll(/href="(https:\/\/3wasfnjd\.github\.io\/[^"]*)"([^>]*)>/g))if(!m[1].endsWith('/credits.html'))assert.match(m[2],/target="_blank" rel="noopener noreferrer" data-play=/);}
 });
 test('search: sitemap lists every indexable page in both languages, play pages stay noindex, JSON-LD is safe',async()=>{
  const {sitemapRoutes,renderSitemap,renderStudioPlay,renderStudioGame,studioGames}=await import('../src/lib/site.ts');

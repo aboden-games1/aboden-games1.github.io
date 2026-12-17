@@ -705,7 +705,6 @@
   "شاشة دخول بلوت على التلفزيون: رمز QR ورمز المجلس والجلسة": "Baloot join screen on the TV: QR code, majlis code and the seating",
   "جوال لاعب في بلوت: الورق في يده والأوراق اللي انلعبت": "A player's phone in Baloot: the hand of cards and the cards just played",
   "افتح رابط اللعبة على التلفزيون أو أي شاشة كبيرة، واختر إن هذا الجهاز هو التلفزيون.": "Open the game's link on the TV or any big screen, and choose that this device is the TV.",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot and Tahadda Uyunak. The TV is the game screen and the phone is the controller.",
   "مجانية · تنلعب في المتصفح · جوال وكمبيوتر": "Free · plays in the browser · phone and computer",
   "انضافت للموقع: ١٠ ديسمبر ٢٠٢٦": "Added to the site: 10 December 2026",
   "لغز زحمة: الركاب بالموقف ينتظرون، طلّع المركبات من الزحمة ووصّل كل واحد للمركبة اللي بلونه.": "A traffic-jam puzzle: passengers wait at the stop. Get the vehicles out of the jam and bring each passenger to the vehicle of their colour.",
@@ -962,6 +961,19 @@
   "العب زحمة الألعاب | عبودين قيمز": "Play Toy Jam | Aboden Games",
   "→ زحمة الألعاب": "← Toy Jam",
   "طعس التحدي": "The Challenge Dune",
-  "صندوق عرض داخل بيت شعر: الباترول واللاندكروزر والهايلكس يطعّسون على الطعس، والجمهور فوق القمة يشجّع ويهرب من طريقها.": "A display box inside a Bedouin tent: a Patrol, a Land Cruiser and a Hilux climb the dune while the crowd on the summit cheers and runs out of their way."
+  "صندوق عرض داخل بيت شعر: الباترول واللاندكروزر والهايلكس يطعّسون على الطعس، والجمهور فوق القمة يشجّع ويهرب من طريقها.": "A display box inside a Bedouin tent: a Patrol, a Land Cruiser and a Hilux climb the dune while the crowd on the summit cheers and runs out of their way.",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak and Wesh Hatha?. The TV is the game screen and the phone is the controller.",
+  "وش هذا؟": "Wesh Hatha?",
+  "حتى 10 لاعبين": "Up to 10 players",
+  "حقق في الصورة من قريب… وأول محقق يعرفها يحل القضية": "Investigate the picture up close… the first detective to name it solves the case",
+  "تطلع صورة من قريب جداً داخل العدسة بالتلفزيون، وعشر قضايا في كل تحقيق.": "An extreme close-up appears in the magnifying glass on the TV, with ten cases in every investigation.",
+  "اختر اسمها من الأوراق الأربع بجوالك: أول واحد يختار الصح ياخذ القضية، وكل ما أسرع نقاط أكثر.": "Pick its name from the four notes on your phone: the first right answer takes the case, and the faster you are, the more points.",
+  "اللي يغلط يتقفل لين القضية الجاية.": "A wrong answer locks you out until the next case.",
+  "وش هذا؟ على التلفزيون: العدسة على خطوط حمار وحشي والأوراق الأربع بالأسماء": "Wesh Hatha? on the TV: the magnifying glass on zebra stripes and the four name notes",
+  "شاشة دخول وش هذا؟ على التلفزيون: رمز QR ورمز القضية وأسماء المحققين": "Wesh Hatha? join screen on the TV: QR code, case code and the detectives' names",
+  "جوال محقق في وش هذا؟: الأوراق الأربع بالأسماء": "A detective's phone in Wesh Hatha?: the four name notes",
+  "الصورة اللي في العدسة مقصوصة من صورة «Equus zebra hartmannae - Etosha 2015» للمصوّر Yathin S Krishnappa، برخصة CC BY-SA 4.0. صور اللعبة كلها من ويكيميديا كومنز، كل صورة برخصتها.": "The picture in the magnifying glass is cropped from “Equus zebra hartmannae - Etosha 2015” by Yathin S Krishnappa, licensed CC BY-SA 4.0. All the game's pictures come from Wikimedia Commons, each under its own licence.",
+  "حقوق الصور": "Picture credits",
+  "لعبة عائلية جديدة: حقق في الصورة من قريب… وأول محقق يعرفها يحل القضية": "New family game: investigate the picture up close… the first detective to name it solves the case"
  }
 }
