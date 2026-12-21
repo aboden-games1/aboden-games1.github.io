@@ -992,7 +992,6 @@
   "شاشة دخول سباق الجسور على التلفزيون: رمز QR ورمز السباق وأسماء السائقين": "Bridge Race join screen on the TV: QR code, race code and the drivers' names",
   "جوال سائق في سباق الجسور: اختيار لون السيارة وعدد البوتات": "A driver's phone in Bridge Race: choosing the car colour and the number of bots",
   "لعبة عائلية جديدة: سيارات صغيرة… جسور معلّقة… لا تطيح!": "New family game: tiny cars… hanging bridges… don't fall!",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race and La Yfajronak. The TV is the game screen and the phone is the controller.",
   "لا يفجرونك": "La Yfajronak",
   "انفخ عشان ترتفع، واسحب عشان تورّطهم!": "Blow to rise, and pull to get them in trouble!",
   "اضغط باستمرار عشان ترتفع، وارفع إصبعك عشان تنزل، واسحب اللي مربوطين فيك نحو العوائق.": "Hold to rise, lift your finger to drop, and pull the players tied to you into the obstacles.",
@@ -1001,6 +1000,17 @@
   "لا يفجرونك على التلفزيون: شخصيات معلّقة ببالونات ومربوطة بحبال فوق السطوح، ورسالة «عبودين سبق ناصر!»": "La Yfajronak on the TV: characters hanging from balloons, tied together by ropes above the rooftops, with the message “Aboden passed Nasser!”",
   "شاشة دخول لا يفجرونك على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Yfajronak join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
   "جوال لاعب في لا يفجرونك: زر «انفخ» وزر «اسحب» ومهمة سرية": "A player's phone in La Yfajronak: the “Blow” and “Pull” buttons and a secret mission",
-  "لعبة عائلية جديدة: انفخ عشان ترتفع، واسحب عشان تورّطهم!": "New family game: blow to rise, and pull to get them in trouble!"
+  "لعبة عائلية جديدة: انفخ عشان ترتفع، واسحب عشان تورّطهم!": "New family game: blow to rise, and pull to get them in trouble!",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak and Ruklat Al-Hara. The TV is the game screen and the phone is the controller.",
+  "ركلات الحارة": "Ruklat Al-Hara",
+  "حتى 6 لاعبين": "Up to 6 players",
+  "ضربات جزاء عائلية… التلفزيون ملعب والجوال قدمك": "Family penalty kicks… the TV is the pitch and your phone is your foot",
+  "اختر الزاوية من جوالك: ٦ زوايا في المرمى، والعليا نقاطها أكثر.": "Pick your corner on your phone: 6 spots in the goal, and the top ones score more.",
+  "وقّف عداد القوة بالمنطقة الذهبية لضربة مثالية، والزيادة فوق العارضة. والحارس يحفظ الزاوية اللي تكررها!": "Stop the power meter in the gold zone for a perfect shot; too much goes over the bar. And the keeper remembers the corner you repeat!",
+  "وأنت تنتظر توقّع وين بيسدد غيرك واكسب نقاط. ٥ ركلات لكل لاعب، وبعدها موت مفاجئ.": "While you wait, guess where the others will shoot and earn points. 5 kicks each, then sudden death.",
+  "ركلات الحارة على التلفزيون: هدف بضربة مثالية وكلمة «قووون!» والحارس طاير": "Ruklat Al-Hara on the TV: a goal from a perfect shot, the word “Goooal!” and the keeper diving",
+  "شاشة دخول ركلات الحارة على التلفزيون: رمز QR ورمز الغرفة وطريقة اللعب وأسماء اللاعبين": "Ruklat Al-Hara join screen on the TV: QR code, room code, how to play and the players' names",
+  "جوال لاعب في ركلات الحارة: المرمى بزواياه الست ونقاط كل زاوية": "A player's phone in Ruklat Al-Hara: the goal with its six corners and the points for each",
+  "لعبة عائلية جديدة: ضربات جزاء… التلفزيون ملعب والجوال قدمك": "New family game: penalty kicks… the TV is the pitch and your phone is your foot"
  }
 }
