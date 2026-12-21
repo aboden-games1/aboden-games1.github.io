@@ -37,3 +37,9 @@ printf 'DASHBOARD_PASSWORD=test-pass\nDEV_ORIGIN=http://localhost:8765\n' > .dev
 npx wrangler dev --port 8787   # dashboard: http://127.0.0.1:8787/dashboard (aboden / test-pass)
 npm test
 ```
+
+## What the dashboard lists
+
+Web and Meta Quest games (`studio-games.json`, live catalog games), the family TV games (`family-games.json`) and the
+studio gallery viewers (`studio-gallery.json`). Family games and gallery viewers have no page of their own, so only their
+«افتح» presses are counted (`/play/<slug>/` and `/play/studio-<slug>/`).

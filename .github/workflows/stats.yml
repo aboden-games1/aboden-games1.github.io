@@ -9,6 +9,8 @@ on:
       - 'src/data/studio-games.json'
       - 'src/data/catalog.json'
       - 'src/data/roblox-maps.json'
+      - 'src/data/family-games.json'
+      - 'src/data/studio-gallery.json'
       - 'src/data/stats.json'
       - '.github/workflows/stats.yml'
   workflow_dispatch:

@@ -1,6 +1,8 @@
 // Pure helpers for the stats Worker (kept apart: a Worker module may only export handlers and classes).
 import studio from '../../src/data/studio-games.json' with { type: 'json' };
 import catalog from '../../src/data/catalog.json' with { type: 'json' };
+import family from '../../src/data/family-games.json' with { type: 'json' };
+import gallery from '../../src/data/studio-gallery.json' with { type: 'json' };
 
 export const ORIGINS = ['https://abodengames.com', 'https://www.abodengames.com'];
 export const LIVE_WINDOW = 150; // seconds since the last heartbeat that still count as «on the site now»
@@ -13,6 +15,10 @@ export const daysAgo = (ms, n) => dayOf(ms - n * 86400000);
 export function games() {
   const list = studio.games.map(g => ({ slug: g.slug, title: g.title, titleEn: g.titleEn, platform: g.platform, image: g.spotlight?.art?.src || g.keyArt.src, page: `/games/${g.slug}/`, play: g.webUrl ? `/play/${g.slug}/` : null }));
   for (const p of catalog) if (p.category === 'games' && p.liveUrl) list.push({ slug: p.slug, title: p.title, titleEn: p.titleEn, platform: 'web', image: p.cover, page: `/projects/${p.slug}/`, play: `/play/${p.slug}/` });
+  // Family TV games (/family/, 2026-12-10) and studio gallery viewers (/gallery/): no page of their own, so only their
+  // «افتح» presses count (the site sends them as /play/<slug>/ and /play/studio-<slug>/).
+  for (const g of family.items) list.push({ slug: g.slug, title: g.title, titleEn: g.titleEn, platform: 'tv', image: g.play.src, page: null, play: `/play/${g.slug}/` });
+  for (const grp of gallery.groups) for (const m of grp.items) list.push({ slug: `studio-${m.slug}`, title: m.title, titleEn: grp.title, platform: 'gallery', image: `assets/gallery/${m.slug}.webp`, page: null, play: `/play/studio-${m.slug}/` });
   return list;
 }
 

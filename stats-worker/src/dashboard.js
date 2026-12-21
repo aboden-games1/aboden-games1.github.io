@@ -48,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;marg
 .game.on{border-color:rgba(52,211,153,.55);box-shadow:0 0 0 1px rgba(52,211,153,.25),0 10px 30px rgba(52,211,153,.08)}
 .cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1730}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover .plat{position:absolute;top:10px;inset-inline-start:10px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(10,18,36,.82);backdrop-filter:blur(4px)}
-.plat.web{color:var(--blue)}.plat.quest{color:#9db7ff}
+.plat.web{color:var(--blue)}.plat.quest{color:#9db7ff}.plat.tv{color:#fbbf24}.plat.gallery{color:#f0abfc}
 .cover .livebadge{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--green);color:#052e1f}
 .game h3{font-size:16px;padding:12px 14px 4px}.game h3 span{font-size:12px;color:var(--muted);font-weight:500;margin-inline-start:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 14px 14px;margin-top:auto}
@@ -128,10 +128,11 @@ const RANGE={today:'اليوم',week:'آخر ٧ أيام',month:'آخر ٣٠ ي�
 let regions;try{regions=new Intl.DisplayNames(['ar'],{type:'region'});}catch{}
 const flag=c=>/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'🏳️';
 const country=c=>c==='??'?'🏳️ غير معروف':flag(c)+' '+(regions?.of(c)||c);
+const PLAT={web:'ويب',quest:'Meta Quest',tv:'تلفزيون + جوال',gallery:'المعرض'};
 const DEVICES={mobile:'📱 جوال',desktop:'💻 كمبيوتر',tablet:'📲 تابلت',quest:'🥽 نظارة Meta Quest'};
 const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
 function bars(id,rows,label){const max=Math.max(1,...rows.map(r=>r.n));$(id).innerHTML=rows.length?rows.map(r=>'<li><span class="lbl" title="'+esc(label(r))+'">'+esc(label(r))+'</span><span class="track"><span class="fill" style="width:'+(r.n/max*100).toFixed(1)+'%"></span></span><span class="n">'+fmt(r.n)+'</span></li>').join(''):'<li class="muted">ما فيه بيانات للحين</li>';}
-function pageName(route){const g=data.games.find(g=>g.page===route||g.play===route);if(g)return (g.play===route?'▶ ':'')+g.title;return {'/':'الرئيسية','/games/':'الألعاب','/ar/':'الواقع المعزز','/roblox/':'روبلوكس','/studio/':'الاستديو','/team/':'الفريق','/support/':'الدعم','/contact/':'تواصل معنا'}[route]||route;}
+function pageName(route){const g=data.games.find(g=>g.page===route||g.play===route);if(g)return (g.play===route?'▶ ':'')+g.title;return {'/':'الرئيسية','/games/':'الألعاب','/ar/':'الواقع المعزز','/roblox/':'روبلوكس','/studio/':'الاستديو','/team/':'الفريق','/support/':'الدعم','/contact/':'تواصل معنا','/family/':'ألعاب العائلة','/gallery/':'معرض الاستديو'}[route]||route;}
 function chart(){
  const svg=document.querySelector('#chart svg'),W=svg.clientWidth||800,H=230,pad={t:14,b:26,l:6,r:34},d=data.daily,max=Math.max(4,...d.map(x=>Math.max(x.visits,x.views)));
  const step=Math.pow(10,Math.floor(Math.log10(max))),top=Math.ceil(max/step)*step,band=(W-pad.l-pad.r)/d.length,bw=Math.max(3,Math.min(18,band-4));
@@ -151,8 +152,8 @@ csvg.addEventListener('pointermove',e=>{const i=e.target.dataset?.i;if(i==null){
 csvg.addEventListener('pointerleave',()=>tip.style.display='none');
 function gameCard(g){
  const on=g.liveNow>0,quest=g.platform==='quest',r=range;
- const cells=[g.plays?['p',fmt(g.plays[r]),'مرات لعب']:null,g.minutes?['m',fmt(g.minutes[r]),'دقائق لعب']:null,['v',fmt(g.pageViews[r]),'زيارات صفحتها'],g.storeClicks?['s',fmt(r==='month'?g.storeClicks.month:g.storeClicks.week),'ضغطات المتجر']:null].filter(Boolean).slice(0,3);
- return '<article class="game'+(on?' on':'')+'"><div class="cover">'+(g.image?'<img src="'+SITE+esc(g.image)+'" alt="" loading="lazy"/>':'')+'<span class="plat '+(quest?'quest':'web')+'">'+(quest?'Meta Quest':'ويب')+'</span>'+(on?'<span class="livebadge"><span class="dot"></span>'+fmt(g.liveNow)+' يلعب الحين</span>':'')+'</div><h3>'+esc(g.title)+'<span>'+esc(g.titleEn||'')+'</span></h3><div class="stats">'+cells.map(c=>'<div class="'+c[0]+'"><b class="num">'+c[1]+'</b><small>'+c[2]+'</small></div>').join('')+'</div></article>';
+ const cells=[g.plays?['p',fmt(g.plays[r]),g.platform==='gallery'?'مرات فتح':'مرات لعب']:null,g.minutes?['m',fmt(g.minutes[r]),'دقائق لعب']:null,g.pageViews?['v',fmt(g.pageViews[r]),'زيارات صفحتها']:null,g.storeClicks?['s',fmt(r==='month'?g.storeClicks.month:g.storeClicks.week),'ضغطات المتجر']:null].filter(Boolean).slice(0,3);
+ return '<article class="game'+(on?' on':'')+'"><div class="cover">'+(g.image?'<img src="'+SITE+esc(g.image)+'" alt="" loading="lazy"/>':'')+'<span class="plat '+(PLAT[g.platform]?g.platform:'web')+'">'+(PLAT[g.platform]||'ويب')+'</span>'+(on?'<span class="livebadge"><span class="dot"></span>'+fmt(g.liveNow)+' يلعب الحين</span>':'')+'</div><h3>'+esc(g.title)+'<span>'+esc(g.titleEn||'')+'</span></h3><div class="stats">'+cells.map(c=>'<div class="'+c[0]+'"><b class="num">'+c[1]+'</b><small>'+c[2]+'</small></div>').join('')+'</div></article>';
 }
 function render(){
  if(!data)return;const t=data.totals[range],r=range,G=data.games;
@@ -162,10 +163,10 @@ function render(){
  $('n-play-chips').innerHTML=liveGames.map(g=>'<span class="chip">'+esc(g.title)+' · '+fmt(g.liveNow)+'</span>').join('')+data.roblox.filter(x=>x.playing).map(x=>'<span class="chip">'+esc(x.title)+' · '+fmt(x.playing)+'</span>').join('');
  document.querySelectorAll('.rl').forEach(e=>e.textContent=RANGE[r]);$('g-range').textContent=RANGE[r];
  $('t-visits').textContent=fmt(t.visits);$('t-views').textContent=fmt(t.views);
- $('t-plays').textContent=fmt(sum(G,g=>g.plays?.[r]));$('t-min').textContent=fmt(sum(G,g=>g.minutes?.[r]));
+ $('t-plays').textContent=fmt(sum(G,g=>g.platform==='gallery'?0:g.plays?.[r]));$('t-min').textContent=fmt(sum(G,g=>g.minutes?.[r]));
  $('t-store').textContent=fmt(sum(G,g=>g.storeClicks?.[r==='month'?'month':'week']));$('t-store-l').textContent=r==='month'?'آخر ٣٠ يوم':'آخر ٧ أيام';
  $('t-peak').textContent=fmt(data.peak.today);$('t-peak-l').textContent='أعلى تواجد اليوم · بالأسبوع '+fmt(data.peak.week);
- const score=g=>g.liveNow*1e6+(g.plays?.[r]||0)*1e3+g.pageViews[r];
+ const score=g=>g.liveNow*1e6+(g.plays?.[r]||0)*1e3+(g.pageViews?.[r]||0);
  const rows=[...G].sort((a,b)=>score(b)-score(a)),active=rows.filter(g=>score(g)>0),shown=showAll||active.length===0?rows:active;
  $('games').innerHTML=shown.map(g=>gameCard(g).replace('class="game','class="game'+(score(g)?'':' idle'))).join('');
  const hidden=rows.length-shown.length;$('more').hidden=!hidden&&!showAll;$('more').textContent=showAll?'إخفاء الألعاب بدون نشاط':'عرض باقي الألعاب ('+fmt(hidden)+' بدون نشاط '+RANGE[r]+')';

@@ -20,4 +20,8 @@ test('devices, Saudi days and the game list', () => {
   const kassab = games().find(g => g.slug === 'kassab');
   assert.deepEqual([kassab.page, kassab.play], ['/games/kassab/', '/play/kassab/']);
   assert.equal(games().find(g => g.slug === 'dahrooj-quest').play, null);
+  const ride = games().find(g => g.slug === 'ride');
+  assert.deepEqual([ride.platform, ride.page, ride.play], ['tv', null, '/play/ride/']);
+  const tatees = games().find(g => g.slug === 'studio-tatees');
+  assert.deepEqual([tatees.platform, tatees.play], ['gallery', '/play/studio-tatees/']);
 });
