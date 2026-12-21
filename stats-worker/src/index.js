@@ -67,11 +67,11 @@ export class Stats extends DurableObject {
       games: games().map(g => ({
         ...g,
         liveNow: g.play ? liveAt(g.play) : 0,
-        onPage: liveAt(g.page),
-        pageViews: { today: r1[g.page] || 0, week: r7[g.page] || 0, month: r30[g.page] || 0 },
+        onPage: g.page ? liveAt(g.page) : 0,
+        pageViews: g.page ? { today: r1[g.page] || 0, week: r7[g.page] || 0, month: r30[g.page] || 0 } : null,
         // a play = a «العب الآن» press (games open in their own tab since 2026-11-07) or an old /play/ page view
         plays: g.play ? { today: (r1[g.play] || 0) + clicks(e1, 'play', g.play), week: (r7[g.play] || 0) + clicks(e7, 'play', g.play), month: (r30[g.play] || 0) + clicks(e30, 'play', g.play) } : null,
-        minutes: g.play ? { today: Math.round((p1[g.play] || 0) / 60), week: Math.round((p7[g.play] || 0) / 60), month: Math.round((p30[g.play] || 0) / 60) } : null,
+        minutes: g.play && g.page ? { today: Math.round((p1[g.play] || 0) / 60), week: Math.round((p7[g.play] || 0) / 60), month: Math.round((p30[g.play] || 0) / 60) } : null,
         storeClicks: g.platform === 'quest' ? { week: clicks(e7, 'store', g.page), month: clicks(e30, 'store', g.page) } : null,
       })),
       pages: q('SELECT route, SUM(views) AS n FROM views WHERE day>=? GROUP BY route ORDER BY n DESC LIMIT 10', d7),
