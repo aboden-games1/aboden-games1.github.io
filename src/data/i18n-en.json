@@ -983,7 +983,6 @@
   "شاشة دخول حلبة التصادم على التلفزيون: رمز QR ورمز الحلبة وأسماء السائقين والأسلحة": "Clash Arena join screen on the TV: QR code, arena code, the drivers' names and the weapons",
   "جوال لاعب في حلبة التصادم: عصا التوجيه وزر «دفعة» وزر «ارمِ» بصاروخ موجّه": "A player's phone in Clash Arena: the steering stick, the “Boost” button and the “Throw” button with a homing missile",
   "لعبة عائلية جديدة: صدم… ارمِ… وخلك آخر سيارة في الحلبة": "New family game: bump… throw… and be the last car in the arena",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena and Bridge Race. The TV is the game screen and the phone is the controller.",
   "سباق الجسور": "Bridge Race",
   "سيارات صغيرة… جسور معلّقة… لا تطيح!": "Tiny cars… hanging bridges… don't fall!",
   "السيارة تسوق لحالها وتتفادى البراميل والهليكوبتر، وأنت اضغط على الشاشة بسرعة وبتكرار عشان تعبّي التيربو.": "The car drives itself and dodges the barrels and the helicopter; you tap the screen fast and again and again to fill the turbo.",
@@ -992,6 +991,16 @@
   "سباق الجسور على التلفزيون: سيارات صغيرة على جسر خشبي معلّق ورسالة «برق دفّ زعيم بالتيربو!»": "Bridge Race on the TV: tiny cars on a hanging wooden bridge and the message “Barq shoved Zaeem with the turbo!”",
   "شاشة دخول سباق الجسور على التلفزيون: رمز QR ورمز السباق وأسماء السائقين": "Bridge Race join screen on the TV: QR code, race code and the drivers' names",
   "جوال سائق في سباق الجسور: اختيار لون السيارة وعدد البوتات": "A driver's phone in Bridge Race: choosing the car colour and the number of bots",
-  "لعبة عائلية جديدة: سيارات صغيرة… جسور معلّقة… لا تطيح!": "New family game: tiny cars… hanging bridges… don't fall!"
+  "لعبة عائلية جديدة: سيارات صغيرة… جسور معلّقة… لا تطيح!": "New family game: tiny cars… hanging bridges… don't fall!",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race and La Yfajronak. The TV is the game screen and the phone is the controller.",
+  "لا يفجرونك": "La Yfajronak",
+  "انفخ عشان ترتفع، واسحب عشان تورّطهم!": "Blow to rise, and pull to get them in trouble!",
+  "اضغط باستمرار عشان ترتفع، وارفع إصبعك عشان تنزل، واسحب اللي مربوطين فيك نحو العوائق.": "Hold to rise, lift your finger to drop, and pull the players tied to you into the obstacles.",
+  "النجمة ٥ نقاط والتفجير بالسحب ١٥، وآخر ١٠ ثوانٍ النقاط تتضاعف. وإذا فرقع بالونك ترجع بعد ٣ ثوانٍ.": "A star is 5 points and a pop by pulling is 15, and points double in the last 10 seconds. If your balloon pops, you're back after 3 seconds.",
+  "٦ جولات، كل جولة دقيقة، بعوالم مثل «فوق الحارة» و«سوق الجمعة» و«مدينة الملاهي» و«الفضاء». وتقدرون تضيفون منافسين آليين.": "6 rounds of a minute each, in worlds such as Above the Neighbourhood, the Friday Market, the Funfair and Space. You can add bot rivals.",
+  "لا يفجرونك على التلفزيون: شخصيات معلّقة ببالونات ومربوطة بحبال فوق السطوح، ورسالة «عبودين سبق ناصر!»": "La Yfajronak on the TV: characters hanging from balloons, tied together by ropes above the rooftops, with the message “Aboden passed Nasser!”",
+  "شاشة دخول لا يفجرونك على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Yfajronak join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
+  "جوال لاعب في لا يفجرونك: زر «انفخ» وزر «اسحب» ومهمة سرية": "A player's phone in La Yfajronak: the “Blow” and “Pull” buttons and a secret mission",
+  "لعبة عائلية جديدة: انفخ عشان ترتفع، واسحب عشان تورّطهم!": "New family game: blow to rise, and pull to get them in trouble!"
  }
 }
