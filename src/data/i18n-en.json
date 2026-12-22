@@ -1001,7 +1001,6 @@
   "شاشة دخول لا يفجرونك على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Yfajronak join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
   "جوال لاعب في لا يفجرونك: زر «انفخ» وزر «اسحب» ومهمة سرية": "A player's phone in La Yfajronak: the “Blow” and “Pull” buttons and a secret mission",
   "لعبة عائلية جديدة: انفخ عشان ترتفع، واسحب عشان تورّطهم!": "New family game: blow to rise, and pull to get them in trouble!",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak and Ruklat Al-Hara. The TV is the game screen and the phone is the controller.",
   "ركلات الحارة": "Ruklat Al-Hara",
   "حتى 6 لاعبين": "Up to 6 players",
   "ضربات جزاء عائلية… التلفزيون ملعب والجوال قدمك": "Family penalty kicks… the TV is the pitch and your phone is your foot",
@@ -1011,6 +1010,16 @@
   "ركلات الحارة على التلفزيون: هدف بضربة مثالية وكلمة «قووون!» والحارس طاير": "Ruklat Al-Hara on the TV: a goal from a perfect shot, the word “Goooal!” and the keeper diving",
   "شاشة دخول ركلات الحارة على التلفزيون: رمز QR ورمز الغرفة وطريقة اللعب وأسماء اللاعبين": "Ruklat Al-Hara join screen on the TV: QR code, room code, how to play and the players' names",
   "جوال لاعب في ركلات الحارة: المرمى بزواياه الست ونقاط كل زاوية": "A player's phone in Ruklat Al-Hara: the goal with its six corners and the points for each",
-  "لعبة عائلية جديدة: ضربات جزاء… التلفزيون ملعب والجوال قدمك": "New family game: penalty kicks… the TV is the pitch and your phone is your foot"
+  "لعبة عائلية جديدة: ضربات جزاء… التلفزيون ملعب والجوال قدمك": "New family game: penalty kicks… the TV is the pitch and your phone is your foot",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara and La Tayyeh-ha!. The TV is the game screen and the phone is the controller.",
+  "لا تطيّحها!": "La Tayyeh-ha!",
+  "سباق الشاي: وازن كوبك بزرّين بس!": "The tea race: balance your glass with just two buttons!",
+  "إذا راح الكوب يمين اضغط يسار، وارفع إصبعك لما يرجع فوق العلامة الخضراء.": "If the glass tips right, press left, and lift your finger once it is back over the green mark.",
+  "انتبه للمطبّات وهبّة الهوا وخبطة جارك. وثبّت الكوب بالنص وقت «هديّة البرّاد» عشان تكسب ٢٤ نقطة، وآخر عشر ثواني بدبل النقاط!": "Watch out for bumps, gusts of wind and your neighbour's knock. Hold the glass in the middle during “the teapot's gift” to win 24 points, and the last ten seconds score double!",
+  "٦ جولات، مثل «سوق الليل» و«حارة الطين» و«درب النخيل» و«زحمة العصر»، وأعلى مجموع بطل الشاي. وتقدرون تضيفون بوتات.": "6 rounds, such as the Night Market, the Mud Quarter, the Palm Path and the Afternoon Rush; the highest total is the Tea Champion. You can add bots.",
+  "لا تطيّحها! على التلفزيون: أربع شخصيات تركض وكل واحد شايل صينية فوقها كوب شاي، ورسالة «هديّة البرّاد! ثبّت الكوب بالنص»": "La Tayyeh-ha! on the TV: four characters running, each carrying a tray with a glass of tea, and the message “The teapot's gift! Hold the glass in the middle”",
+  "شاشة دخول لا تطيّحها! على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Tayyeh-ha! join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
+  "جوال لاعب في لا تطيّحها!: زرّا «يسار» و«يمين» والمركز": "A player's phone in La Tayyeh-ha!: the “Left” and “Right” buttons and the position",
+  "لعبة عائلية جديدة: سباق الشاي… وازن كوبك بزرّين بس!": "New family game: the tea race… balance your glass with just two buttons!"
  }
 }
