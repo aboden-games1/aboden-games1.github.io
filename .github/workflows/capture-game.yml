@@ -1,0 +1,57 @@
+name: Capture tartasha family game (temporary)
+# Temporary helper on the working branch only: plays the published family game with a TV and two phones and commits screenshots.
+on:
+  push:
+    branches: [claude/check-repo-add-website-synq0r]
+    paths: ['.github/workflows/capture-game.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/cap && cd /tmp/cap && npm init -y >/dev/null; npm i playwright@1.56.1 2>&1 | tail -1; npx playwright install --with-deps chromium 2>&1 | tail -1
+          cat > cap.mjs <<'JS'
+          import {chromium} from 'playwright';
+          const out=process.argv[2],url='https://3wasfnjd.github.io/Aboden-fun/games/tartasha/';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+          const dump=async(pg,t)=>{const d=await pg.evaluate(()=>({text:document.body.innerText.slice(0,1500),btns:[...document.querySelectorAll('button,input,a')].filter(e=>e.offsetParent).map(e=>`${e.tagName}#${e.id}|${(e.innerText||e.placeholder||e.getAttribute('aria-label')||'').trim().slice(0,30)}`).slice(0,40)})).catch(()=>({}));console.log('DUMP',t,JSON.stringify(d));};
+          const tv=await (await b.newContext({viewport:{width:1280,height:720}})).newPage();
+          tv.on('pageerror',e=>console.log('TVERR',e.message.slice(0,140)));
+          await tv.goto(url,{waitUntil:'load',timeout:90000});await sleep(7000);
+          await tv.mouse.click(640,360);await sleep(1500);
+          await tv.screenshot({path:`${out}/tt-tv-home.png`});await dump(tv,'tv-home');
+          let code='';for(let k=0;k<10&&!/^[A-Z0-9]{4,6}$/.test(code);k++){code=(await tv.locator('#code').innerText().catch(()=>'')).trim();await sleep(1000);}console.log('CODE',code);
+          const phones=[];
+          for(const name of ['ناصر','جود']){
+            const p=await (await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true})).newPage();
+            await p.goto(url+'?join='+code,{waitUntil:'load',timeout:90000});await sleep(4000);await dump(p,'phone-open');
+            await p.fill('#nick',name).catch(e=>console.log('fill',e.message.slice(0,80)));
+            const avs=p.locator('[data-av]:visible');const n=await avs.count().catch(()=>0);if(n)await avs.nth(name==='ناصر'?0:1).click({timeout:2000}).catch(()=>{});
+            await p.getByText('يلا ندخل').first().click({timeout:4000}).catch(e=>console.log('join',e.message.slice(0,80)));await sleep(3500);
+            await p.screenshot({path:`${out}/tt-phone-${name==='ناصر'?'a':'b'}-wait.png`});await dump(p,'phone-wait');phones.push(p);}
+          for(let k=0;k<2;k++){await tv.locator('[aria-label="إضافة بوت"]').first().click({timeout:2000}).catch(()=>{});await sleep(400);}
+          await sleep(1500);await tv.screenshot({path:`${out}/tt-tv-lobby.png`});await dump(tv,'tv-lobby');
+          await tv.getByText(/ابدأ (المباراة|البطولة)/).first().click({timeout:4000}).catch(e=>console.log('tvstart',e.message.slice(0,60)));
+          for(let i=0;i<24;i++){
+            for(const p of phones){const bs=p.locator('[data-dir]:visible');const n=await bs.count().catch(()=>0);if(n){const bb=await bs.nth(0).boundingBox().catch(()=>null);if(bb){await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await sleep(500+Math.random()*900);await p.mouse.up();}}}
+            await sleep(500);
+            await tv.screenshot({path:`${out}/tt-tv-${i}.png`});
+            if(i%3===1){await phones[0].screenshot({path:`${out}/tt-phone-${i}.png`});await dump(tv,'tv-'+i);await dump(phones[0],'phone-'+i);}
+          }
+          await b.close();
+          JS
+          mkdir -p "$GITHUB_WORKSPACE/capture" && node cap.mjs "$GITHUB_WORKSPACE/capture"
+      - name: Commit screenshots to this branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capture && git commit -m 'Capture screenshots [skip ci]' && git push origin HEAD:${GITHUB_REF_NAME}
