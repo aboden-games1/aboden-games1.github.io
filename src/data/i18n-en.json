@@ -1011,7 +1011,6 @@
   "شاشة دخول ركلات الحارة على التلفزيون: رمز QR ورمز الغرفة وطريقة اللعب وأسماء اللاعبين": "Ruklat Al-Hara join screen on the TV: QR code, room code, how to play and the players' names",
   "جوال لاعب في ركلات الحارة: المرمى بزواياه الست ونقاط كل زاوية": "A player's phone in Ruklat Al-Hara: the goal with its six corners and the points for each",
   "لعبة عائلية جديدة: ضربات جزاء… التلفزيون ملعب والجوال قدمك": "New family game: penalty kicks… the TV is the pitch and your phone is your foot",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara and La Tayyeh-ha!. The TV is the game screen and the phone is the controller.",
   "لا تطيّحها!": "La Tayyeh-ha!",
   "سباق الشاي: وازن كوبك بزرّين بس!": "The tea race: balance your glass with just two buttons!",
   "إذا راح الكوب يمين اضغط يسار، وارفع إصبعك لما يرجع فوق العلامة الخضراء.": "If the glass tips right, press left, and lift your finger once it is back over the green mark.",
@@ -1020,6 +1019,16 @@
   "لا تطيّحها! على التلفزيون: أربع شخصيات تركض وكل واحد شايل صينية فوقها كوب شاي، ورسالة «هديّة البرّاد! ثبّت الكوب بالنص»": "La Tayyeh-ha! on the TV: four characters running, each carrying a tray with a glass of tea, and the message “The teapot's gift! Hold the glass in the middle”",
   "شاشة دخول لا تطيّحها! على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Tayyeh-ha! join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
   "جوال لاعب في لا تطيّحها!: زرّا «يسار» و«يمين» والمركز": "A player's phone in La Tayyeh-ha!: the “Left” and “Right” buttons and the position",
-  "لعبة عائلية جديدة: سباق الشاي… وازن كوبك بزرّين بس!": "New family game: the tea race… balance your glass with just two buttons!"
+  "لعبة عائلية جديدة: سباق الشاي… وازن كوبك بزرّين بس!": "New family game: the tea race… balance your glass with just two buttons!",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!» و«طرطشة!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara, La Tayyeh-ha! and Tartasha!. The TV is the game screen and the phone is the controller.",
+  "طرطشة!": "Tartasha!",
+  "بطولة الغطس: اضغط للشقلبة وارفع عند الأخضر": "The diving championship: hold to flip and let go on the green",
+  "بطريقك يقفز تلقائيًا. اضغط باستمرار عشان يتشقلب، وارفع إصبعك عند الأخضر عشان يدخل برأسه.": "Your penguin jumps by itself. Hold to make it flip, and lift your finger on the green so it goes in head first.",
+  "الدخول المثالي ١٠٠ نقطة والمستقيم ٥٠، وكل لفة كاملة تضيف ١٠ إذا نجحت الغطسة. على البطن أو الظهر؟ صفر!": "A perfect entry is 100 points and a straight one 50, and each full turn adds 10 if the dive works. A belly or back flop? Zero!",
+  "ست جولات مثل «المسبح الأولمبي» و«مسبح الأمواج» و«برج الرياض»، والنهائي «الغطسة الذهبية» بدبل النقاط. وتقدرون تضيفون بوتات.": "Six rounds such as the Olympic Pool, the Wave Pool and the Riyadh Tower, and the final Golden Dive scores double. You can add bots.",
+  "طرطشة! على التلفزيون: بطاريق تتشقلب فوق المسبح وحلقات خضراء ورسالة «ممتاز!»": "Tartasha! on the TV: penguins flipping above the pool, green rings and the message “Excellent!”",
+  "شاشة دخول طرطشة! على التلفزيون: رمز QR ورمز الغرفة وأسماء الغطّاسين وزر «ابدأ المباراة»": "Tartasha! join screen on the TV: QR code, room code, the divers' names and the “Start the match” button",
+  "جوال لاعب في طرطشة!: زر «تشقلب!» ورسالة «غطسة مثالية!»": "A player's phone in Tartasha!: the “Flip!” button and the message “Perfect dive!”",
+  "لعبة عائلية جديدة: بطولة الغطس… اضغط للشقلبة وارفع عند الأخضر": "New family game: the diving championship… hold to flip and let go on the green"
  }
 }
