@@ -1029,7 +1029,6 @@
   "شاشة دخول طرطشة! على التلفزيون: رمز QR ورمز الغرفة وأسماء الغطّاسين وزر «ابدأ المباراة»": "Tartasha! join screen on the TV: QR code, room code, the divers' names and the “Start the match” button",
   "جوال لاعب في طرطشة!: زر «تشقلب!» ورسالة «غطسة مثالية!»": "A player's phone in Tartasha!: the “Flip!” button and the message “Perfect dive!”",
   "لعبة عائلية جديدة: بطولة الغطس… اضغط للشقلبة وارفع عند الأخضر": "New family game: the diving championship… hold to flip and let go on the green",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!» و«طرطشة!» و«آخر حبّة!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara, La Tayyeh-ha!, Tartasha! and Akher Habbah!. The TV is the game screen and the phone is the controller.",
   "آخر حبّة!": "Akher Habbah!",
   "مين يخطف آخر حبّة؟ اختاري جهة وشدّي بسرعة": "Who grabs the last one? Pick a side and pull fast",
   "شوفي القطعتين على التلفزيون واختاري يمين أو يسار، وتقدرين تغيّرين رأيك قبل ما يبدأ الشدّ.": "Look at the two items on the TV and pick right or left; you can change your mind before the pulling starts.",
@@ -1038,6 +1037,16 @@
   "آخر حبّة! على التلفزيون: المتسوّقات يشدّون «الشنطة الذهبية» في وسط المول": "Akher Habbah! on the TV: the shoppers pulling the Golden Bag in the middle of the mall",
   "شاشة دخول آخر حبّة! على التلفزيون: رمز QR ورمز الغرفة وأسماء المتسوّقات وزر «ابدئي السباق»": "Akher Habbah! join screen on the TV: QR code, room code, the shoppers' names and the “Start the race” button",
   "جوال لاعب في آخر حبّة!: زرّا «شدّي!» و«اقفزي»": "A player's phone in Akher Habbah!: the “Pull!” and “Jump” buttons",
-  "لعبة عائلية جديدة: زحمة المول… اختاري جهة وشدّي بسرعة": "New family game: the mall rush… pick a side and pull fast"
+  "لعبة عائلية جديدة: زحمة المول… اختاري جهة وشدّي بسرعة": "New family game: the mall rush… pick a side and pull fast",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!» و«طرطشة!» و«آخر حبّة!» و«كشخة!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara, La Tayyeh-ha!, Tartasha!, Akher Habbah! and Kashkha!. The TV is the game screen and the phone is the controller.",
+  "كشخة!": "Kashkha!",
+  "اختاري قطعك قبل يخلص الوقت وفوزي بلقب ملكة الأناقة": "Pick your pieces before time runs out and win the title of Queen of Style",
+  "شوفي الدعوة على التلفزيون، وإذا مرّت قطعة تناسب المناسبة اضغطي «أبيها!» قبل تختفي. و«بدّلي!» تغيّر آخر قطعة، وعندك ٣ تبديلات.": "Look at the invitation on the TV, and when a piece that suits the occasion goes by, tap “I want it!” before it disappears. “Swap!” changes your last piece, and you have 3 swaps.",
+  "لك ٤٠ للمناسبة، و٢٥ لتناسق الألوان مع الفستان، و٢٠ لاكتمال القطع، و١٥ للإكسسوارات. الألماسة للأسرع، وشنطة المفاجأة على حظّك!": "You get 40 for the occasion, 25 for matching colours with the dress, 20 for a complete outfit and 15 for accessories. The diamond goes to the fastest, and the surprise bag is down to luck!",
+  "٦ دعوات مثل «زواج بنت خالتك» و«طلعة كوفي» و«حفلة تنكّرية» و«السجادة الحمراء»، وبعدها عرض الأزياء وتصوّتين من الجوال لإطلالتك المفضّلة.": "6 invitations such as a cousin's wedding, a coffee outing, a costume party and the red carpet, then the fashion show where you vote from your phone for your favourite look.",
+  "كشخة! على التلفزيون: المشاركات بفساتينهن في دعوة «زواج بنت خالتك» وتحتهن القطع المعروضة": "Kashkha! on the TV: the players in their dresses for the cousin's-wedding invitation, with the pieces on offer below",
+  "شاشة دخول كشخة! على التلفزيون: رمز QR ورمز الغرفة وأسماء المشاركات وزر «ابدئي المباراة»": "Kashkha! join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
+  "جوال لاعبة في كشخة!: زرّا «أبيها!» و«بدّلي!»": "A player's phone in Kashkha!: the “I want it!” and “Swap!” buttons",
+  "لعبة عائلية جديدة: اختاري قطعك وفوزي بلقب ملكة الأناقة": "New family game: pick your pieces and win the title of Queen of Style"
  }
 }
