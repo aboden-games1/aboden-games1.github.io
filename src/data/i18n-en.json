@@ -1020,7 +1020,6 @@
   "شاشة دخول لا تطيّحها! على التلفزيون: رمز QR ورمز الغرفة وأسماء اللاعبين وزر «ابدأ المباراة»": "La Tayyeh-ha! join screen on the TV: QR code, room code, the players' names and the “Start the match” button",
   "جوال لاعب في لا تطيّحها!: زرّا «يسار» و«يمين» والمركز": "A player's phone in La Tayyeh-ha!: the “Left” and “Right” buttons and the position",
   "لعبة عائلية جديدة: سباق الشاي… وازن كوبك بزرّين بس!": "New family game: the tea race… balance your glass with just two buttons!",
-  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!» و«طرطشة!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara, La Tayyeh-ha! and Tartasha!. The TV is the game screen and the phone is the controller.",
   "طرطشة!": "Tartasha!",
   "بطولة الغطس: اضغط للشقلبة وارفع عند الأخضر": "The diving championship: hold to flip and let go on the green",
   "بطريقك يقفز تلقائيًا. اضغط باستمرار عشان يتشقلب، وارفع إصبعك عند الأخضر عشان يدخل برأسه.": "Your penguin jumps by itself. Hold to make it flip, and lift your finger on the green so it goes in head first.",
@@ -1029,6 +1028,16 @@
   "طرطشة! على التلفزيون: بطاريق تتشقلب فوق المسبح وحلقات خضراء ورسالة «ممتاز!»": "Tartasha! on the TV: penguins flipping above the pool, green rings and the message “Excellent!”",
   "شاشة دخول طرطشة! على التلفزيون: رمز QR ورمز الغرفة وأسماء الغطّاسين وزر «ابدأ المباراة»": "Tartasha! join screen on the TV: QR code, room code, the divers' names and the “Start the match” button",
   "جوال لاعب في طرطشة!: زر «تشقلب!» ورسالة «غطسة مثالية!»": "A player's phone in Tartasha!: the “Flip!” button and the message “Perfect dive!”",
-  "لعبة عائلية جديدة: بطولة الغطس… اضغط للشقلبة وارفع عند الأخضر": "New family game: the diving championship… hold to flip and let go on the green"
+  "لعبة عائلية جديدة: بطولة الغطس… اضغط للشقلبة وارفع عند الأخضر": "New family game: the diving championship… hold to flip and let go on the green",
+  "ألعاب جماعية للعائلة على التلفزيون والجوال: «مطبخ جدتي» و«سباق الهجن» و«قال الشايب» و«بلوت» و«تحدّى عيونك» و«وش هذا؟» و«حلبة التصادم» و«سباق الجسور» و«لا يفجرونك» و«ركلات الحارة» و«لا تطيّحها!» و«طرطشة!» و«آخر حبّة!». التلفزيون شاشة اللعب، والجوال يد التحكم.": "Family party games on the TV and phones: Grandma's Kitchen, the Camel Race, Shayeb Says, Baloot, Tahadda Uyunak, Wesh Hatha?, Clash Arena, Bridge Race, La Yfajronak, Ruklat Al-Hara, La Tayyeh-ha!, Tartasha! and Akher Habbah!. The TV is the game screen and the phone is the controller.",
+  "آخر حبّة!": "Akher Habbah!",
+  "مين يخطف آخر حبّة؟ اختاري جهة وشدّي بسرعة": "Who grabs the last one? Pick a side and pull fast",
+  "شوفي القطعتين على التلفزيون واختاري يمين أو يسار، وتقدرين تغيّرين رأيك قبل ما يبدأ الشدّ.": "Look at the two items on the TV and pick right or left; you can change your mind before the pulling starts.",
+  "اضغطي «شدّي» بسرعة، وأعلى قوّة تخطف القطعة ونقاطها. وعند تنبيه العربة اضغطي «اقفزي» فورًا، لأن الصدمة تنقص ٣ من قوّتك.": "Tap “Pull” fast: the strongest grabs the item and its points. When the cart alert comes, tap “Jump” right away, because a hit takes 3 off your strength.",
+  "ست جولات مثل «فتحت الأبواب!» و«العربات الفالتة» و«هدايا غامضة» و«سباق التيجان»، وآخر عرض يجمع الكل على «الشنطة الذهبية». وتقدرين تضيفين بوتات.": "Six rounds such as Doors Open!, Runaway Carts, Mystery Gifts and the Crown Race, and the last deal puts everyone on the Golden Bag. You can add bots.",
+  "آخر حبّة! على التلفزيون: المتسوّقات يشدّون «الشنطة الذهبية» في وسط المول": "Akher Habbah! on the TV: the shoppers pulling the Golden Bag in the middle of the mall",
+  "شاشة دخول آخر حبّة! على التلفزيون: رمز QR ورمز الغرفة وأسماء المتسوّقات وزر «ابدئي السباق»": "Akher Habbah! join screen on the TV: QR code, room code, the shoppers' names and the “Start the race” button",
+  "جوال لاعب في آخر حبّة!: زرّا «شدّي!» و«اقفزي»": "A player's phone in Akher Habbah!: the “Pull!” and “Jump” buttons",
+  "لعبة عائلية جديدة: زحمة المول… اختاري جهة وشدّي بسرعة": "New family game: the mall rush… pick a side and pull fast"
  }
 }
