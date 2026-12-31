@@ -1165,6 +1165,58 @@
     "title": "زحمة الألعاب | عبودين قيمز"
    },
    "source": "Owner, 2026-12-15: «لعبة جديدة ابدا في رفعها وترتيبها https://3wasfnjd.github.io/Aboden-fun/games/parking/» (a phone-only game). Text from the game's own screens; images are captures of the published build taken through a GitHub Actions run on 2026-12-15."
+  },
+  {
+   "slug": "ezbin-riyadh",
+   "platform": "web",
+   "title": "ازبن الرياض",
+   "titleEn": "Ezbin Riyadh",
+   "description": "هجولة حرة بالجوال في طريق الملك فهد والعليا، من الفيصلية للمملكة وكافد، والدائري الشمالي لين طعوس الثمامة. والدوريات وراك.",
+   "released": "2026-12-31",
+   "webUrl": "https://3wasfnjd.github.io/Aboden-fun/games/ezbin-riyadh/",
+   "genre": "قيادة",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال بالعرض",
+   "keyArt": {
+    "src": "assets/posters/ezbin-riyadh-keyart.webp",
+    "alt": "صورة ازبن: شاص بيج بخطوط عنابية يطعّس على الخط وقت المغرب، ووراه دوريات بأنوارها الزرقاء والحمراء",
+    "w": 1850,
+    "h": 850
+   },
+   "page": {
+    "kicker": "EZBIN RIYADH / WEB",
+    "headline": "ازبن الرياض.",
+    "tagline": "طريق الملك فهد والعليا، من الفيصلية للمملكة.",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "الدرب فاضي يا الذيب.",
+     "والدوريات وراك."
+    ],
+    "howTo": "بنزين · هاند بريك، وللرجوع إذا وقفت · تفحيط · على كفرين · والدركسون سحب أو سهمين",
+    "body": [
+     "شاص 79، وهايلكس 83، وهايلكس غمارة، ولكزس LX600، ولاندكروزر، وجمس سييرا. وتغيّر اللون والتظليل والاستكر، وأرقام اللوحة وحروفها."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال بالعرض",
+     "تحتاج آيفون بنظام iOS 26 أو أحدث على سفاري، أو أندرويد حديث على كروم.",
+     "انضافت للموقع: ٣١ ديسمبر ٢٠٢٦"
+    ],
+    "supportName": "ازبن الرياض",
+    "supportLabel": "مساعدة بخصوص ازبن الرياض",
+    "about": {
+     "title": [
+      "تحديات وألقاب.",
+      "وإعادة تحفظها بجوالك."
+     ],
+     "paragraphs": [
+      "من الفيصلية وبرج المملكة لكافد وميدان الملك عبدالعزيز، والدائري الشمالي يوديك للثمامة: ساحة التفحيط، وطعس التحدي، ومحطة خزام.",
+      "تحديات مثل «من البرج للبرج» و«دوام في كافد» و«ربع العليا» و«كشتة الثمامة»، وألقاب من «توه يتعلم» لين «أسطورة عبودين». والدوريات تطاردك، ونقاط التفتيش والكمائن في طريقك.",
+      "تختار الطقس: صحو، غائم، مطر، غبار، عاصفة. والوقت: نهار، العصر الذهبي، مغرب، ليل. وبعد الهجولة تشوف الإعادة وتسجّلها وتحفظ الفيديو، بألوان مثل «سينمائي» و«كاسيت»."
+     ]
+    },
+    "title": "ازبن الرياض | عبودين قيمز"
+   },
+   "source": "Owner, 2026-12-29 and 2026-12-31: «https://3wasfnjd.github.io/Aboden-fun/games/ezbin-riyadh/» (first stopped: «وقف حتى اعتمد اللعبه وابلغك»; resent after the game's title dropped «(تجربة)»). Text from the game's own screens. Key art is the game's own loading poster (brand/poster.webp, the picture the owner sent for it). No gameplay captures: the game needs a real WebGPU graphics chip, and the GitHub Actions browsers refuse it («The graphics driver allows too few textures per shader.»)."
   }
  ]
 }

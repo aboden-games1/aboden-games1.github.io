@@ -364,5 +364,10 @@
     "source": "viewer-capture",
     "sha256": "ed24efdd995f3779d9875abb9f9ddbbe7dba37e56ef8afa38c0370eb824db3a2",
     "note": "Capture of the published scene https://3wasfnjd.github.io/Aboden-fun/games/tatees/ in Chromium at 1280x720, taken 2026-12-16 by a GitHub Actions run after it loaded. No editing."
+  },
+  "ezbin-riyadh-keyart.webp": {
+    "source": "owner-supplied",
+    "sha256": "16e460db017e8b7a2b1d50d01d2427dce8e699b3e50adcae5741be3706cffdc2",
+    "note": "The game's own loading poster, games/ezbin-riyadh/brand/poster.webp in 3wasfnjd/Aboden-fun (the picture the owner sent for the game), re-encoded to WebP at the same 1850x850 size. No editing."
   }
 }
