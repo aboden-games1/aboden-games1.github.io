@@ -369,5 +369,30 @@
     "source": "owner-supplied",
     "sha256": "16e460db017e8b7a2b1d50d01d2427dce8e699b3e50adcae5741be3706cffdc2",
     "note": "The game's own loading poster, games/ezbin-riyadh/brand/poster.webp in 3wasfnjd/Aboden-fun (the picture the owner sent for the game), re-encoded to WebP at the same 1850x850 size. No editing."
+  },
+  "talla3-keyart.webp": {
+    "source": "game-capture",
+    "sha256": "f14fb4f30ead28759967bb089c4f4a1f5a8017d93266b81f5cd65f293013b490",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
+  },
+  "talla3-shot-1.webp": {
+    "source": "game-capture",
+    "sha256": "3735a1b6b6ac7fa261b308cdb3da0f4dea4492e221a0d49ca11b524ac4eea0be",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
+  },
+  "talla3-shot-2.webp": {
+    "source": "game-capture",
+    "sha256": "54d372074ada62877b664efa284e9fc349171b6fdad505daece94750b5d61037",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
+  },
+  "talla3-shot-3.webp": {
+    "source": "game-capture",
+    "sha256": "dba7a6527eb675543c078a51088f5d9da82e6343d331a9d63866a97888aa3005",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
+  },
+  "talla3-shot-4.webp": {
+    "source": "game-capture",
+    "sha256": "7654ebfe7436a6c8ab27bb85ae2912771380a3d1ddf54a6b6db834cff6c55293",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
   }
 }

@@ -1217,6 +1217,75 @@
     "title": "ازبن الرياض | عبودين قيمز"
    },
    "source": "Owner, 2026-12-29 and 2026-12-31: «https://3wasfnjd.github.io/Aboden-fun/games/ezbin-riyadh/» (first stopped: «وقف حتى اعتمد اللعبه وابلغك»; resent after the game's title dropped «(تجربة)»). Text from the game's own screens. Key art is the game's own loading poster (brand/poster.webp, the picture the owner sent for it). No gameplay captures: the game needs a real WebGPU graphics chip, and the GitHub Actions browsers refuse it («The graphics driver allows too few textures per shader.»)."
+  },
+  {
+   "slug": "talla3",
+   "platform": "web",
+   "title": "لو سمحت اطلع!",
+   "titleEn": "Please Get Out!",
+   "description": "ساعد فلفل يطلع من الغرفة! تسعة ألغاز خفيفة باللمس والسحب: حرّك أغراض الغرفة، ووصّل المفتاح لقفل الباب.",
+   "released": "2027-01-01",
+   "webUrl": "https://3wasfnjd.github.io/Aboden-fun/games/talla3/",
+   "genre": "ألغاز",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/talla3-keyart.webp",
+    "alt": "المرحلة ١ «المفتاح الضايع»: فلفل في غرفته جنب المخدّة الوردية والباب البرتقالي، و«حرّك الأغراض وساعد فلفل يطلع!»",
+    "w": 860,
+    "h": 1864
+   },
+   "page": {
+    "kicker": "PLEASE GET OUT / WEB",
+    "headline": "لو سمحت اطلع!",
+    "tagline": "حرّك الأغراض وساعد فلفل يطلع!",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "تسعة ألغاز.",
+     "وباب واحد."
+    ],
+    "howTo": "اسحب أغراض الغرفة أو اضغطها · وصّل المفتاح لقفل الباب · «تلميح» إذا علقت، و«ورّني الحل» إذا تبي الحل",
+    "body": [
+     "تسع مراحل: «المفتاح الضايع»، و«خلك مكانك»، و«خمس دقايق»، و«مفتاح طاير»، و«طافي النور»، و«اعكسها»، و«ناقصنا واحد»، و«طابور البط»، و«برّا الغرفة»."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال",
+     "انضافت للموقع: ١ يناير ٢٠٢٧"
+    ],
+    "supportName": "لو سمحت اطلع!",
+    "supportLabel": "مساعدة بخصوص لو سمحت اطلع!",
+    "about": {
+     "title": [
+      "من جدّك يا فلفل؟",
+      "طول الوقت تحت المخدّة!"
+     ],
+     "paragraphs": [
+      "كل مرحلة لغز صغير: تنبّه فلفل عشان يقوم من فراشه، وتطلّع المفتاح من الفقّاعة، وتجمع النجوم الثلاث اللي اختفت، وتحفظ الومضات وتكرّرها بالعكس، وتخلّي كل البطّات تطالع جهة الباب.",
+      "وأغراض الغرفة تتكلّم إذا لمستها: «ترا أدغدغ!» و«سجّادة… ما تطير!» و«بطّتي مالها دخل!»."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/talla3-shot-1.webp",
+      "alt": "المرحلة ٣ «خمس دقايق»: فلفل نايم على المخدّة والمنبّه جنبه، و«نبّه فلفل عشان يقوم من فراشه.»"
+     },
+     {
+      "src": "assets/posters/talla3-shot-2.webp",
+      "alt": "المرحلة ٤ «مفتاح طاير»: المفتاح داخل فقّاعة، والمروحة والصبّار في الغرفة"
+     },
+     {
+      "src": "assets/posters/talla3-shot-3.webp",
+      "alt": "المرحلة ٨ «طابور البط»: بطّات صفر في الغرفة، و«خلّ كل البطّات تطالع جهة الباب.»"
+     },
+     {
+      "src": "assets/posters/talla3-shot-4.webp",
+      "alt": "خريطة «المراحل»: تسع مراحل، الست الأولى مكتملة والباقي مقفلة"
+     }
+    ],
+    "tallShots": true,
+    "title": "لو سمحت اطلع! | عبودين قيمز"
+   },
+   "source": "Owner, 2027-01-01: «https://3wasfnjd.github.io/Aboden-fun/games/talla3/» (a phone puzzle game). Text from the game's own screens; images are captures of the published build taken through a GitHub Actions run on 2027-01-01."
   }
  ]
 }
