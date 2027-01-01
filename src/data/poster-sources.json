@@ -399,5 +399,35 @@
     "source": "game-capture",
     "sha256": "12b6df8664d727276c879058aa7547933a09650b100f869e615d7c4aa512407a",
     "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/talla3/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run (levels opened from the game's own «المراحل» map). No editing."
+  },
+  "madar-keyart.webp": {
+    "source": "game-capture",
+    "sha256": "5f5cc6b64908e2c9d085d386957bfdda702d6c41d734c808c3aa4f27ff82d60f",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
+  },
+  "madar-shot-1.webp": {
+    "source": "game-capture",
+    "sha256": "45e8a6d1f3ae55f391812515ff7a2e5d59a1e574e99bde2acee794de98709115",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
+  },
+  "madar-shot-2.webp": {
+    "source": "game-capture",
+    "sha256": "e3753cf43c00c2aba24eb30767d5123ef520890f1387db07d134092910db89e1",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
+  },
+  "madar-shot-3.webp": {
+    "source": "game-capture",
+    "sha256": "31802da654557a3d366f44c554db985beb8535782dcf5ef680f059f9cb5991d4",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
+  },
+  "madar-shot-4.webp": {
+    "source": "game-capture",
+    "sha256": "028236bc33f533756d366788d0b2b8477e560edd3066b0527cfde0949f0959be",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
+  },
+  "madar-shot-5.webp": {
+    "source": "game-capture",
+    "sha256": "1828a1257014ff319270781bea5a334f1b6399012f7f60a8770c20fbff2f1381",
+    "note": "Capture of the published game https://3wasfnjd.github.io/Aboden-fun/games/madar/ on a 430x932 phone viewport at 2x, taken 2027-01-01 by a GitHub Actions run. No editing."
   }
 }

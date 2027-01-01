@@ -1290,6 +1290,80 @@
     "title": "لو سمحت اطلع! | عبودين قيمز"
    },
    "source": "Owner, 2027-01-01: «https://3wasfnjd.github.io/Aboden-fun/games/talla3/» (a phone puzzle game). Text from the game's own screens; images are captures of the published build taken through a GitHub Actions run on 2027-01-01."
+  },
+  {
+   "slug": "madar",
+   "platform": "web",
+   "title": "مَدار",
+   "titleEn": "Madar",
+   "description": "آخر لفّة في ٢٠٢٦: تزلّج على الجليد واجمع ٢٦ نجمة لتضيء القرية، وبعد الاحتفال حاول تسجيل ٢٠٢٧ نقطة.",
+   "released": "2027-01-01",
+   "webUrl": "https://3wasfnjd.github.io/Aboden-fun/games/madar/",
+   "genre": "أركيد",
+   "mobile": true,
+   "cardTag": "جديدة · الجوال",
+   "keyArt": {
+    "src": "assets/posters/madar-keyart.webp",
+    "alt": "شاشة مَدار الرئيسية: «آخر لفّة» وحلبة جليد مكتوب فيها 2026 وحولها بيوت القرية، وزر «اجمع ٢٦ نجمة»",
+    "w": 860,
+    "h": 1864
+   },
+   "page": {
+    "kicker": "MADAR / WEB",
+    "headline": "مَدار.",
+    "tagline": "كل نهاية تترك أثرًا، وكل بداية تنتظر خطوتك.",
+    "tag": "متصفح · جوال",
+    "pitch": [
+     "آخر لفّة.",
+     "أهلًا ٢٠٢٧."
+    ],
+    "howTo": "اسحب في أي مكان أو المس وجهتك · أحِط النجوم واقطع أثرك لثلاثة أضعاف النقاط · اقفز فوق الشقوق الحمراء",
+    "body": [
+     "اجمع ٢٦ نجمة لتضيء القرية. بعد الاحتفال حاول تسجيل ٢٠٢٧ نقطة. الهدية تمنحك أثر قوس قزح وتعيد قلبًا."
+    ],
+    "facts": [
+     "مجانية · تنلعب في المتصفح · الأفضل على الجوال",
+     "على الكمبيوتر: الأسهم للتوجيه، والمسافة للقفز، و Esc للتوقف.",
+     "انضافت للموقع: ١ يناير ٢٠٢٧"
+    ],
+    "supportName": "مَدار",
+    "supportLabel": "مساعدة بخصوص مَدار",
+    "about": {
+     "title": [
+      "سبعة عوالم.",
+      "وتزلّج حر بلا خسارة."
+     ],
+     "paragraphs": [
+      "النجمة بـ١٠ نقاط، وفي القرية بـ٢٠. اجمع النجوم بسرعة لمضاعفة النقاط حتى ×٥. حلقة فيها ٣ نجوم تعيد قلبًا.",
+      "امتلاء الشريط ينقلك لعالم آخر: بحيرة الورد، وغابة السرو، وقرية الفوانيس، ونهر الفيروز، ووادي البلّور، وجزر الغيم، ومدار النجوم. وفي التزلّج الحر تستكشف بلا خسارة أو تسجيل أرقام، وتختار لون المتزلّج والأثر من «مظهري»."
+     ]
+    },
+    "shots": [
+     {
+      "src": "assets/posters/madar-shot-1.webp",
+      "alt": "«أنر القرية»: المتزلّج يرسم أثره الأحمر بين النجوم على حلبة 2026، والعدّاد «٦ / ٢٦»"
+     },
+     {
+      "src": "assets/posters/madar-shot-2.webp",
+      "alt": "الاحتفال: «أهلًا بالعام الجديد» وألعاب نارية فوق 2027، و«كل نهاية تترك أثرًا، وكل بداية تنتظر خطوتك»"
+     },
+     {
+      "src": "assets/posters/madar-shot-3.webp",
+      "alt": "تحدّي ٢٠٢٧ في بحيرة الورد: أثر قوس قزح خلف المتزلّج والنجوم حوله، و«متتالية ×٤»"
+     },
+     {
+      "src": "assets/posters/madar-shot-4.webp",
+      "alt": "التزلّج الحر في «مدار النجوم»: أثر أحمر يلفّ حول النجوم فوق الجليد الأزرق"
+     },
+     {
+      "src": "assets/posters/madar-shot-5.webp",
+      "alt": "«لون المتزلّج والأثر»: ألوان مثل المرجان والنعناع والتوت والعسل، وكل لون بعدد نجومه"
+     }
+    ],
+    "tallShots": true,
+    "title": "مَدار | عبودين قيمز"
+   },
+   "source": "Owner, 2027-01-01: «https://3wasfnjd.github.io/Aboden-fun/games/madar/». Text from the game's own screens and its «طريقة اللعب» note; images are captures of the published build taken through a GitHub Actions run on 2027-01-01."
   }
  ]
 }
